@@ -284,16 +284,13 @@ class McpGenerationHygieneTest {
                 }
             }
         }
-        // 臂 2｜仓根（cwd/../.. = M6-Java-ds）：枚举在册代际目录，判据是「恰为 D64＋D65＋D66＋D67＋D68＋D69＋D70＋D71＋D72＋D75」。
-        // 在册事实纠偏（DEC-10，本代随在册代际更新；线级 §1.2 要求数字现算）：本仓根按设计存在九枚已 commit 的前代目录
-        // ——D64「D64 项目迭代」／D65「D65 项目迭代 R1」／D66「D66 项目迭代 R1」
-        // ／D67「D67 项目迭代 R2」／D68「D68 项目迭代 R1」／D69「D69 项目迭代 R1＋R2」
-        // ／D70「D70 项目迭代 R1」／D71「D71 项目迭代」／D72「D72 项目迭代」（本代骨架的直接来源），D75 为本代。
-        // 红项成因（现扫定性，非引用旧数字）：迁移脚本把本判据字面量里的上一代目录名 D72 一并替换成 D75，
-        // 于是已 commit 且真实在册的 D72 从封闭集中丢失，D75 落仓即判红（基线四枚红项之一 R-1，
-        // 见 logs/D75/D75-run-1-baseline-full.log 与 docs/temp_docs/D75/D75-scan-01-骨架基线与既有面.md §4）：
-        // 红的是「判据未随在册代际更新」，不是「整代夹带」。判定仍是封闭集合——
-        // D60~D63 一旦出现即红，禁止改成「包含即绿」，也禁止把枚数改少。
+        // 臂 2｜仓根（cwd/../.. = M7_Java_ds）：枚举在册代际目录，判据是「恰为本代目录集合」。
+        // 本仓事实纠偏（D75-04 同族的跨仓残留治理，线级 §1.2 要求数字现算、§跨仓禁互引）：
+        // M7_Java_ds 是独立新仓，仓根按设计只有本代 D75（HEAD beadc64 实测：git ls-tree 顶层仅 D75 与 docs/logs）。
+        // 迁移前该判据的字面量沿用来源仓 M6-Java-ds 的 [D64..D73, D75]——那是<b>另一仓</b>的在册代际，
+        // 在本仓恒红（红的是判据未随仓事实更新，不是整代夹带）。
+        // 判定仍保持<b>封闭集合</b>：D60~D74 任一目录若被复制进本仓即红，禁止改成「包含即绿」，
+        // 也禁止把枚数改少——本仓新增代际（D76…）时必须随实扫同步入册。
         try (var s = Files.list(Paths.get("..", ".."))) {
             for (Path p : s.toList()) {
                 String n = p.getFileName().toString();
@@ -303,24 +300,21 @@ class McpGenerationHygieneTest {
             }
         }
         java.util.Collections.sort(generations);
-        assertEquals(List.of("D64", "D65", "D66", "D67", "D68", "D69", "D70", "D71", "D72", "D73", "D75"), generations,
-                "本仓在册代际目录应恰为 [D64..D73, D75]（D64～D73＝已 commit 的前代，D73 列于 ef735a2；"
-                        + "D75＝本代；D60~D63 属跨仓迁移来源，按设计不得出现在 M6-Java-ds 内），实=" + generations);
+        assertEquals(List.of("D75"), generations,
+                "本仓（M7_Java_ds）在册代际目录应恰为 [D75]（本代；来源仓 M6-Java-ds 的 D64~D74 属另一仓，"
+                        + "按线级规则不得出现在本仓），实=" + generations);
         assertEquals(List.of(), copies,
-                "代际根 D75 内不得出现非本代模块目录副本（本代迁移的落件面以 docs/temp_docs/D75/"
-                        + "D75-scan-migration-diff-raw.txt 现算为准：src 树 D72＝735／D75＝735，路径归一后共有 734，"
-                        + "独有各 1 件＝主类改名 D72SpringAiApplication→D75SpringAiApplication；内容归一后语义等价 686 件，"
-                        + "仅 import 面 39 件，仅代际引用注释 2 件，其余 7 件已逐件定性（FQN 简写 2 件、"
-                        + "用例号代际前缀剥离 D72-Rnn→Rnn 及校验正则同步 4 件、本代 DEC-10 授权修正 1 件），"
-                        + "零业务语义新增），实=" + copies);
+                "代际根 D75 内不得出现非本代模块目录副本（D75 整改口径：本仓骨架自 M6-Java-ds/D74 迁移，"
+                        + "迁移差异的逐件定性属来源仓证据，本轮未跨仓读取，故本臂只判「有无非本代目录」这一"
+                        + "可本地验证的事实；如需差异溯源须单独授权跨仓扫描），实=" + copies);
     }
     @Test
     @DisplayName("G8b 前代模块零删除自证（跨仓路径；本仓不存在则 NOT RUN，禁当通过）")
     void previousModuleIsUntouched() throws Exception {
         Path d62 = Paths.get("..", "..", "D62", "D62_MCP_NATIVE", "src", "test", "java");
         org.junit.jupiter.api.Assumptions.assumeTrue(Files.isDirectory(d62),
-                "M6-Java-ds 内不存在 D62 模块（本仓骨架来自 M5-Java-ds\\D63 迁移）："
-                        + "本臂 NOT RUN，前代零删除证据见 verify/hygiene.md");
+                "本仓（M7_Java_ds）不存在 D62 模块目录（本仓仓根只有本代 D75，骨架自 M6-Java-ds/D74 迁移）："
+                        + "本臂 NOT RUN，前代零删除证据属来源仓，本轮未跨仓读取");
         long count;
         try (var s = Files.walk(d62)) {
             count = s.filter(f -> f.toString().endsWith(".java")).count();

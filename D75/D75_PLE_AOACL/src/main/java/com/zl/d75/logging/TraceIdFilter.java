@@ -33,8 +33,16 @@ public class TraceIdFilter extends OncePerRequestFilter {
     /** MDC 中保存 requestId 的键名，需与 logback pattern 的 %X{requestId} 一致。 */
     public static final String MDC_REQUEST_ID = "requestId";
 
-    /** 作为请求属性暴露给后续组件的属性名。 */
-    public static final String REQUEST_ATTRIBUTE = "com.zl.d01.springai.logging.REQUEST_ID";
+    /**
+     * 作为请求属性暴露给后续组件的属性名。
+     *
+     * <p><b>D75 架构整理（DEC-04）</b>：该值原使用 d01 代际的包名空间前缀（跨代迁移遗留），
+     * 与本代包根不一致，属分层残留；全仓该键只写不读，跨请求传播实际经 {@link #currentTraceId()}
+     * 与 MDC，故自 D75 起收敛为本代包名前缀，改名不影响行为——MDC 键（{@link #MDC_REQUEST_ID}）
+     * 与响应头才是对外契约。守卫见 {@code ArchitectureBoundaryTest} 的 AB-05（G4）：
+     * main 侧禁止出现非本代的跨代包名字面串，历史串只允许写在需转义的说明文档中。</p>
+     */
+    public static final String REQUEST_ATTRIBUTE = "com.zl.d75.springai.logging.REQUEST_ID";
 
     private final AccessLogProperties properties;
     private final LogMaskingUtils maskingUtils;

@@ -870,8 +870,9 @@ class ObBootTest {
         sb.append("- 本臂写面全部为合成夹具，未触碰任何非夹具租户行；清理影响行数与前后行数基线均已入帧，")
                 .append("可独立复核。\n");
         sb.append("- 在册偏差登记项（本臂只登记不擅改）：`two_ticket_draft`／`two_workflow_recovery` 无 ")
-                .append("`trace_id` 列，故本代走 run_id 二跳解析；`TraceIdFilter.REQUEST_ATTRIBUTE` 仍为 ")
-                .append("`com.zl.d01.springai.logging.REQUEST_ID`（跨代遗留串）。\n");
+                .append("`trace_id` 列，故本代走 run_id 二跳解析；`TraceIdFilter.REQUEST_ATTRIBUTE` ")
+                .append("自 D75 起收敛为 `com.zl.d75.springai.logging.REQUEST_ID`（原为跨代遗留的 ")
+                .append("`com.zl.d01.…`，见 DEC-04；该键只写不读，改名零行为影响）。\n");
         Files.createDirectories(EVIDENCE.getParent());
         Files.write(EVIDENCE, sb.toString().getBytes(StandardCharsets.UTF_8),
                 StandardOpenOption.CREATE, StandardOpenOption.TRUNCATE_EXISTING);
