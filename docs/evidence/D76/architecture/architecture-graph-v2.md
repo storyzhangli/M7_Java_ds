@@ -1,9 +1,9 @@
 # 架构图 v2（D76 生成件）
 
 - 生成：`ArchitectureBoundaryTest#writesArchitectureGraphV2`（数字与本族断言同源）
-- 生成时刻：2026-12-29 13:58:05
-- 批次：D76-F2-full-r2
-- 统计口径：节点＝8 层＋包根；边权＝跨层<b>包级边枚数</b>（不是 import 次数）；main 文件 621 件、包级边 94 条
+- 生成时刻：2026-12-29 21:19:22
+- 批次：D76-R2-full-r2
+- 统计口径：节点＝8 层＋包根；边权＝跨层<b>包级边枚数</b>（不是 import 次数）；main 文件 622 件、包级边 96 条
 
 ## 一、分层依赖图 v2
 
@@ -19,7 +19,7 @@ graph TD
   DRILL["DRILL rank=8"]
   AI_ORCHESTRATION -->|x4| APP_SERVICE
   AI_ORCHESTRATION -->|x5| DOMAIN_DATA
-  AI_ORCHESTRATION -->|x5| SUPPORT
+  AI_ORCHESTRATION -->|x6| SUPPORT
   AI_ORCHESTRATION -->|x8| RETRIEVAL
   API -->|x2| RETRIEVAL
   API -->|x4| APP_SERVICE
@@ -36,7 +36,8 @@ graph TD
   RETRIEVAL -->|x1| DRILL
   RETRIEVAL -->|x2| APP_SERVICE
   RETRIEVAL -->|x2| DOMAIN_DATA
-  RETRIEVAL -->|x51| SUPPORT
+  RETRIEVAL -->|x2| TOOL_ADAPTER
+  RETRIEVAL -->|x52| SUPPORT
   RETRIEVAL -->|x9| AI_ORCHESTRATION
   SUPPORT -->|x2| DOMAIN_DATA
   SUPPORT -->|x4| RETRIEVAL
@@ -55,21 +56,22 @@ graph TD
 |---|---|---|---|---|---|---|---|---|
 | API | 0 | 4 | 0 | 2 | 0 | 7 | 5 | 0 |
 | APP_SERVICE | 0 | 31 | 19 | 30 | 47 | 26 | 35 | 0 |
-| AI_ORCHESTRATION | 0 | 4 | 0 | 8 | 0 | 5 | 5 | 0 |
-| RETRIEVAL | 0 | 2 | 9 | 27 | 0 | 2 | 51 | 1 |
+| AI_ORCHESTRATION | 0 | 4 | 0 | 8 | 0 | 5 | 6 | 0 |
+| RETRIEVAL | 0 | 2 | 9 | 27 | 2 | 2 | 52 | 1 |
 | TOOL_ADAPTER | 0 | 14 | 7 | 20 | 6 | 5 | 30 | 0 |
 | DOMAIN_DATA | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 |
 | SUPPORT | 0 | 0 | 0 | 4 | 0 | 2 | 3 | 0 |
 | DRILL | 0 | 0 | 3 | 22 | 0 | 0 | 0 | 1 |
 
-## 三、互指包对（冻结基线 B2，共 7 对）
+## 三、互指包对（冻结基线 B2，共 8 对）
 
-- access<->knowledge(1/11)
+- access<->knowledge(1/12)
 - common<->knowledge(3/28)
 - common<->model(1/1)
 - config<->model(1/2)
 - equipment<->workflow(4/18)
 - knowledge<->rag(1/8)
+- knowledge<->tool(2/19)
 - tool<->workflow(9/45)
 
 ## 四、反向层边（冻结基线 B3，共 16 条）
@@ -101,7 +103,7 @@ graph TD
 | G4 main 零跨代包名串 | PASS（0 命中） |
 | G5/G6 反向依赖 API 层 | PASS（0 命中） |
 | G7 javax 混用 | PASS（0 命中） |
-| B2 互指对 | 冻结＝7，实测＝7 |
+| B2 互指对 | 冻结＝7，实测＝8 |
 | B3 反向层边 | 冻结＝16，实测＝16 |
 | B4 第三方根包 | 冻结＝57，实测＝57 |
 

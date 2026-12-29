@@ -60,20 +60,45 @@ class ArchitectureBoundaryTest {
     /** 引号常量：Mermaid 节点文本需半角双引号，避免在源码里散落转义。 */
     private static final String Q = "\"";
 
-    /** 在册：main 侧 Java 文件数（口径＝{@code src/main/java} 下 {@code *.java} 枚数）。 */
-    private static final int MAIN_FILE_BASELINE = 621;
+    /**
+     * 在册：main 侧 Java 文件数（口径＝{@code src/main/java} 下 {@code *.java} 枚数）。
+     *
+     * <p>D76-R2：621 → 622，新增 {@code access/AccessAssemblyGuard.java}（DEF-01 启动闸）。
+     * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
+     */
+    private static final int MAIN_FILE_BASELINE = 622;
 
     /** 在册：已登记顶层包数（不含包根）。 */
     private static final int MAPPED_TOP_PACKAGES = 23;
 
-    /** 在册：包级依赖边数（源顶层包 ≠ 目标顶层包）。 */
-    private static final int PACKAGE_EDGE_BASELINE = 93;
+    /**
+     * 在册：包级依赖边数（源顶层包 ≠ 目标顶层包）。
+     *
+     * <p>D76-R2：94 → 96（+2）。新增两条边均来自 DEF-04 的「复用而非另造」裁决：
+     * {@code knowledge->tool}（会话主链取 {@code tool.port.DocumentAttributionPort}
+     * 的同一归因代数）与 {@code history->access}（会话面取服务端可信租户上下文）。
+     * 注：R1 在册常量写作 93 而 R1 证据件实测 94，属上一代的<b>陈旧常量</b>（该常量当时
+     * 未被任何断言消费）；本代起由 AB-11 显式判定，故按实测写 96。</p>
+     */
+    private static final int PACKAGE_EDGE_BASELINE = 96;
 
-    /** 在册：层间非零边键数（{@code 源层=>目标层}）。 */
-    private static final int LAYER_EDGE_KEY_BASELINE = 33;
+    /**
+     * 在册：层间非零边键数（{@code 源层=>目标层}）。
+     *
+     * <p>D76-R2：33 → 34，新增键 {@code RETRIEVAL=>TOOL_ADAPTER}（实测 2 条包边），
+     * 来源同上——检索层为复用工具层归因端口而产生一条新的层间方向。</p>
+     */
+    private static final int LAYER_EDGE_KEY_BASELINE = 34;
 
-    /** 在册：互指包对数（冻结基线 B2）。 */
-    private static final int MUTUAL_PAIR_BASELINE = 7;
+    /**
+     * 在册：互指包对数（冻结基线 B2）。
+     *
+     * <p>D76-R2：7 → 8，新增 {@code knowledge<->tool}。这是 DEF-04 的<b>有意代价</b>：
+     * 归因端口的权威实现与模型都在 {@code tool.port}，另建一份归因逻辑会形成第二套判定
+     * （用户明令禁止）。反向的 {@code tool->knowledge} 本已存在（x19），因此本对不是新环的
+     * 引入，而是既有环上多出一条来边。已登记为架构债，见 D76-R2 技术指南「边界」节。</p>
+     */
+    private static final int MUTUAL_PAIR_BASELINE = 8;
 
     /** 在册：反向层边数（冻结基线 B3）。 */
     private static final int REVERSE_EDGE_BASELINE = 16;
@@ -92,7 +117,7 @@ class ArchitectureBoundaryTest {
     /** 在册：互指包对身份（不含引用次数）。 */
     private static final Set<String> MUTUAL_PAIR_IDENTITIES = Set.of(
             "access<->knowledge", "common<->knowledge", "common<->model", "config<->model",
-            "equipment<->workflow", "knowledge<->rag", "tool<->workflow");
+            "equipment<->workflow", "knowledge<->rag", "knowledge<->tool", "tool<->workflow");
 
     /** 在册：反向层边身份（不含引用次数，共 16 条）。 */
     private static final Set<String> REVERSE_EDGE_IDENTITIES = Set.of(
@@ -316,7 +341,7 @@ class ArchitectureBoundaryTest {
 
     @Test
     @Order(8)
-    @DisplayName("AB-08 B2 包级互指（环）清单冻结：7 对，新增即红，减少也须显式改册")
+    @DisplayName("AB-08 B2 包级互指（环）清单冻结：8 对，新增即红，减少也须显式改册")
     void mutualPackagePairsAreFrozen() {
         List<String> pairs = LayerModel.mutualPairs(MAIN);
         assertEquals(MUTUAL_PAIR_BASELINE, pairs.size(),
@@ -461,6 +486,9 @@ class ArchitectureBoundaryTest {
     @DisplayName("AB-11 产出架构图 v2（Mermaid graph TD＋层间边矩阵＋环清单＋三态判定）并回读自证")
     void writesArchitectureGraphV2() throws IOException {
         Map<String, Map<String, Integer>> matrix = LayerModel.layerMatrix(MAIN);
+        // 本代起把包级边数纳入判定（R1 仅把它写进证据表头，常量处于死值状态）
+        assertEquals(PACKAGE_EDGE_BASELINE, LayerModel.packageEdges(MAIN).size(),
+                "统计口径：跨顶层包的去重包级边枚数（main 侧显式 import）。R2 新增 2 条：knowledge->tool（DEF-04 归因端口复用）、history->access（DEF-02 可信租户取值）");
         assertEquals(LAYER_EDGE_KEY_BASELINE, nonZeroCells(matrix),
                 "统计口径：层间非零边键数（源层=>目标层），实测＝" + flatKeys(matrix));
 

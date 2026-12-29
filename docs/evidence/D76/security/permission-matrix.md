@@ -1,9 +1,9 @@
 # D76 权限矩阵（现扫生成，非手写）
 
-- 批次：D76-F2-full-r2
+- 批次：D76-R2-full-r2
 - 生成件：`AccessControlMatrixTest#AM-13`（判据＝对 `src/main/java` 的端点与门禁字面量现扫）
-- 统计口径：main 侧 .java 621 件；控制器端点 54 枚；在册登记 54 行
-- 鉴权体系：自研单套（`com.zl.d76.access` 共 11 件）；全仓 Spring Security 形制命中 0（AM-01）
+- 统计口径：main 侧 .java 622 件；控制器端点 54 枚；在册登记 54 行
+- 鉴权体系：自研单套（`com.zl.d76.access` 共 12 件，与 AM-01 在册集合同源现算）；全仓 Spring Security 形制命中 0（AM-01）
 - 承担方式图例：`CTRL`＝控制器面门禁（直接或经类内私有门禁件一跳）；`SVC`＝服务层承载；`SVC2`＝两跳以上落到权限谓词；`FLT`＝仅身份闸无资源域判定；`PUB`＝设计豁免公开面
 
 ## 一、汇总
@@ -12,9 +12,7 @@
 | --- | --- | --- |
 | `SVC` | 10 | 入口无判据，由注入的服务承载件判定（承载件判据由 AM-05 双向核验） |
 | `PUB` | 1 | 健康检查，设计豁免（无数据面） |
-| `SVC2` | 3 | 经编排件多跳才落到权限谓词，面最薄（登记 DEF-05） |
-| `CTRL` | 33 | 门禁在 HTTP 入口即生效，拒绝码由 AccessGuard 统一给出 |
-| `FLT` | 7 | 仅 AuthContextFilter 身份闸，无资源域判定（登记 DEF-06） |
+| `CTRL` | 43 | 门禁在 HTTP 入口即生效，拒绝码由 AccessGuard 统一给出 |
 
 ## 二、五面入口明细
 
@@ -43,15 +41,15 @@
 
 | 端点 | 动作 | 承担方式 | Java 方法 | 控制器面判据 | 承载件 |
 | --- | --- | --- | --- | --- | --- |
-| `POST /api/v1/hybrid/rag/answer` | INVOKE | `SVC2` | `answer` | — | RagOrchestrator |
+| `POST /api/v1/hybrid/rag/answer` | INVOKE | `CTRL` | `answer` | [REQ] | HybridRagController |
 | `POST /api/v1/hybrid/retrieval/search` | READ | `SVC` | `search` | — | HybridSearchService |
 | `POST /api/v1/hybrid/index/rebuild` | ADMIN | `CTRL` | `rebuild` | [ADMIN] | HybridSearchController |
 | `POST /api/v1/knowledge/retrieval/search` | READ | `SVC` | `search` | — | SimilarityRetrievalService |
 | `POST /api/v1/knowledge/retrieval/corpus/index` | ADMIN | `CTRL` | `indexCorpus` | [ADMIN] | KnowledgeRetrievalController |
-| `POST /api/v1/rag/answer` | INVOKE | `SVC2` | `answer` | — | RagOrchestrator |
+| `POST /api/v1/rag/answer` | INVOKE | `CTRL` | `answer` | [REQ] | RagController |
 | `POST /api/v1/rerank/search` | READ | `SVC` | `search` | — | SimilarityRetrievalService |
 | `POST /api/v1/two/knowledge/retrieval/corpus/index` | ADMIN | `CTRL` | `indexCorpus` | [ADMIN] | TwoKnowledgeRetrievalController |
-| `POST /api/v1/two/knowledge/retrieval/search` | READ | `SVC2` | `search` | — | TwoSpaceComponents |
+| `POST /api/v1/two/knowledge/retrieval/search` | READ | `CTRL` | `search` | [REQ] | TwoKnowledgeRetrievalController |
 
 ### 面：文档（20 枚）
 
@@ -65,7 +63,7 @@
 | `GET /api/v1/knowledge/documents/{documentId}/pages` | READ | `CTRL` | `pages` | [DOC] | KnowledgeDocumentController |
 | `DELETE /api/v1/knowledge/documents/{documentId}` | WRITE | `CTRL` | `delete` | [ADMIN] | KnowledgeDocumentLifecycleController |
 | `POST /api/v1/knowledge/documents/{documentId}/versions` | WRITE | `CTRL` | `publishVersion` | [ADMIN] | KnowledgeDocumentLifecycleController |
-| `GET /api/v1/embeddings/model` | READ | `FLT` | `model` | — | - |
+| `GET /api/v1/embeddings/model` | READ | `CTRL` | `model` | [REQ] | EmbeddingController |
 | `GET /api/v1/knowledge/documents/{documentId}/embeddings` | READ | `CTRL` | `embedDocument` | [DOC] | EmbeddingController |
 | `GET /api/v1/knowledge/documents/{documentId}/tables` | READ | `CTRL` | `tables` | [DOC]（经 requireVisible()） | TableController |
 | `GET /api/v1/knowledge/tables/{tableId}/rows` | READ | `CTRL` | `rows` | [DOC]（经 requireVisible()） | TableController |
@@ -92,14 +90,14 @@
 
 | 端点 | 动作 | 承担方式 | Java 方法 | 控制器面判据 | 承载件 |
 | --- | --- | --- | --- | --- | --- |
-| `GET /api/v1/ai/prompts` | READ | `FLT` | `list` | — | - |
-| `GET /api/v1/ai/prompts/{templateId}` | READ | `FLT` | `detail` | — | - |
-| `GET /api/v1/ai/prompts/{templateId}/versions` | READ | `FLT` | `versions` | — | - |
+| `GET /api/v1/ai/prompts` | READ | `CTRL` | `list` | [REQ]（经 requireIdentityForRead()） | PromptTemplateController |
+| `GET /api/v1/ai/prompts/{templateId}` | READ | `CTRL` | `detail` | [REQ]（经 requireIdentityForRead()） | PromptTemplateController |
+| `GET /api/v1/ai/prompts/{templateId}/versions` | READ | `CTRL` | `versions` | [REQ]（经 requireIdentityForRead()） | PromptTemplateController |
 | `POST /api/v1/ai/prompts` | WRITE | `CTRL` | `create` | [ADMIN]（经 requireAdminForWrite()） | PromptTemplateController |
 | `PUT /api/v1/ai/prompts/{templateId}` | WRITE | `CTRL` | `update` | [ADMIN]（经 requireAdminForWrite()） | PromptTemplateController |
 | `PATCH /api/v1/ai/prompts/{templateId}/status` | WRITE | `CTRL` | `changeStatus` | [ADMIN]（经 requireAdminForWrite()） | PromptTemplateController |
 | `DELETE /api/v1/ai/prompts/{templateId}` | WRITE | `CTRL` | `delete` | [ADMIN]（经 requireAdminForWrite()） | PromptTemplateController |
-| `GET /api/v1/ai/roles` | READ | `FLT` | `roles` | — | - |
+| `GET /api/v1/ai/roles` | READ | `CTRL` | `roles` | [REQ]（经 requireIdentityForRead()） | PromptTemplateController |
 
 ### 面：工单（3 枚）
 
@@ -113,8 +111,8 @@
 
 | 端点 | 动作 | 承担方式 | Java 方法 | 控制器面判据 | 承载件 |
 | --- | --- | --- | --- | --- | --- |
-| `GET /api/v1/tools/catalog` | READ | `FLT` | `catalog` | — | - |
-| `GET /api/v1/tools/{name}/schema` | READ | `FLT` | `schema` | — | - |
+| `GET /api/v1/tools/catalog` | READ | `CTRL` | `catalog` | [REQ]（经 requireIdentity()） | ToolCatalogController |
+| `GET /api/v1/tools/{name}/schema` | READ | `CTRL` | `schema` | [REQ]（经 requireIdentity()） | ToolCatalogController |
 | `POST /api/v1/tools/invoke` | INVOKE | `SVC` | `invoke` | — | ToolInvokeService |
 
 ## 三、行级代数（唯一权威，三轨共用）
@@ -137,8 +135,12 @@
 | Filter（REST 面） | 凭据缺失/非法/未命中/禁用/过期/存储不可达 | `AUTH_REQUIRED`／`AUTH_FORMAT_INVALID`／`AUTH_INVALID`／`AUTH_DISABLED`／`AUTH_EXPIRED`／`AUTH_STORE_UNAVAILABLE` | 200＋4001 |
 | Filter（MCP 面） | 同上拒绝 | 同上＋JSON-RPC `code=-32001` | DISABLED→403、STORE_UNAVAILABLE→503、余→401 |
 
-## 五、本轮整改与残留缺口
+## 五、R2 整改落点与残留缺口
 
-- **已整改**：`PromptTemplateController` 的 POST/PUT/PATCH/DELETE 四枚写端点接入既有 `AccessGuard.requireAdmin()`（`ObjectProvider<AccessGuard>`＋私有门禁件，形制照 `TicketApprovalController`／`AiSyncController`）；该类 javadoc 自 D15 起承诺「接入鉴权后统一加拦截」，本轮兑现，断轴闭合（AM-04/05 反向防回潮）。
-- **不改判据的事实**：默认 `app.access.enabled=false` 时整套鉴权 bean 不装配，上述门禁全部缺席——本轮按「零差异」纪律保持默认值，风险登记为 DEF-01。
-- **残留缺口**（逐条含证据与处置，见 defect-register.md）：会话面无租户轴需 DDL 授权、提示词读面与工具目录面仅身份闸、RAG 答案面两跳才到谓词、设备面权威留在工具面。
+- **DEF-01（P0，已闭合）**：主配置默认值翻为 `enabled: ${APP_ACCESS_ENABLED:true}`，并新增不受该开关条件化的 `access/AccessAssemblyGuard`（R2-01 强制档未启用拒启动／R2-02 强制档仍开 dev 身份拒启动／R2-03 enabled=true 但 AccessGuard bean 缺席拒启动／R2-04 非强制档关闭仅 WARN）。真实容器取证：`profile=prod`＋`--app.access.enabled=false` 启动失败且异常链含 R2-01；默认档不设任何键时 `app.access.enabled` 解析为 true 且 `AccessGuard` bean 实装配（`r2-boot-http-evidence.md`）。
+- **DEF-02（P0，已闭合）**：`chat_session`／`chat_message` 增 `tenant_id`＋`dept_id`（varchar(64) 可空）与两枚租户索引；`requireOwnedSession`／`getContextWindow`／`pageSessions`／`pageMessages`／`lockSessionForUpdate`／`selectMaxSequence` 全部带可信租户条件，并在行内做租户交叉核对；语义为「NULL＝未归属＝读取一律拒绝」，不做 NOT NULL 收紧。真实库已执行迁移（行数 2604／5168 不变，归属列仍全 NULL）。
+- **DEF-03（P1，已闭合）**：删除 `HistoryProperties.defaultOwner` 与 `default-owner` 键；开发身份改由独立开关 `app.ai.history.dev-user-enabled`（主配置字面 false）控制，无可信身份直接 `AUTH_REQUIRED`；开启态租户/部门取服务端常量，不接受请求侧值。
+- **DEF-04（P1，已闭合）**：`KnowledgeChatOrchestrator` 的 `chat()`／`stream()` 改调 `search(userMessage, scope.predicate())`，谓词在评分/排序/截断之前生效；归因判定复用工具轨同一 `KnowledgeDocumentAttributionReader`＋`AccessPolicyService#canReadDocument`，不另造第二套。与工具轨的有意差异：chat 轨在归属端口缺席时拒全部候选（工具轨 port==null 属在册 fixture 放行档），因为会话面默认无工具域 bean，放行等于把未归属文档送进模型上下文。
+- **DEF-05（P1，已闭合）**：`RagController#answer`／`HybridRagController#answer`／`TwoKnowledgeRetrievalController#search` 三枚入口补 `guard.require()`（表中记为 `[REQ]`，承担方式由 `SVC2` 升为 `CTRL`），下游 `vectorFilterOp`／`scopeFor` 谓词全部保留（纵深而非替代）。
+- **DEF-06（P2，已定性并落授权）**：提示词读面 4 枚＝`GLOBAL_CONFIG`（表无租户列，读面不适用行级过滤，但已取消匿名可读）；工具目录 2 枚＝`GLOBAL_CAPABILITY`；`GET /api/v1/embeddings/model`＝`GLOBAL_OPS_METADATA`（原「非租户私有资产」结论不变，不再匿名可读）。
+- **残留缺口**（逐条含证据、处置与是否需授权，见 defect-register.md）：DEF-11 历史 2604 行无法可靠归属（P1 OPEN）；DEF-12 `prompt_template` 无租户列致提示词正文跨租户可读（P2 OPEN）；DEF-13 默认启用的可用性反转与凭据发放策略（P1 OPEN）；DEF-14 `d76_admin_audit` 实测不存在，拒绝事件不可持久化审计（P2 OPEN）；DEF-15 本代自抓并已修的取证形制缺陷（P1 CLOSED）。

@@ -55,18 +55,27 @@ class ConfigLayeringTest {
     /** 在册：凭据类占位符允许的非空默认值（本机开发默认，项目已裁决保留，禁入证据件明文）。 */
     private static final Set<String> CREDENTIAL_DEFAULT_WHITELIST = Set.of("MYSQL_PASSWORD");
 
-    /** 在册：主 yml 中 ENV 默认值为 true 的开关（7 枚；新增默认开即红）。 */
+    /**
+     * 在册：主 yml 中 ENV 默认值为 true 的开关（8 枚；新增默认开即红）。
+     *
+     * <p><b>D76-R2／DEF-01 同步（重新冻结，不是放宽）</b>：{@code APP_ACCESS_ENABLED} 由
+     * {@link #MUST_BE_FALSE} 移入本集合，因为鉴权总开关的默认态已从「关闭」改为「启用」，
+     * 且强制启用面另由 {@code AccessAssemblyGuard}（required-profiles）在启动期兜住。
+     * 该键的 fail-open 风险并未消失——它只是从「默认不装配」变成「默认可用 ENV 关闭」，
+     * 而生产档禁止关闭。原「安全项必须默认 false」的语义由
+     * {@code APP_ACCESS_ENFORCE_ADMIN}（仍在本文件 MUST_BE_FALSE）与启动闸共同承担。</p>
+     */
     private static final Set<String> ENV_BOOLEAN_TRUE = Set.of(
-            "ACCESS_LOG_ENABLED", "EMBEDDING_ENABLED", "KNOWLEDGE_TABLE_ENABLED",
-            "PROMPT_CACHE_ENABLED", "TWO_EMBEDDING_ENABLED", "TWO_PGVECTOR_ENABLED",
-            "TWO_EMBEDDING_KEY_REQUIRED");
+            "ACCESS_LOG_ENABLED", "APP_ACCESS_ENABLED", "EMBEDDING_ENABLED",
+            "KNOWLEDGE_TABLE_ENABLED", "PROMPT_CACHE_ENABLED", "TWO_EMBEDDING_ENABLED",
+            "TWO_PGVECTOR_ENABLED", "TWO_EMBEDDING_KEY_REQUIRED");
 
-    /** 在册：ENV 默认值布尔总数（7 true ＋ 15 false）。 */
+    /** 在册：ENV 默认值布尔总数（8 true ＋ 14 false；R2 未新增 ENV 占位符，枚数不变）。 */
     private static final int ENV_BOOLEAN_DEFAULT_TOTAL = 22;
 
     /** 在册：必须 fail-closed（默认 false）的安全／暴露／副作用面开关。 */
     private static final Set<String> MUST_BE_FALSE = Set.of(
-            "APP_ACCESS_ENABLED", "APP_ACCESS_ENFORCE_ADMIN", "APP_TOOL_ENABLED",
+            "APP_ACCESS_ENFORCE_ADMIN", "APP_TOOL_ENABLED",
             "APP_TOOL_ALLOW_WRITE", "APP_TOOL_MODEL_FACING", "HYBRID_ENABLED",
             "RERANK_ENABLED", "RERANK_REMOTE_ENABLED", "KNOWLEDGE_TABLE_OCR_ENABLED",
             "VECTOR_INDEX_RECONCILE_ENABLED", "D76_SYNC_RETRY_ENABLED",
@@ -256,7 +265,7 @@ class ConfigLayeringTest {
 
     @Test
     @Order(6)
-    @DisplayName("CL-06 安全／暴露／副作用开关默认值冻结：22 枚布尔默认，true 面仅 7 枚在册")
+    @DisplayName("CL-06 安全／暴露／副作用开关默认值冻结：22 枚布尔默认，true 面仅 8 枚在册")
     void booleanDefaultsAreFrozen() throws IOException {
         Map<String, String> defaults = envDefaults(MAIN_YML);
         Set<String> trueSet = new LinkedHashSet<>();
@@ -273,6 +282,10 @@ class ConfigLayeringTest {
                         + " false＝" + falseSet.size());
         assertEquals(ENV_BOOLEAN_TRUE, trueSet,
                 "默认开启面发生变化（新增默认开必须显式入册并说明风险）：实测＝" + trueSet);
+        // D76-R2／DEF-01 独立锁：鉴权总开关的 ENV 默认值必须是 true，回潮即红（不看集合成员关系）
+        assertEquals("true", defaults.get("APP_ACCESS_ENABLED"),
+                "app.access.enabled 的 ENV 兜底必须为 true（DEF-01 闭合面），实="
+                        + defaults.get("APP_ACCESS_ENABLED"));
         Set<String> notFalse = new LinkedHashSet<>();
         for (String key : MUST_BE_FALSE) {
             String v = defaults.get(key);

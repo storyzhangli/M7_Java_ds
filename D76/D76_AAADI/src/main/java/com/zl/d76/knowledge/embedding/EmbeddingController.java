@@ -41,8 +41,24 @@ public class EmbeddingController {
         this.accessGuardProvider = accessGuardProvider;
     }
 
+    /**
+     * Embedding 模型描述符（模型标识、维度、批大小等运维元信息）。
+     *
+     * <p><b>D76-R2／DEF-06 资源定性</b>：GLOBAL_OPS_METADATA（全局运维元数据）——
+     * {@code EmbeddingModelDescriptor} 由装配期确定，字段为模型名／维度／批次等，
+     * <b>不含租户轴、不含凭据</b>（该事实由 {@code SecurityDefectRegisterTest} 的
+     * DEF-06 臂逐字段锁定，出现凭据类字段或租户字段即红）。</p>
+     *
+     * <p>OUT_OF_SCOPE 的历史结论不变（不做租户级行过滤），但「不做租户过滤」
+     * 不等于「可匿名读」：现补入口身份闸，开启态无可信身份即拒
+     * （稳定码 {@code AUTH_CONTEXT_MISSING}）；关闭态 guard 缺席＝零差异。</p>
+     */
     @GetMapping("/api/v1/embeddings/model")
     public Result<EmbeddingModelDescriptor> model() {
+        AccessGuard guard = accessGuardProvider.getIfAvailable();
+        if (guard != null) {
+            guard.require();
+        }
         return Result.success(embeddingService.descriptor());
     }
 

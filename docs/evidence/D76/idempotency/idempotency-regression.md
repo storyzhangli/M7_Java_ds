@@ -1,7 +1,7 @@
 # D76 幂等回归报告｜八枚键轴 × 五类故障（现算件）
 
 - 本代模块：`D76_AW_RAIR`（主题：可恢复性与幂等回归；骨架来源：D71 迁移，零 DDL、零 MQ）
-- 批次：`D76-F2-full-r2`　生成件：`RegressDeliverablesTest#generateIdempotencyReport`
+- 批次：`D76-R2-full-r2`　生成件：`RegressDeliverablesTest#generateIdempotencyReport`
 - 数字口径：以下全部数字由本件运行时现算（`RegressRound`／`RecoverableNodeCatalog`／`IdempotencyKeyLedger`），零手抄、零历史快照
 - 判定四态：`HELD` 已验成立／`DRIFT` 回归漂移／`NOT_RUN` 未执行／`UNKNOWN` 依据缺失——后两态一律不计通过
 
@@ -29,19 +29,19 @@
 
 | 轴 | 样本键 | 合形态 | 两次同值 |
 |---|---|---|---|
-| `TICKET_DRAFT` | `DR-b78b019550c0e187a4b10abe13fd076b` | 是 | 是 |
-| `RESUME_TASK` | `ART-28c2c957ef89b2fc6a528b52daf7ec70` | 是 | 是 |
-| `TICKET_APPROVAL` | `AP-5cccd8ef49eaafd136200df85f1be13c` | 是 | 是 |
-| `CANDIDATE_REF` | `CAND-e8a9fe05f16c` | 是 | 是 |
 | `STATE_EVENT` | `WS-1aefd4b7d1c5ad3a45192585d3d3726a` | 是 | 是 |
+| `RESUME_TASK` | `ART-28c2c957ef89b2fc6a528b52daf7ec70` | 是 | 是 |
+| `CANDIDATE_REF` | `CAND-e8a9fe05f16c` | 是 | 是 |
+| `TICKET_DRAFT` | `DR-b78b019550c0e187a4b10abe13fd076b` | 是 | 是 |
+| `TICKET_APPROVAL` | `AP-5cccd8ef49eaafd136200df85f1be13c` | 是 | 是 |
 
 ## 4. 随机号段轴（不可逐字复现，判据只在形态与不碰撞）
 
 | 轴 | 第一次 | 第二次 | 不同值 | 合形态 |
 |---|---|---|---|---|
-| `RUN` | `WFS-d883ae3b56284782a055e2f0f320a47f` | `WFS-ea411c6c440741e187ab6eb2f2a3f421` | 是 | 是 |
-| `CHAIN_ATTEMPT` | `WFC-d398be7a79b44f7ebd8c18deacd42559` | `WFC-fa326154740246a8bf236a4fe0273624` | 是 | 是 |
-| `ROUTE_DECISION` | `RTD-5f151aa068a244f9be28850a10befb5f` | `RTD-03688ce627e448c6b46fbcce61bd5691` | 是 | 是 |
+| `RUN` | `WFS-19e857b068e842c8a2ad985a6556a40e` | `WFS-8a47347a6a9d416a9d4c95c98581f9d0` | 是 | 是 |
+| `CHAIN_ATTEMPT` | `WFC-325ee9bb9e3d4e70b8debd0a0abc10f9` | `WFC-da7f7b95ce424f60b2f797483af33d34` | 是 | 是 |
+| `ROUTE_DECISION` | `RTD-7deb2353fa594730979c3a24f1581e44` | `RTD-96d921dcb7b3419e8fa9ebc8368509c2` | 是 | 是 |
 
 ## 5. 五类故障的幂等判据回放
 

@@ -18,6 +18,15 @@ public class ChatSession {
 
     private String ownerId;
 
+    /**
+     * 归属租户（D76-R2／DEF-02）。只由服务端可信认证上下文写入；
+     * {@code null} 表示未归属，读取路径一律拒绝，不等于公共可读。
+     */
+    private String tenantId;
+
+    /** 归属部门（D76-R2／DEF-02，可空；用于审计与后续部门级隔离扩展）。 */
+    private String deptId;
+
     private String scene;
 
     private String title;
@@ -56,6 +65,22 @@ public class ChatSession {
 
     public void setOwnerId(String ownerId) {
         this.ownerId = ownerId;
+    }
+
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
+
+    public String getDeptId() {
+        return deptId;
+    }
+
+    public void setDeptId(String deptId) {
+        this.deptId = deptId;
     }
 
     public String getScene() {

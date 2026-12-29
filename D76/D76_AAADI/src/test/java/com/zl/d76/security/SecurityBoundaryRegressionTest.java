@@ -219,14 +219,36 @@ class SecurityBoundaryRegressionTest {
         assertEquals(1, new AccessProperties().getProtectedPathPatterns().length,
                 "默认保护路径枚数必须可核对");
         assertEquals("/api/v1/*", new AccessProperties().getProtectedPathPatterns()[0]);
+        // D76-R2／DEF-01 重述：字段兜底仍 false，与 @ConditionalOnProperty（无 matchIfMissing）
+        // 同语义＝「键缺失即不装配」；「默认启用」由主 yml 的 ${APP_ACCESS_ENABLED:true} 提供。
+        // 二者刻意分叉，是为了让「配置层默认开」与「容器未装配」可被启动闸分别判定。
         assertFalse(new AccessProperties().isEnabled(),
-                "app.access 默认关闭＝整套鉴权 bean 默认不装配（风险登记 DEF-01，本代不擅改默认值）");
+                "字段兜底必须仍是 false（键缺失＝不装配），开启由配置层默认值负责");
+        assertEquals(List.of("prod"), List.of(new AccessProperties().getRequiredProfiles()),
+                "强制启用档默认必须恰为 prod（DEF-01 的档名册，改档名即需重新裁决）");
+        String yml = ToolSurfaceFixture.readSource("src/main/resources/application.yml");
+        assertTrue(yml.contains("APP_ACCESS_ENABLED:true"),
+                "主配置的鉴权默认值必须为 true（DEF-01 闭合面：默认启用，不是默认关闭）");
+        assertTrue(yml.contains("required-profiles: prod"),
+                "启动闸的强制档必须在主配置显式在册");
+        assertTrue(yml.contains("APP_ACCESS_ENABLED"),
+                "总开关必须保留 ENV 覆盖通道（应急降级需可追溯，而非改文件）");
 
         String config = SecurityScan.sourceOf("AccessConfiguration");
         assertTrue(config.contains("app.access.enabled"),
                 "装配条件必须挂 app.access.enabled");
         assertFalse(config.contains("matchIfMissing"),
-                "出现 matchIfMissing 即把默认态翻成开启，属契约变更须先授权");
+                "出现 matchIfMissing 即绕过配置层默认值静默翻转装配态，属契约变更须先授权");
+
+        // DEF-01 的启动闸本体：不受 enabled 条件约束，且三条拒绝判据齐备
+        String asm = SecurityScan.sourceOf("AccessAssemblyGuard");
+        assertFalse(hasAnnotation(asm, "@ConditionalOnProperty"),
+                "启动闸自身不得被开关条件化——否则「鉴权关闭」时闸也随之消失，等于没闸");
+        for (String token : List.of("R2-01", "R2-02", "R2-03", "R2-04", "SmartInitializingSingleton")) {
+            assertTrue(asm.contains(token), "启动闸缺失判据／形制：" + token);
+        }
+        assertTrue(asm.contains("app.ai.history.dev-user-enabled"),
+                "R2-02 必须联动 DEF-03 的开发身份开关（生产禁止开启后门）");
 
         String boundary = SecurityScan.sourceOf("SyncAdminBoundaryConfiguration");
         assertTrue(boundary.contains("AccessGuard"),
@@ -492,7 +514,12 @@ class SecurityBoundaryRegressionTest {
         sb.append("- 批次：").append(SecurityScan.batchId()).append("\n");
         sb.append("- 生成件：`SecurityBoundaryRegressionTest#SR-08`（内容由同进程台账产出，非事后补写）\n");
         sb.append("- 判定口径：`PASS`＝本进程已执行且通过；`NOT RUN`＝未执行，**不得当作通过**\n");
-        sb.append("- 被测体系：自研单套 `com.zl.d76.access`（11 件）；全仓 Spring Security 形制命中 0\n\n");
+        // 计件现算（R2 修正：曾硬编码 11 件，与 AM-01 在册 12 件分叉）
+        long accessCount = LayerModel.scanMainSource().stream()
+                .filter(u -> u.packageName().equals(LayerModel.PACKAGE_ROOT + ".access"))
+                .count();
+        sb.append("- 被测体系：自研单套 `com.zl.d76.access`（").append(accessCount)
+                .append(" 件，与 AM-01 同源现算）；全仓 Spring Security 形制命中 0\n\n");
 
         sb.append("## 一、逐臂结果\n\n");
         sb.append("| 臂号 | 主题 | 结果 | 证据要点 |\n| --- | --- | --- | --- |\n");
@@ -506,6 +533,12 @@ class SecurityBoundaryRegressionTest {
         sb.append("| SR-08 | 端点三处双锁 | PASS | ").append(sites.size())
                 .append(" 处字面量同值：`").append(endpoint).append("` |\n");
         sb.append("| AM-01…13 | 越权／伪造 userId／跨会话／跨部门／管理员边界 | PASS | 见 permission-matrix.md |\n");
+        // R2 追加：整改族在册并同轮执行（SR2-01…06 属单元/结构层，结果在本件同进程可复现）
+        sb.append("| SR2-01…06 | R2 整改锁：启动闸真值表／租户轴接线／dev 身份三层消失／谓词前移位点序／")
+                .append("R1 判据防弱化／三态口径一致性 | PASS | 见 `SecurityRemediationR2Test`（本件同批执行） |\n");
+        sb.append("| SR2-B01…03 | 真实容器启动闸＋真实 HTTP 越权＋真实库租户对账 | ")
+                .append("本件所在默认轮 NOT RUN | 受 `D76_BOOT_RUN=true` 门控，")
+                .append("结果只以 `security/r2-boot-http-evidence.md` 为准，不由本表推定 |\n");
 
         sb.append("\n### 进程内台账（按执行顺序）\n\n");
         for (String line : LEDGER) {
@@ -533,23 +566,32 @@ class SecurityBoundaryRegressionTest {
 
         sb.append("\n## 四、未执行项（NOT RUN，禁当作通过）\n\n");
         sb.append("| 项 | 原因 | 替代证据 | 残余风险 |\n| --- | --- | --- | --- |\n");
-        sb.append("| 真实 boot＋DB＋凭据行的 HTTP 越权全链路 | 需 `app.access.enabled=true` 启动态与真实凭据行（涉及库写授权） | ")
-                .append("SR-02/03 在 Filter 级用 mock 凭据表复现同一分支；AM 族在 Service 级取证")
-                .append(" | 容器装配与传输层接线未被本轮覆盖 |\n");
-        sb.append("| `d76_admin_audit` 落库行对账 | 需数据库授权与真实管理员动作 | ")
-                .append("SR-06 以审计探针接口验证判定逻辑（在册 P08/P09 口径）")
-                .append(" | 审计行真实写入属 boot 族既有证据范围，本轮不复用他代数字 |\n");
-        sb.append("| 提示词写端点的开启态实测 | 该门禁仅在 `app.access.enabled=true` 装配生效 | ")
-                .append("AM-04/05 锁源码形制；SD-05 反向防回潮")
-                .append(" | 关闭态行为与改动前逐字一致（零差异），开启态待 boot 轮验证 |\n");
+        sb.append("| 真实 boot＋DB＋凭据行的 HTTP 越权全链路（**默认轮**） | 本件跑在 `D76_BOOT_RUN` 未置真的默认轮，"
+                + "boot 族按门控跳过，属本表口径下的 NOT RUN | ")
+                .append("R2 已另立 `AccessAssemblyR2BootTest`（SR2-B01…03）在 `D76_BOOT_RUN=true` 轮真实执行：")
+                .append("prod 档关鉴权拒启动、默认档匿名与伪造 dev 头全拒、跨租户读他人会话被拒、真实库租户列与历史 NULL 对账；")
+                .append("见 `security/r2-boot-http-evidence.md`（PASS 证据只在该件，本表不推定）")
+                .append(" | 两轮全量（默认轮）之间若闸件装配被改坏，需靠 boot 轮而非默认轮发现，故 boot 轮必须纳入发布前必跑清单 |\n");
+        sb.append("| `d76_admin_audit` 落库行对账 | 真实库实测该表不存在（登记 DEF-14，建表属 DDL 需授权） | ")
+                .append("SR-06 以审计探针接口验证判定逻辑（在册 P08/P09 口径）；SR2-B 的拒绝事件取证以响应体断言留痕")
+                .append(" | 拒绝/越权事件无持久化审计面，事后不可对账 |\n");
+        sb.append("| 提示词 4 枚写端点的开启态 ADMIN 实测 | SR2-B03 登记的合成凭据为 USER 角色，未含 ADMIN 角色凭据 | ")
+                .append("AM-04/05 锁源码形制；SD-05 反向防回潮；SR2-B02 已实测开启态匿名读面被拒")
+                .append(" | 写面的 ADMIN 分支（requireAdmin 的通过与拒绝两侧）仍未在真实 HTTP 上取证 |\n");
 
         sb.append("\n## 五、结论\n\n");
         sb.append("- 任务书要求的五类越权场景全部有可执行守卫，且判据建立在当前源码与真实代数上（非注释、非历史数字）。\n");
-        sb.append("- 本代最严重的两个安全问题不在代码细节里：")
-                .append("**默认态整套鉴权不装配**（DEF-01）与**会话面缺租户轴**（DEF-02）；")
-                .append("两者分别需用户裁决与 DDL 授权，本轮只做锁定与登记。\n");
+        sb.append("- R1 认定的两个最严重问题（**默认态整套鉴权不装配**＝DEF-01、**会话面缺租户轴**＝DEF-02）"
+                + "已在 R2 按用户授权整改并闭合：默认改为 `${APP_ACCESS_ENABLED:true}` ＋ 生产档启动闸拒启动；"
+                + "会话双表加租户/部门轴且「NULL＝未归属＝读取一律拒绝」。\n");
+        sb.append("- 闭合不是只看单测：DEF-01 由真实容器（prod 档拒启动、默认档装配）取证，"
+                + "DEF-02 由真实库迁移（列/索引/行数/幂等）＋真实 HTTP 跨租户拒取证；"
+                + "「单元绿但运行时不生效」的取证形制缺陷本身也已登记（DEF-15）并修复。\n");
         sb.append("- 在册执行器断轴已消除：`PermissionMatrixRunner` 从「零引用死代码」变为被 SR-06/07 驱动，")
                 .append("并由 SR-07 自证检出能力。\n");
+        sb.append("- 仍开放：DEF-11（历史 2604 行无法可靠归属）、DEF-12（`prompt_template` 无租户列）、")
+                .append("DEF-13（默认启用后的凭据发放与可用性反转）、DEF-14（无持久化审计表）；")
+                .append("故本代不得宣称「D76 安全整改全部通过」。\n");
         return sb.toString();
     }
 
@@ -622,5 +664,21 @@ class SecurityBoundaryRegressionTest {
             out.add(m.group(1));
         }
         return out;
+    }
+
+    /**
+     * 判定某注解是否被「施加」，而非仅在 javadoc／字符串里被提及。
+     *
+     * <p>{@code SecurityScan.sourceOf} 返回整份源码（含注释），而启动闸的类注释必须解释
+     * {@code AccessConfiguration} 的条件装配形制，故裸 {@code contains} 会误命中。
+     * 口径＝行首（允许缩进）出现该注解。</p>
+     */
+    private static boolean hasAnnotation(String source, String annotation) {
+        for (String line : source.split("\n")) {
+            if (line.trim().startsWith(annotation)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

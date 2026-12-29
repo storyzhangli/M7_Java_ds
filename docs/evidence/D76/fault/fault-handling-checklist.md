@@ -1,7 +1,7 @@
 # D76 故障处理清单｜五类故障的恢复面与终止面（现算件）
 
 - 本代模块：`D76_AW_RAIR`（主题：可恢复性与幂等回归；骨架来源：D71 迁移，零 DDL、零 MQ）
-- 批次：`D76-F2-full-r2`　生成件：`RegressDeliverablesTest#generateFaultChecklist`
+- 批次：`D76-R2-full-r2`　生成件：`RegressDeliverablesTest#generateFaultChecklist`
 - 数字口径：以下全部数字由本件运行时现算（`RegressRound`／`RecoverableNodeCatalog`／`IdempotencyKeyLedger`），零手抄、零历史快照
 - 判定四态：`HELD` 已验成立／`DRIFT` 回归漂移／`NOT_RUN` 未执行／`UNKNOWN` 依据缺失——后两态一律不计通过
 

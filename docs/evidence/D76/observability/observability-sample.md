@@ -1,7 +1,7 @@
 # 可观测样例（D76_AW_WSAO 当日交付物①）
 
 - 本代模块：`D76_AW_WSAO`（主题：工作流安全与可观测性；骨架来源：D72 迁移，零 DDL、零 MQ）
-- 批次：`D76-F2-full-r2`　生成件：`ObservDeliverablesTest#renderSampleFile`
+- 批次：`D76-R2-full-r2`　生成件：`ObservDeliverablesTest#renderSampleFile`
 - 数据源：内存确定性夹具（`ObservFixtures`，TraceId 由 sha256 派生）＋五臂决策矩阵；真库臂留痕另见 `docs/evidence/D76/db/boot-observ-trace.md`
 - 数字口径：以下全部枚数、耗时、跳数由本件运行时现算，零手抄、零历史快照
 
@@ -166,3 +166,29 @@
 
 - 轨数：9（直轴 7／二跳 2）
 - 步骤名取值口径与状态轴权威枚举逐轨登记于 `ObservTrack`，本件不复述常量值
+
+<!-- R1-RUNTIME-BEGIN -->
+
+## 真实执行段（R1·boot 臂真库读出，非夹具）
+
+- 生成者：`ObservRuntimeBootTest`（`D76_BOOT_RUN=true`）；批次：`D76-R2-full-r2`。
+- 关联号：`33568dc6eac5674e613221e522dfd1c4`；出数轨 STEP、STATE、TOOL、ROUTE、RECOVERY；缺数轨 RUN、APPROVAL、RESUME、DRAFT；异租户拒读行数=0。
+- 下表来源列逐条标 `RUNTIME`（读自 MySQL 在册九表与工具台账文件），与本件上文夹具段分栏；同轴混装会被 `SOURCE_MIXED`（BLOCK）打红。
+
+| 轨 | TraceId | run | 步骤名称 | 耗时 | 序号 | 状态 | 失败码 | 身份来源 | 脱敏 | 租户 | 用户 | 来源 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 主链步骤 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | AUTHZ/INPUT_VALIDATE | 2 ms | 1 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 主链步骤 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | CLASSIFY/INTENT_CLASSIFY | 2 ms | 2 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 主链步骤 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | CONTEXT_LOAD/EVIDENCE_RETRIEVAL | 182 ms | 3 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 主链步骤 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | EMIT/ANSWER_GENERATION | 0 ms | 4 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 主链步骤 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | AUDIT/GOVERNANCE | 17 ms | 5 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 状态机 | `33568dc6eac5674e613221e522dfd1c4` | `WFS-fa27ebd12cd745c1b0deaf132828a20a` | AUDIT | 278 ms | 6 | SUCCEEDED | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | two-fixture-d76-ri-user-a | 真实运行 |
+| 路由决策 | `33568dc6eac5674e613221e522dfd1c4` | — | KNOWLEDGE_QA／ANSWER | 无耗时轴 | 无序数轴 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+| 工具台账 | `33568dc6eac5674e613221e522dfd1c4` | — | search_fault_manual | 26 ms | 1 | OK | — | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | two-fixture-d76-ri-user-a | 真实运行 |
+| 恢复尝试 | `（经 run_id 二跳）` | `WFS-5747e93981e09bb23acfb8cefc133c26` | EVIDENCE_EMPTY／RETRIEVE | 无耗时轴 | 1 | FAILED | `NO_EVIDENCE` | 服务端可信 | 已脱敏 | two-fixture-d76-ri-a | — | 真实运行 |
+
+- 记录行数（统计口径：本臂 `RuntimeObservationAdapter#observe` 实返行数）=9。
+- 缺数轨原因（逐轨取自降级台账，禁把缺数读成零命中即通过）：降级 4 条（关联键零行 4）。
+- 在册边界：`two_workflow_run` 在产线无写入方（DEC-R1-16），故 RUN 轨缺数属预期；TOOL 轨需两份 JSONL 同 traceId 成行，本臂未驱动真实工具调用即落缺数原因。
+
+<!-- R1-RUNTIME-END -->

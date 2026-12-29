@@ -1,13 +1,13 @@
 # D76 恢复测试｜可恢复节点与重启等价（现算件）
 
 - 本代模块：`D76_AW_RAIR`（主题：可恢复性与幂等回归；骨架来源：D71 迁移，零 DDL、零 MQ）
-- 批次：`D76-F2-full-r2`　生成件：`RegressDeliverablesTest#generateRecoveryTest`
+- 批次：`D76-R2-full-r2`　生成件：`RegressDeliverablesTest#generateRecoveryTest`
 - 数字口径：以下全部数字由本件运行时现算（`RegressRound`／`RecoverableNodeCatalog`／`IdempotencyKeyLedger`），零手抄、零历史快照
 - 判定四态：`HELD` 已验成立／`DRIFT` 回归漂移／`NOT_RUN` 未执行／`UNKNOWN` 依据缺失——后两态一律不计通过
 
 ## 1. 结论
 
-- 用例 24 例、断言 88 条全部现算执行：本代模块=D76_AW_RAIR 批次=D76-F2-full-r2-recover 用例=24 断言=88 HELD=24 DRIFT=0 NOT_RUN=0 UNKNOWN=0
+- 用例 24 例、断言 88 条全部现算执行：本代模块=D76_AW_RAIR 批次=D76-R2-full-r2-recover 用例=24 断言=88 HELD=24 DRIFT=0 NOT_RUN=0 UNKNOWN=0
 - 两轮独立回放（同进程内二次装配）摘要串逐字相同：`R01=HELD=3/R02=HELD=3/R03=HELD=3/R04=HELD=4/R05=HELD=3/R06=HELD=3/R07=HELD=3/R08=HELD=3/R09=HELD=4/R10=HELD=3/R11=HELD=3/R12=HELD=4/R13=HELD=3/R14=HELD=4/R15=HELD=5/R16=HELD=4/R17=HELD=4/R18=HELD=4/R19=HELD=5/R20=HELD=5/R21=HELD=4/R22=HELD=4/R23=HELD=3/R24=HELD=4/`
 - 重启等价口径：本代以<b>再次装配判定件与账册</b>为新进程语义（判定无内存态）。两条轴分开外显，不得互相冒充——① 真库臂（uk 真拦、重放返零、跨实例读同形）：NOT RUN（无库面证据件；库面事实暂以 DDL 现扫为据）；② 真 JVM 重启臂（容器重建）：NOT RUN，仅以 ① 的 RB-2 等价替代，据此不得写「真重启已验」
 - 零新增调度器与零消息队列：本包源码剥注释后零 `@Scheduled`／`@Async`／`amqp`／`kafka`／手工线程命中（RS-3b 现扫）

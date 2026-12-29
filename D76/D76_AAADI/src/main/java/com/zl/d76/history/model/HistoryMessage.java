@@ -18,6 +18,12 @@ public class HistoryMessage {
 
     private String ownerId;
 
+    /** 归属租户（D76-R2／DEF-02 冗余列，与会话一致；null=未归属，禁读）。 */
+    private String tenantId;
+
+    /** 归属部门（D76-R2／DEF-02，可空）。 */
+    private String deptId;
+
     private int sequenceNo;
 
     private String role;
@@ -58,6 +64,22 @@ public class HistoryMessage {
 
     public void setOwnerId(String ownerId) {
         this.ownerId = ownerId;
+    }
+
+    public String getTenantId() {
+        return tenantId;
+    }
+
+    public void setTenantId(String tenantId) {
+        this.tenantId = tenantId;
+    }
+
+    public String getDeptId() {
+        return deptId;
+    }
+
+    public void setDeptId(String deptId) {
+        this.deptId = deptId;
     }
 
     public int getSequenceNo() {

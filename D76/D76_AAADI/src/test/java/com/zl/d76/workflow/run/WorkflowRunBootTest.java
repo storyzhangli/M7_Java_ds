@@ -58,6 +58,9 @@ import static org.junit.jupiter.api.Assertions.*;
         "app.tool.enabled=false",
         "spring.ai.mcp.server.enabled=false",
         "app.ai.mode=mock",
+        // R2/DEF-13：主配置默认已翻为启用，本件不涉 HTTP 面，显式钉住关闭态以免继承值随代漂移。
+        // 属"取值显式化"而非放宽：开启态的真实越权面由 AccessAssemblyR2BootTest（SR2-B 族）覆盖。
+        "app.access.enabled=false",
         "logging.level.root=WARN",
 })
 @Import(WorkflowRunBootTest.WfBootTestFixture.class)

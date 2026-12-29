@@ -412,7 +412,10 @@ public final class MainlineFixture {
         Boolean lastRetrieveEnabled;
 
         StubOrchestrator() {
-            super(null, null, new AiProperties());
+            // D76-R2／DEF-04：构造点新增 4 枚可选装配 Provider。本替身覆写 chat()，
+            // 不触达谓词构造路径，故按「bean 缺席」传 null（等价于关闭态零差异），
+            // 不在替身里伪造鉴权上下文。
+            super(null, null, new AiProperties(), null, null, null, null);
         }
 
         @Override

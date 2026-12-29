@@ -1,9 +1,9 @@
 # D76 安全测试结果（SR 族现算）
 
-- 批次：D76-F2-full-r2
+- 批次：D76-R2-full-r2
 - 生成件：`SecurityBoundaryRegressionTest#SR-08`（内容由同进程台账产出，非事后补写）
 - 判定口径：`PASS`＝本进程已执行且通过；`NOT RUN`＝未执行，**不得当作通过**
-- 被测体系：自研单套 `com.zl.d76.access`（11 件）；全仓 Spring Security 形制命中 0
+- 被测体系：自研单套 `com.zl.d76.access`（12 件，与 AM-01 同源现算）；全仓 Spring Security 形制命中 0
 
 ## 一、逐臂结果
 
@@ -18,6 +18,8 @@
 | SR-07 | 合成泄漏反证 | PASS | 植入泄漏即判 FAIL（证明矩阵具备检出能力，非恒绿） |
 | SR-08 | 端点三处双锁 | PASS | 3 处字面量同值：`/api/v1/mcp` |
 | AM-01…13 | 越权／伪造 userId／跨会话／跨部门／管理员边界 | PASS | 见 permission-matrix.md |
+| SR2-01…06 | R2 整改锁：启动闸真值表／租户轴接线／dev 身份三层消失／谓词前移位点序／R1 判据防弱化／三态口径一致性 | PASS | 见 `SecurityRemediationR2Test`（本件同批执行） |
+| SR2-B01…03 | 真实容器启动闸＋真实 HTTP 越权＋真实库租户对账 | 本件所在默认轮 NOT RUN | 受 `D76_BOOT_RUN=true` 门控，结果只以 `security/r2-boot-http-evidence.md` 为准，不由本表推定 |
 
 ### 进程内台账（按执行顺序）
 
@@ -34,8 +36,8 @@
 | 源件 | 出现的端点字面量 |
 | --- | --- |
 | `McpErrorBodySanitizingServlet` | [] |
-| `AuthContextFilter` | [/api/v1/mcp] |
 | `McpServerTransportConfiguration` | [/api/v1/mcp] |
+| `AuthContextFilter` | [/api/v1/mcp] |
 
 身份闸（`AuthContextFilter.MCP_ENDPOINT_PATH`）与传输面端点常量、错误收敛 Servlet 的注册路径必须同值：任一处改写，MCP 面的拒绝就会退回「HTTP 200＋业务信封」形制，客户端只能得到握手超时（在册 D-04 病灶）。
 
@@ -55,12 +57,14 @@
 
 | 项 | 原因 | 替代证据 | 残余风险 |
 | --- | --- | --- | --- |
-| 真实 boot＋DB＋凭据行的 HTTP 越权全链路 | 需 `app.access.enabled=true` 启动态与真实凭据行（涉及库写授权） | SR-02/03 在 Filter 级用 mock 凭据表复现同一分支；AM 族在 Service 级取证 | 容器装配与传输层接线未被本轮覆盖 |
-| `d76_admin_audit` 落库行对账 | 需数据库授权与真实管理员动作 | SR-06 以审计探针接口验证判定逻辑（在册 P08/P09 口径） | 审计行真实写入属 boot 族既有证据范围，本轮不复用他代数字 |
-| 提示词写端点的开启态实测 | 该门禁仅在 `app.access.enabled=true` 装配生效 | AM-04/05 锁源码形制；SD-05 反向防回潮 | 关闭态行为与改动前逐字一致（零差异），开启态待 boot 轮验证 |
+| 真实 boot＋DB＋凭据行的 HTTP 越权全链路（**默认轮**） | 本件跑在 `D76_BOOT_RUN` 未置真的默认轮，boot 族按门控跳过，属本表口径下的 NOT RUN | R2 已另立 `AccessAssemblyR2BootTest`（SR2-B01…03）在 `D76_BOOT_RUN=true` 轮真实执行：prod 档关鉴权拒启动、默认档匿名与伪造 dev 头全拒、跨租户读他人会话被拒、真实库租户列与历史 NULL 对账；见 `security/r2-boot-http-evidence.md`（PASS 证据只在该件，本表不推定） | 两轮全量（默认轮）之间若闸件装配被改坏，需靠 boot 轮而非默认轮发现，故 boot 轮必须纳入发布前必跑清单 |
+| `d76_admin_audit` 落库行对账 | 真实库实测该表不存在（登记 DEF-14，建表属 DDL 需授权） | SR-06 以审计探针接口验证判定逻辑（在册 P08/P09 口径）；SR2-B 的拒绝事件取证以响应体断言留痕 | 拒绝/越权事件无持久化审计面，事后不可对账 |
+| 提示词 4 枚写端点的开启态 ADMIN 实测 | SR2-B03 登记的合成凭据为 USER 角色，未含 ADMIN 角色凭据 | AM-04/05 锁源码形制；SD-05 反向防回潮；SR2-B02 已实测开启态匿名读面被拒 | 写面的 ADMIN 分支（requireAdmin 的通过与拒绝两侧）仍未在真实 HTTP 上取证 |
 
 ## 五、结论
 
 - 任务书要求的五类越权场景全部有可执行守卫，且判据建立在当前源码与真实代数上（非注释、非历史数字）。
-- 本代最严重的两个安全问题不在代码细节里：**默认态整套鉴权不装配**（DEF-01）与**会话面缺租户轴**（DEF-02）；两者分别需用户裁决与 DDL 授权，本轮只做锁定与登记。
+- R1 认定的两个最严重问题（**默认态整套鉴权不装配**＝DEF-01、**会话面缺租户轴**＝DEF-02）已在 R2 按用户授权整改并闭合：默认改为 `${APP_ACCESS_ENABLED:true}` ＋ 生产档启动闸拒启动；会话双表加租户/部门轴且「NULL＝未归属＝读取一律拒绝」。
+- 闭合不是只看单测：DEF-01 由真实容器（prod 档拒启动、默认档装配）取证，DEF-02 由真实库迁移（列/索引/行数/幂等）＋真实 HTTP 跨租户拒取证；「单元绿但运行时不生效」的取证形制缺陷本身也已登记（DEF-15）并修复。
 - 在册执行器断轴已消除：`PermissionMatrixRunner` 从「零引用死代码」变为被 SR-06/07 驱动，并由 SR-07 自证检出能力。
+- 仍开放：DEF-11（历史 2604 行无法可靠归属）、DEF-12（`prompt_template` 无租户列）、DEF-13（默认启用后的凭据发放与可用性反转）、DEF-14（无持久化审计表）；故本代不得宣称「D76 安全整改全部通过」。

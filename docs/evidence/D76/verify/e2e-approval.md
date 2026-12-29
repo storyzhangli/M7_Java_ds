@@ -1,7 +1,7 @@
 # D76 交付物｜人工审批端到端判据件（现算）
 
 - 生成器：`ApprovalFlowDeliverablesTest#DL-03`
-- 批次 ID：`D76-F2-full-r2`（P2-01 第 4 条；未注入即 UNKNOWN）
+- 批次 ID：`D76-R2-full-r2`（P2-01 第 4 条；未注入即 UNKNOWN）
 - 判据来源：`ApprovalFlowBootTest` 源码扫描（@Test 枚数与 E2E 编号为在册事实，非手写）
 - 门控变量：`D76_BOOT_RUN=true`；夹具租户：`two-fixture-d76-approval` 的 e2e 变体 `two-fixture-d76-e2e`
 - 统计口径：@Test 枚数 = 6（只数独占一行的裸 `@Test`，排除 `@TestInstance`／`@TestPropertySource`）；E2E 编号枚数 = 6（现算自源码，非手写）
@@ -21,7 +21,7 @@
 
 - 状态：<b>NOT RUN（本轮门 `D76_BOOT_RUN` 未开，boot 族未执行；证据件缺失，不得作为本轮通过依据）</b>
 - 门控 `D76_BOOT_RUN` 当前值 = null
-- 本轮批次 `D76_BATCH_ID` = D76-F2-full-r2
+- 本轮批次 `D76_BATCH_ID` = D76-R2-full-r2
 - 证据件内批次 ID = 无标识 → UNKNOWN（R1 遗留件形制，不回填历史件冒充本轮）
 - 批次可归属（本轮批次 == 证据件批次） = false
 - boot 证据件存在 = false（路径 `docs/evidence/D76/db/boot-approval-flow.md`）

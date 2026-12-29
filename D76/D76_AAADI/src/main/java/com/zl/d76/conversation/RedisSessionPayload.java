@@ -20,6 +20,9 @@ import java.util.List;
  * @param messages        消息列表（已按 FIFO 上限截断）
  * @param createdAt       创建时间
  * @param updatedAt      最近活动时间
+ * @param tenantId        归属租户（D76-R2／DEF-02 新增，可空）。只由服务端可信上下文写入，
+ *                        读取时与当前上下文交叉校验；旧载荷缺该字段（反序列化为 null）时，
+ *                        仅在无可信上下文（鉴权关闭态）下兼容，开启态一律拒绝命中。
  */
 public record RedisSessionPayload(
         String sessionId,
@@ -28,6 +31,16 @@ public record RedisSessionPayload(
         int templateVersion,
         List<ConversationMessage> messages,
         LocalDateTime createdAt,
-        LocalDateTime updatedAt
+        LocalDateTime updatedAt,
+        String tenantId
 ) {
+
+    /**
+     * 兼容既有 7 参构造点（DEF-02 前的形制）：租户置空，由写入方显式改用全参构造。
+     */
+    public RedisSessionPayload(String sessionId, String scene, String templateId, int templateVersion,
+                               List<ConversationMessage> messages, LocalDateTime createdAt,
+                               LocalDateTime updatedAt) {
+        this(sessionId, scene, templateId, templateVersion, messages, createdAt, updatedAt, null);
+    }
 }

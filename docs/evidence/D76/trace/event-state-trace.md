@@ -1,6 +1,6 @@
 # 事件／状态轨迹（D76_AW_WSAO 当日交付物②）
 
-- 本代模块：`D76_AW_WSAO`　批次：`D76-F2-full-r2`
+- 本代模块：`D76_AW_WSAO`　批次：`D76-R2-full-r2`
 - 生成件：`ObservDeliverablesTest#renderTraceFile`（折叠口 `EventStateTrace#fromLedger`）
 - 口径：纵向时序（单实例 hop 链）；横向跨轨关联见交付物①，两者判据不重叠
 - 事件种类封闭：`STEP_APPEND`（步骤轨只追加）／`STATE_CAS`（状态轨可改写，无步骤轨时的退化形制）
@@ -181,3 +181,27 @@ graph TD
   H2 --> H3
 ```
 
+<!-- R1-RUNTIME-BEGIN -->
+
+## 真实执行段（R1·一次真实 HTTP 对话链的完整 TraceId 关联）
+
+- 关联号：`33568dc6eac5674e613221e522dfd1c4`（由入站 `X-Request-Id` 经清洗后建立，非测试自铸）；runId 见下表；链号取本臂 `LoopGuard.newChainId()`。
+- 关联范围（统计口径：本臂实采记录数）=9 条；出数轨 STEP、STATE、TOOL、ROUTE、RECOVERY。
+- 耗时列口径：STEP 轨取 `finished_at-started_at`，缺任一端落占位 `-1`（与「耗时 0」严格区分）；序号列取库面 `step_seq`。
+
+| 序 | 轨 | 步骤名称 | 状态码 | 失败码 | 耗时(ms) | 关联轴 | 来源 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | STEP | AUTHZ/INPUT_VALIDATE | ANSWER | 无 | 2 | DIRECT | RUNTIME |
+| 2 | STEP | CLASSIFY/INTENT_CLASSIFY | CLARIFY | 无 | 2 | DIRECT | RUNTIME |
+| 3 | STEP | CONTEXT_LOAD/EVIDENCE_RETRIEVAL | CLARIFY | 无 | 182 | DIRECT | RUNTIME |
+| 4 | STEP | EMIT/ANSWER_GENERATION | CLARIFY | 无 | 0 | DIRECT | RUNTIME |
+| 5 | STEP | AUDIT/GOVERNANCE | ANSWER | 无 | 17 | DIRECT | RUNTIME |
+| 6 | STATE | AUDIT | SUCCEEDED | 无 | 278 | DIRECT | RUNTIME |
+| 7 | ROUTE | KNOWLEDGE_QA／ANSWER | ANSWER | 无 | -1 | DIRECT | RUNTIME |
+| 8 | TOOL | search_fault_manual | OK | 无 | 26 | DIRECT | RUNTIME |
+| 9 | RECOVERY | EVIDENCE_EMPTY／RETRIEVE | FAILED | NO_EVIDENCE | -1 | BRIDGE | RUNTIME |
+
+- 状态迁移自证：STEP 轨逐行来自 `two_mainline_step`（按 `step_seq` 升序），STATE 轨来自 `two_workflow_state` 的 CAS 版本链；两轨同 traceId 归桶即为「事件轴与状态轴同请求」的关联证据。
+- 与本件上文夹具段的区别：上文是构造账的形制演示（来源 `FIXTURE`），本段是真库读出（来源 `RUNTIME`），二者不得合并计数。
+
+<!-- R1-RUNTIME-END -->

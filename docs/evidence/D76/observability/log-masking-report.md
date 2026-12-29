@@ -1,7 +1,7 @@
 # R1 日志脱敏报告（真实 HTTP 出口取证）
 
 > 生成者：`ObservHttpOutletTest#producesLogMaskingReport`（OH-09，本臂跑完即写，写完回读自证）。
-> 批次：`D76-F2-full-r2`（现读环境变量 `D76_BATCH_ID`；未注入即显式记为未注入，禁伪造批次号）。
+> 批次：`D76-R2-full-r2`（现读环境变量 `D76_BATCH_ID`；未注入即显式记为未注入，禁伪造批次号）。
 > 取证出口：logback logger `ACCESS_LOG`，由 `TraceIdFilter` ＋ `CachedBodyAccessLogFilter` 真实过滤器链产出；本族此前 ListAppender 命中 0 件，属本轮从零建立的能力。
 
 ## 一、在册字段清单（现读配置，非手填）
@@ -34,8 +34,8 @@ requestBody: {"password":"pwd-R3AL-5d2e8a40f3a1c7b5","access_token":"Sk-RE4L-TOK
 出口行（采自 `ACCESS_LOG`，本臂实采 2 行；掩码占位出现 7 次）：
 
 ```json
-{"event":"HTTP_REQUEST","traceId":"681e502cf5644328bf22f531dd24ab77","requestId":"681e502cf5644328bf22f531dd24ab77","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","X-Api-Key":"*****","cookie":"*****","password":"*****","Content-Length":"180"},"requestBody":{"contentType":"application/json","size":180,"body":"{\"password\":\"*****\",\"access_token\":\"*****\",\"message\":\"*****\",\"deviceId\":\"DEV-R1-07\",\"tenantId\":\"T-R1-visible\"}","truncated":false}}
-{"event":"HTTP_RESPONSE","traceId":"681e502cf5644328bf22f531dd24ab77","requestId":"681e502cf5644328bf22f531dd24ab77","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+{"event":"HTTP_REQUEST","traceId":"4eeebd2b6abe4039bc830d21d9d2d1e3","requestId":"4eeebd2b6abe4039bc830d21d9d2d1e3","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","X-Api-Key":"*****","cookie":"*****","password":"*****","Content-Length":"180"},"requestBody":{"contentType":"application/json","size":180,"body":"{\"password\":\"*****\",\"access_token\":\"*****\",\"message\":\"*****\",\"deviceId\":\"DEV-R1-07\",\"tenantId\":\"T-R1-visible\"}","truncated":false}}
+{"event":"HTTP_RESPONSE","traceId":"4eeebd2b6abe4039bc830d21d9d2d1e3","requestId":"4eeebd2b6abe4039bc830d21d9d2d1e3","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
 ```
 
 ### 帧 B：超长体（截断态）
@@ -43,7 +43,7 @@ requestBody: {"password":"pwd-R3AL-5d2e8a40f3a1c7b5","access_token":"Sk-RE4L-TOK
 入站体长度=2458（`blob` 字段 2448 字符）；出口行节选：
 
 ```json
-{"event":"HTTP_REQUEST","traceId":"9c3031dbfc9e48928e6239f45aebd0ec","requestId":"9c3031dbfc9e48928e6239f45aebd0ec","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Content-Length":"2459"},"requestBody":{"contentType":"application/json","size":2459,"body":"{\"blob\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
+{"event":"HTTP_REQUEST","traceId":"447614303c0144b19813a8155fa7cb30","requestId":"447614303c0144b19813a8155fa7cb30","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Content-Length":"2459"},"requestBody":{"contentType":"application/json","size":2459,"body":"{\"blob\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz
 …（本臂仅节选，全文见该次运行出口）
 ```
 
@@ -52,8 +52,8 @@ requestBody: {"password":"pwd-R3AL-5d2e8a40f3a1c7b5","access_token":"Sk-RE4L-TOK
 出口行节选：
 
 ```json
-{"event":"HTTP_REQUEST","traceId":"681e502cf5644328bf22f531dd24ab77","requestId":"681e502cf5644328bf22f531dd24ab77","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","X-Api-Key":"*****","cookie":"*****","password":"*****","Content-Length":"180"},"requestBody":{"contentType":"application/json","size":180,"body":"{\"password\":\"*****\",\"access_token\":\"*****\",\"message\":\"*****\",\"deviceId\":\"DEV-R1-07\",\"tenantId\":\"T-R1-visible\"}","truncated":false}}
-{"event":"HTTP_RESPONSE","traceId":"681e502cf5644328bf22f531dd24ab77","requestId":"681e502cf5644328bf22f531dd24ab77","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+{"event":"HTTP_REQUEST","traceId":"4eeebd2b6abe4039bc830d21d9d2d1e3","requestId":"4eeebd2b6abe4039bc830d21d9d2d1e3","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","X-Api-Key":"*****","cookie":"*****","password":"*****","Content-Length":"180"},"requestBody":{"contentType":"application/json","size":180,"body":"{\"password\":\"*****\",\"access_token\":\"*****\",\"message\":\"*****\",\"deviceId\":\"DEV-R1-07\",\"tenantId\":\"T-R1-visible\"}","truncated":false}}
+{"event":"HTTP_RESPONSE","traceId":"4eeebd2b6abe4039bc830d21d9d2d1e3","requestId":"4eeebd2b6abe4039bc830d21d9d2d1e3","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
 {"event":"HTTP_REQUEST"
 …（本臂仅节选，全文见该次运行出口）
 ```

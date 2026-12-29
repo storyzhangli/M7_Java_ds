@@ -1,14 +1,14 @@
 # 配置矩阵（D76 生成件）
 
 - 生成：`ConfigLayeringTest#writesConfigMatrix`（数字与本族断言同源）
-- 批次：D76-F2-full-r2
-- 口径：ENV 名去重 129 枚；布尔默认 22 枚（true 7／false 15）；绑定前缀 21 枚
+- 批次：D76-R2-full-r2
+- 口径：ENV 名去重 129 枚；布尔默认 22 枚（true 8／false 14）；绑定前缀 21 枚
 
 ## 一、分层机制总览
 
 | 机制 | 位置 | 数量 | 说明 |
 |---|---|---|---|
-| 主配置入口 | `src/main/resources/application.yml` | 1 份（525 行） | 唯一权威入口，无内嵌 `---` 分支 |
+| 主配置入口 | `src/main/resources/application.yml` | 1 份（551 行） | 唯一权威入口，无内嵌 `---` 分支 |
 | ENV 占位符 | 主 yml `${ENV:default}` | 129 枚去重／134 次出现 | <b>本代真正的环境差异承载面</b> |
 | profile 件 | `src/test/resources/application-<name>.yml` | 6 份 | 分层完全在测试侧，main 侧无 profile 件 |
 | 模板件 | `application-local.yml.example` | 1 份 | 不参与激活（非 .yml 后缀） |
@@ -28,9 +28,10 @@
 
 ## 三、开关默认值清单（主 yml，现算）
 
-### 3.1 默认 true（7 枚，全部在册）
+### 3.1 默认 true（8 枚，全部在册）
 
 - `ACCESS_LOG_ENABLED` = true
+- `APP_ACCESS_ENABLED` = true
 - `EMBEDDING_ENABLED` = true
 - `KNOWLEDGE_TABLE_ENABLED` = true
 - `PROMPT_CACHE_ENABLED` = true
@@ -38,9 +39,8 @@
 - `TWO_EMBEDDING_KEY_REQUIRED` = true
 - `TWO_PGVECTOR_ENABLED` = true
 
-### 3.2 默认 false（15 枚，fail-closed 面）
+### 3.2 默认 false（14 枚，fail-closed 面）
 
-- `APP_ACCESS_ENABLED` = false（安全／暴露／副作用项，必须保持 false）
 - `APP_ACCESS_ENFORCE_ADMIN` = false（安全／暴露／副作用项，必须保持 false）
 - `APP_TOOL_ALLOW_WRITE` = false（安全／暴露／副作用项，必须保持 false）
 - `APP_TOOL_ENABLED` = false（安全／暴露／副作用项，必须保持 false）

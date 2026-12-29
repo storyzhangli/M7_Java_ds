@@ -90,7 +90,7 @@ class AccessControlMatrixTest {
             {"POST /api/v1/equipment/chat", "会话+设备", "INVOKE", "SVC", "EquipmentChatService"},
             {"GET /api/v1/ai/sessions", "会话", "READ", "SVC", "ChatHistoryService"},
             {"GET /api/v1/ai/sessions/{sessionId}/messages", "会话", "READ", "SVC", "ChatHistoryService"},
-            {"POST /api/v1/hybrid/rag/answer", "检索", "INVOKE", "SVC2", "RagOrchestrator"},
+            {"POST /api/v1/hybrid/rag/answer", "检索", "INVOKE", "CTRL", "HybridRagController"},
             {"POST /api/v1/hybrid/retrieval/search", "检索", "READ", "SVC", "HybridSearchService"},
             {"POST /api/v1/hybrid/index/rebuild", "检索", "ADMIN", "CTRL", "HybridSearchController"},
             {"GET /api/v1/knowledge/documents/{documentId}/chunks", "文档", "READ", "CTRL", "KnowledgeDocumentChunkingController"},
@@ -101,7 +101,7 @@ class AccessControlMatrixTest {
             {"GET /api/v1/knowledge/documents/{documentId}/pages", "文档", "READ", "CTRL", "KnowledgeDocumentController"},
             {"DELETE /api/v1/knowledge/documents/{documentId}", "文档", "WRITE", "CTRL", "KnowledgeDocumentLifecycleController"},
             {"POST /api/v1/knowledge/documents/{documentId}/versions", "文档", "WRITE", "CTRL", "KnowledgeDocumentLifecycleController"},
-            {"GET /api/v1/embeddings/model", "文档", "READ", "FLT", "-"},
+            {"GET /api/v1/embeddings/model", "文档", "READ", "CTRL", "EmbeddingController"},
             {"GET /api/v1/knowledge/documents/{documentId}/embeddings", "文档", "READ", "CTRL", "EmbeddingController"},
             {"POST /api/v1/knowledge/retrieval/search", "检索", "READ", "SVC", "SimilarityRetrievalService"},
             {"POST /api/v1/knowledge/retrieval/corpus/index", "检索", "ADMIN", "CTRL", "KnowledgeRetrievalController"},
@@ -119,24 +119,24 @@ class AccessControlMatrixTest {
             {"POST /api/v1/knowledge/documents/{documentId}/vector-index/recover", "文档", "WRITE", "CTRL", "VectorIndexController"},
             {"POST /api/v1/knowledge/documents/{documentId}/vector-index/retry", "文档", "WRITE", "CTRL", "VectorIndexController"},
             {"POST /api/v1/knowledge/vector-index/reconcile", "运维", "ADMIN", "CTRL", "VectorIndexController"},
-            {"GET /api/v1/ai/prompts", "提示词", "READ", "FLT", "-"},
-            {"GET /api/v1/ai/prompts/{templateId}", "提示词", "READ", "FLT", "-"},
-            {"GET /api/v1/ai/prompts/{templateId}/versions", "提示词", "READ", "FLT", "-"},
+            {"GET /api/v1/ai/prompts", "提示词", "READ", "CTRL", "PromptTemplateController"},
+            {"GET /api/v1/ai/prompts/{templateId}", "提示词", "READ", "CTRL", "PromptTemplateController"},
+            {"GET /api/v1/ai/prompts/{templateId}/versions", "提示词", "READ", "CTRL", "PromptTemplateController"},
             {"POST /api/v1/ai/prompts", "提示词", "WRITE", "CTRL", "PromptTemplateController"},
             {"PUT /api/v1/ai/prompts/{templateId}", "提示词", "WRITE", "CTRL", "PromptTemplateController"},
             {"PATCH /api/v1/ai/prompts/{templateId}/status", "提示词", "WRITE", "CTRL", "PromptTemplateController"},
             {"DELETE /api/v1/ai/prompts/{templateId}", "提示词", "WRITE", "CTRL", "PromptTemplateController"},
-            {"GET /api/v1/ai/roles", "提示词", "READ", "FLT", "-"},
-            {"POST /api/v1/rag/answer", "检索", "INVOKE", "SVC2", "RagOrchestrator"},
+            {"GET /api/v1/ai/roles", "提示词", "READ", "CTRL", "PromptTemplateController"},
+            {"POST /api/v1/rag/answer", "检索", "INVOKE", "CTRL", "RagController"},
             {"POST /api/v1/rerank/search", "检索", "READ", "SVC", "SimilarityRetrievalService"},
             {"POST /api/v1/ticket-drafts/{draftId}/approval", "工单", "ADMIN", "CTRL", "TicketApprovalController"},
             {"GET /api/v1/ticket-drafts/{draftId}/approval", "工单", "READ", "CTRL", "TicketApprovalController"},
             {"GET /api/v1/ticket-drafts/{draftId}/audit-trail", "工单", "READ", "CTRL", "TicketApprovalController"},
-            {"GET /api/v1/tools/catalog", "工具", "READ", "FLT", "-"},
-            {"GET /api/v1/tools/{name}/schema", "工具", "READ", "FLT", "-"},
+            {"GET /api/v1/tools/catalog", "工具", "READ", "CTRL", "ToolCatalogController"},
+            {"GET /api/v1/tools/{name}/schema", "工具", "READ", "CTRL", "ToolCatalogController"},
             {"POST /api/v1/tools/invoke", "工具", "INVOKE", "SVC", "ToolInvokeService"},
             {"POST /api/v1/two/knowledge/retrieval/corpus/index", "检索", "ADMIN", "CTRL", "TwoKnowledgeRetrievalController"},
-            {"POST /api/v1/two/knowledge/retrieval/search", "检索", "READ", "SVC2", "TwoSpaceComponents"},
+            {"POST /api/v1/two/knowledge/retrieval/search", "检索", "READ", "CTRL", "TwoKnowledgeRetrievalController"},
             {"GET /api/v1/workflow-runs/{runId}/observation", "运维", "READ", "SVC", "WorkflowObservationQueryService"},
     };
 
@@ -164,7 +164,7 @@ class AccessControlMatrixTest {
 
     @Test
     @Order(1)
-    @DisplayName("AM-01 身份体系唯一：access 包恰 11 件且全仓零 Spring Security 形制")
+    @DisplayName("AM-01 身份体系唯一：access 包恰 12 件且全仓零 Spring Security 形制")
     void accessSystemIsSingleSourced() {
         List<String> accessClasses = new ArrayList<>();
         for (JavaUnit u : LayerModel.scanMainSource()) {
@@ -173,9 +173,13 @@ class AccessControlMatrixTest {
             }
         }
         Collections.sort(accessClasses);
-        assertEquals(List.of("AccessConfiguration", "AccessGuard", "AccessPolicyService",
-                        "AccessProperties", "AuthContext", "AuthContextFilter", "AuthContextHolder",
-                        "AuthPrincipal", "AuthTokenHasher", "McpBearerContext", "PrincipalRepository"),
+        // D76-R2／DEF-01：+AccessAssemblyGuard（鉴权装配启动闸）。
+        // 刻意落在既有 access 包而非新建包，保持「全仓唯一鉴权体系」的构件集合可枚举；
+        // 本臂由 11 件改 12 件是**在册清单同步**，不是放宽——集合仍要求逐字全等。
+        assertEquals(List.of("AccessAssemblyGuard", "AccessConfiguration", "AccessGuard",
+                        "AccessPolicyService", "AccessProperties", "AuthContext", "AuthContextFilter",
+                        "AuthContextHolder", "AuthPrincipal", "AuthTokenHasher", "McpBearerContext",
+                        "PrincipalRepository"),
                 accessClasses,
                 "身份体系构件集合必须与在册清单全等（增删件须先改本判据并说明理由），实=" + accessClasses);
 
@@ -390,20 +394,63 @@ class AccessControlMatrixTest {
 
     @Test
     @Order(7)
-    @DisplayName("AM-07 伪造 userId：无身份时退回在册 owner 通道，非法值被拒（后门可见性锁定）")
+    @DisplayName("AM-07 伪造 userId：开发身份入口默认封死，无身份即拒（DEF-03 闭合锁）")
     void forgedUserIdBehaviourIsLocked() {
         AuthContextHolder.clear();
+        // 关闭态（默认）：请求头完全不参与判定，无服务端身份一律拒
         ChatHistoryService svc = historyService();
-        assertEquals(new HistoryProperties().getDefaultOwner(), svc.resolveOwner(null),
-                "无服务端身份时退回默认 owner（app.history.default-owner）");
-        assertEquals("alice", svc.resolveOwner("  alice  "),
-                "无身份态仍允许 X-Dev-User 指定 owner——这是在册后门，必须由缺陷清单命名（DEF-04）");
-        assertThrows(IllegalArgumentException.class, () -> svc.resolveOwner("bad user!"),
+        IllegalArgumentException required = assertThrows(IllegalArgumentException.class,
+                () -> svc.resolveOwner(null),
+                "无服务端身份且 dev 开关关闭时必须拒绝，不得回退任何匿名 owner");
+        assertTrue(required.getMessage().contains(ChatHistoryService.REASON_AUTH_REQUIRED),
+                "拒绝原因必须是稳定码 AUTH_REQUIRED，实=" + required.getMessage());
+        IllegalArgumentException forged = assertThrows(IllegalArgumentException.class,
+                () -> svc.resolveOwner("alice"),
+                "DEF-03 闭合点：X-Dev-User 头不能再把调用方变成任意 owner");
+        assertTrue(forged.getMessage().contains(ChatHistoryService.REASON_AUTH_REQUIRED),
+                "同一稳定码，不因带不带头而区分（防枚举）");
+
+        // 开启态（仅开发/回归档允许）：头值经白名单校验后生效
+        HistoryProperties devOn = new HistoryProperties();
+        devOn.setDevUserEnabled(true);
+        ChatSessionMapper mapper = Mockito.mock(ChatSessionMapper.class);
+        ChatHistoryService devSvc = new ChatHistoryService(mapper,
+                Mockito.mock(HistoryMessageMapper.class), devOn);
+        assertEquals("alice", devSvc.resolveOwner("  alice  "),
+                "开启态开发身份头仍可用，保证本地开发与既有回归链路不被本轮打断");
+        assertThrows(IllegalArgumentException.class, () -> devSvc.resolveOwner("bad user!"),
                 "owner 头必须过字符白名单，越界即拒（不接受静默清洗）");
-        assertThrows(IllegalArgumentException.class, () -> svc.resolveOwner("x".repeat(65)),
+        assertThrows(IllegalArgumentException.class, () -> devSvc.resolveOwner("x".repeat(65)),
                 "owner 头长度上限 64");
+        assertThrows(IllegalArgumentException.class, () -> devSvc.resolveOwner("   "),
+                "开启态仍拒绝空值：不给匿名归属留后门");
+        // 开启态租户来源必须是服务端常量，且不得读取请求值
+        assertEquals("dev-tenant", devOn.getDevTenant(),
+                "开发态租户取服务端常量 app.ai.history.dev-tenant（客户端无该通道）");
+        ChatHistoryService.SessionActor actor = devSvc.currentActor("alice");
+        assertEquals("dev-tenant", actor.tenantId(),
+                "开发身份模式下的会话租户必须来自服务端常量，实=" + actor.tenantId());
+
+        // 反向防回潮：匿名 owner 通道必须已从代码与配置中移除
         String props = SecurityScan.sourceOf("HistoryProperties");
-        assertTrue(props.contains("X-Dev-User"), "后门头名必须在册可查，不得散落在调用点");
+        assertTrue(props.contains("X-Dev-User"), "开发身份头名必须在册可查，不得散落在调用点");
+        assertTrue(props.contains("devUserEnabled"), "独立开关字段必须在册（DEF-03 的开关证据）");
+        assertFalse(props.contains("defaultOwner"),
+                "匿名 owner 字段必须已移除，回潮即红（这是 DEF-03 的核心修复面）");
+        String service = SecurityScan.sourceOf("ChatHistoryService");
+        assertFalse(service.contains("getDefaultOwner()"),
+                "会话面不得再消费匿名 owner，实命中即 DEF-03 回归");
+        String yml = ToolSurfaceFixture.readSource("src/main/resources/application.yml");
+        boolean ownerKeyActive = false;
+        for (String line : yml.split("\n")) {
+            if (line.trim().startsWith("default-owner:")) {
+                ownerKeyActive = true;
+            }
+        }
+        assertFalse(ownerKeyActive,
+                "主配置不得再出现生效的 default-owner 键（注释中说明其已移除属允许，按行判定）");
+        assertTrue(yml.contains("dev-user-enabled: false"),
+                "主配置必须显式给出 dev-user-enabled: false 的关闭态默认");
     }
 
     // ------------------------------------------------------------------
@@ -412,36 +459,92 @@ class AccessControlMatrixTest {
 
     @Test
     @Order(8)
-    @DisplayName("AM-08 跨会话：不存在与无权访问同型同文案，不泄露资源存在性")
+    @DisplayName("AM-08 跨会话：不存在／未归属／他人会话同型同文案，不泄露资源存在性（DEF-02）")
     void crossSessionAccessIsInvisible() {
         ChatSessionMapper mapper = Mockito.mock(ChatSessionMapper.class);
         ChatHistoryService svc = new ChatHistoryService(mapper,
                 Mockito.mock(HistoryMessageMapper.class), new HistoryProperties());
 
         Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(null);
-        IllegalArgumentException absent = assertThrows(IllegalArgumentException.class,
-                () -> svc.requireOwnedSession("u-d76-normal", "sess-not-exists"),
-                "会话不存在必须抛错，不得返回 null 让上层继续跑");
+        IllegalArgumentException absent;
+        ChatSessionPO foreign;
+        IllegalArgumentException denied;
+        try {
+            AuthContextHolder.restore(USER);
+            absent = assertThrows(IllegalArgumentException.class,
+                    () -> svc.requireOwnedSession("u-d76-normal", "sess-not-exists"),
+                    "会话不存在必须抛错，不得返回 null 让上层继续跑");
 
-        ChatSessionPO foreign = new ChatSessionPO();
-        foreign.setSessionId("sess-other-user");
-        foreign.setOwnerId("someone-else");
-        Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(foreign);
-        IllegalArgumentException denied = assertThrows(IllegalArgumentException.class,
-                () -> svc.requireOwnedSession("u-d76-normal", "sess-other-user"),
-                "他人会话必须拒访");
+            foreign = new ChatSessionPO();
+            foreign.setSessionId("sess-other-user");
+            foreign.setOwnerId("someone-else");
+            // 行租户与可信租户一致（t-d76-a），仅 owner 不同 → 走 owner 拒绝分支
+            foreign.setTenantId(USER.tenantId());
+            Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(foreign);
+            denied = assertThrows(IllegalArgumentException.class,
+                    () -> svc.requireOwnedSession("u-d76-normal", "sess-other-user"),
+                    "他人会话必须拒访");
 
-        assertEquals(absent.getMessage(), denied.getMessage(),
-                "两种失败文案必须逐字相同（不泄露资源是否存在）");
-        ChatSessionPO mine = new ChatSessionPO();
-        mine.setSessionId("sess-mine");
-        mine.setOwnerId("u-d76-normal");
-        mine.setScene("general");
-        mine.setStatus("ACTIVE");
-        Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(mine);
-        org.junit.jupiter.api.Assertions.assertDoesNotThrow(
-                () -> svc.requireOwnedSession("u-d76-normal", "sess-mine"),
-                "自有会话必须放行（否则本族其它臂的拒绝断言会退化为恒真）");
+            // DEF-02 核心新增面：tenant_id 为 NULL 的历史行（未归属）必须拒，不得默认放行
+            ChatSessionPO unattributed = new ChatSessionPO();
+            unattributed.setSessionId("sess-legacy");
+            unattributed.setOwnerId(USER.userId());
+            unattributed.setTenantId(null);
+            unattributed.setScene("general");
+            unattributed.setStatus("ACTIVE");
+            Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(unattributed);
+            IllegalArgumentException legacy = assertThrows(IllegalArgumentException.class,
+                    () -> svc.requireOwnedSession("u-d76-normal", "sess-legacy"),
+                    "未归属历史会话必须 fail-closed 拒绝（DEF-02 禁默认放行）");
+            assertEquals(absent.getMessage(), legacy.getMessage(),
+                    "「未归属」与「不存在」文案必须逐字相同（不泄露归属事实）");
+
+            assertEquals(absent.getMessage(), denied.getMessage(),
+                    "两种失败文案必须逐字相同（不泄露资源是否存在）");
+            ChatSessionPO mine = new ChatSessionPO();
+            mine.setSessionId("sess-mine");
+            mine.setOwnerId("u-d76-normal");
+            mine.setTenantId(USER.tenantId());
+            mine.setScene("general");
+            mine.setStatus("ACTIVE");
+            Mockito.when(mapper.selectOne(Mockito.any())).thenReturn(mine);
+            org.junit.jupiter.api.Assertions.assertDoesNotThrow(
+                    () -> svc.requireOwnedSession("u-d76-normal", "sess-mine"),
+                    "自有会话必须放行（否则本族其它臂的拒绝断言会退化为恒真）");
+
+            // 伪造 owner 入参：可信身份存在时，owner 参数不得指定他人
+            IllegalArgumentException mismatch = assertThrows(IllegalArgumentException.class,
+                    () -> svc.requireOwnedSession("u-d76-other", "sess-mine"),
+                    "入参 owner 与可信 userId 不一致必须拒（DEF-02 的伪造面）");
+            assertTrue(mismatch.getMessage().contains(ChatHistoryService.REASON_OWNER_MISMATCH),
+                    "必须给出稳定码，实=" + mismatch.getMessage());
+        } finally {
+            AuthContextHolder.clear();
+        }
+
+        // 结构锁：会话面每条读 SQL 都必须带租户条件（禁「仅凭 userId／sessionId 查询」）
+        String service = SecurityScan.sourceOf("ChatHistoryService");
+        int tenantConditions = 0;
+        for (String marker : List.of("ChatSessionPO::getTenantId", "HistoryMessagePO::getTenantId")) {
+            int from = 0;
+            while (true) {
+                int at = service.indexOf(marker, from);
+                if (at < 0) {
+                    break;
+                }
+                tenantConditions++;
+                from = at + marker.length();
+            }
+        }
+        assertTrue(tenantConditions >= 5,
+                "会话/消息两侧的 MyBatis 条件里至少 5 处租户判据（单行读、分页、消息分页、"
+                        + "上下文窗口、前置取号），实测=" + tenantConditions);
+        String sessionMapper = SecurityScan.sourceOf("ChatSessionMapper");
+        assertTrue(sessionMapper.contains("AND tenant_id = #{tenantId}"),
+                "父行锁 SQL 必须带租户条件，实=" + sessionMapper.substring(0, Math.min(400, sessionMapper.length())));
+        String messageMapper = SecurityScan.sourceOf("HistoryMessageMapper");
+        assertTrue(messageMapper.contains("AND tenant_id = #{tenantId}"),
+                "取号 SQL 必须带租户条件（DEF-02 位点清单第 5 项）");
     }
 
     // ------------------------------------------------------------------
@@ -614,7 +717,12 @@ class AccessControlMatrixTest {
         sb.append("- 统计口径：main 侧 .java ").append(SecurityScan.mainFileCount())
                 .append(" 件；控制器端点 ").append(ENDPOINTS.size()).append(" 枚；在册登记 ")
                 .append(REGISTRY.length).append(" 行\n");
-        sb.append("- 鉴权体系：自研单套（`com.zl.d76.access` 共 11 件）；全仓 Spring Security 形制命中 0（AM-01）\n");
+        // 计件现算（R2 修正：此处曾硬编码 11，与 AM-01 的在册 12 件分叉）
+        long accessCount = LayerModel.scanMainSource().stream()
+                .filter(u -> u.packageName().equals(LayerModel.PACKAGE_ROOT + ".access"))
+                .count();
+        sb.append("- 鉴权体系：自研单套（`com.zl.d76.access` 共 ").append(accessCount)
+                .append(" 件，与 AM-01 在册集合同源现算）；全仓 Spring Security 形制命中 0（AM-01）\n");
         sb.append("- 承担方式图例：`CTRL`＝控制器面门禁（直接或经类内私有门禁件一跳）；`SVC`＝服务层承载；")
                 .append("`SVC2`＝两跳以上落到权限谓词；`FLT`＝仅身份闸无资源域判定；`PUB`＝设计豁免公开面\n\n");
 
@@ -681,15 +789,35 @@ class AccessControlMatrixTest {
                 .append("`AUTH_REQUIRED`／`AUTH_FORMAT_INVALID`／`AUTH_INVALID`／`AUTH_DISABLED`／`AUTH_EXPIRED`／`AUTH_STORE_UNAVAILABLE` | 200＋4001 |\n");
         sb.append("| Filter（MCP 面） | 同上拒绝 | 同上＋JSON-RPC `code=-32001` | DISABLED→403、STORE_UNAVAILABLE→503、余→401 |\n\n");
 
-        sb.append("## 五、本轮整改与残留缺口\n\n");
-        sb.append("- **已整改**：`PromptTemplateController` 的 POST/PUT/PATCH/DELETE 四枚写端点接入既有 ")
-                .append("`AccessGuard.requireAdmin()`（`ObjectProvider<AccessGuard>`＋私有门禁件，")
-                .append("形制照 `TicketApprovalController`／`AiSyncController`）；该类 javadoc 自 D15 起承诺")
-                .append("「接入鉴权后统一加拦截」，本轮兑现，断轴闭合（AM-04/05 反向防回潮）。\n");
-        sb.append("- **不改判据的事实**：默认 `app.access.enabled=false` 时整套鉴权 bean 不装配，")
-                .append("上述门禁全部缺席——本轮按「零差异」纪律保持默认值，风险登记为 DEF-01。\n");
-        sb.append("- **残留缺口**（逐条含证据与处置，见 defect-register.md）：会话面无租户轴需 DDL 授权、")
-                .append("提示词读面与工具目录面仅身份闸、RAG 答案面两跳才到谓词、设备面权威留在工具面。\n");
+        // R2 修正：本段曾停留 R1 口径（称「保持默认 false」「会话面无租户轴需 DDL 授权」），
+        // 与 DEF-01/02 已落地事实直接矛盾；改为按 R2 现扫事实书写。
+        sb.append("## 五、R2 整改落点与残留缺口\n\n");
+        sb.append("- **DEF-01（P0，已闭合）**：主配置默认值翻为 `enabled: ${APP_ACCESS_ENABLED:true}`，")
+                .append("并新增不受该开关条件化的 `access/AccessAssemblyGuard`（R2-01 强制档未启用拒启动／")
+                .append("R2-02 强制档仍开 dev 身份拒启动／R2-03 enabled=true 但 AccessGuard bean 缺席拒启动／")
+                .append("R2-04 非强制档关闭仅 WARN）。真实容器取证：`profile=prod`＋`--app.access.enabled=false` 启动失败且异常链含 R2-01；")
+                .append("默认档不设任何键时 `app.access.enabled` 解析为 true 且 `AccessGuard` bean 实装配（`r2-boot-http-evidence.md`）。\n");
+        sb.append("- **DEF-02（P0，已闭合）**：`chat_session`／`chat_message` 增 `tenant_id`＋`dept_id`（varchar(64) 可空）")
+                .append("与两枚租户索引；`requireOwnedSession`／`getContextWindow`／`pageSessions`／`pageMessages`／")
+                .append("`lockSessionForUpdate`／`selectMaxSequence` 全部带可信租户条件，并在行内做租户交叉核对；")
+                .append("语义为「NULL＝未归属＝读取一律拒绝」，不做 NOT NULL 收紧。真实库已执行迁移（行数 2604／5168 不变，归属列仍全 NULL）。\n");
+        sb.append("- **DEF-03（P1，已闭合）**：删除 `HistoryProperties.defaultOwner` 与 `default-owner` 键；")
+                .append("开发身份改由独立开关 `app.ai.history.dev-user-enabled`（主配置字面 false）控制，")
+                .append("无可信身份直接 `AUTH_REQUIRED`；开启态租户/部门取服务端常量，不接受请求侧值。\n");
+        sb.append("- **DEF-04（P1，已闭合）**：`KnowledgeChatOrchestrator` 的 `chat()`／`stream()` 改调 ")
+                .append("`search(userMessage, scope.predicate())`，谓词在评分/排序/截断之前生效；")
+                .append("归因判定复用工具轨同一 `KnowledgeDocumentAttributionReader`＋`AccessPolicyService#canReadDocument`，")
+                .append("不另造第二套。与工具轨的有意差异：chat 轨在归属端口缺席时拒全部候选（工具轨 port==null 属在册 fixture 放行档），")
+                .append("因为会话面默认无工具域 bean，放行等于把未归属文档送进模型上下文。\n");
+        sb.append("- **DEF-05（P1，已闭合）**：`RagController#answer`／`HybridRagController#answer`／")
+                .append("`TwoKnowledgeRetrievalController#search` 三枚入口补 `guard.require()`（表中记为 `[REQ]`，")
+                .append("承担方式由 `SVC2` 升为 `CTRL`），下游 `vectorFilterOp`／`scopeFor` 谓词全部保留（纵深而非替代）。\n");
+        sb.append("- **DEF-06（P2，已定性并落授权）**：提示词读面 4 枚＝`GLOBAL_CONFIG`（表无租户列，读面不适用行级过滤，")
+                .append("但已取消匿名可读）；工具目录 2 枚＝`GLOBAL_CAPABILITY`；`GET /api/v1/embeddings/model`＝")
+                .append("`GLOBAL_OPS_METADATA`（原「非租户私有资产」结论不变，不再匿名可读）。\n");
+        sb.append("- **残留缺口**（逐条含证据、处置与是否需授权，见 defect-register.md）：DEF-11 历史 2604 行无法可靠归属（P1 OPEN）；")
+                .append("DEF-12 `prompt_template` 无租户列致提示词正文跨租户可读（P2 OPEN）；DEF-13 默认启用的可用性反转与凭据发放策略（P1 OPEN）；")
+                .append("DEF-14 `d76_admin_audit` 实测不存在，拒绝事件不可持久化审计（P2 OPEN）；DEF-15 本代自抓并已修的取证形制缺陷（P1 CLOSED）。\n");
         return sb.toString();
     }
 

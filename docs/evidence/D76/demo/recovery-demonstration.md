@@ -1,7 +1,7 @@
 # D76 交付物②｜恢复演示（同批次实测引用件）
 
 - 生成器：`ExecutionDeliverablesTest#EX-02`
-- 本轮批次 `D76_BATCH_ID` = `D76-F2-full-r2`
+- 本轮批次 `D76_BATCH_ID` = `D76-R2-full-r2`
 - 证据源：`docs/evidence/D76/db/boot-execution-recovery.md`（批次 = `UNKNOWN`）
 - 批次可归属 = false
 - 状态：<b>NOT RUN（本轮 EB 族真库证据缺失，禁借用历史绿灯）</b>

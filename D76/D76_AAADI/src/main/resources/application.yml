@@ -347,7 +347,15 @@ app:
       default-page-size: ${AI_HISTORY_PAGE_SIZE:20}
       # 开发身份请求头（无认证项目的归属标识，非生产鉴权）。
       dev-user-header: X-Dev-User
-      default-owner: dev-user
+      # DEF-03：X-Dev-User 开发身份入口的独立开关，默认 false＝封死。
+      # 关闭态：无服务端可信身份（AuthContext）时会话/历史请求一律
+      # AUTH_REQUIRED 拒绝，不再回退到任何匿名归属（原 default-owner: dev-user 已移除）。
+      # 开启态（仅开发/回归档）：请求头值经 [A-Za-z0-9_-]{≤64} 校验后作为 owner，
+      # 租户与部门取下面的服务端常量，客户端无法用请求指定租户。
+      # 生产禁止开启：AccessAssemblyGuard（R2-02）在 required-profiles 命中且本值为 true 时拒启动。
+      dev-user-enabled: false
+      dev-tenant: dev-tenant
+      dev-dept: dev-dept
       title-max-length: 50
     # ------------------------------------------------------------------
     # D16 新增：思考模式（Thinking Mode）。
@@ -410,15 +418,33 @@ app:
       - /api/v1/ai/chat/stream
 
   # ------------------------------------------------------------------
-  # 新增：知识权限与元数据过滤（服务端可信身份 + 文档三键元数据 + 三轨 Top-K 前过滤）。
-  # enabled=false（默认）：过滤器与策略 Bean 不装配，行为与骨架基线提交 776de40 零差异；
-  # enabled=true：Authorization Bearer → SHA-256 → two_auth_principal → AuthContext，
+  # 知识权限与元数据过滤（服务端可信身份 + 文档三键元数据 + 三轨 Top-K 前过滤）。
+  #
+  # D76-R2／DEF-01 环境启用策略（三档，详见 docs/evidence/D76/security/
+  #   access-enablement-policy.md，含逐档启动判据）：
+  #   ① 开发（profile=default/local）：默认沿用本行 true＝鉴权装配；
+  #      无凭据表数据时可用 APP_ACCESS_ENABLED=false ＋ app.ai.history.dev-user-enabled=true
+  #      组合临时退到开发身份头模式（AccessAssemblyGuard 会 WARN 留痕，不静默）。
+  #   ② 测试／回归（profile=test/tool/e2e/…）：由用例显式给定 app.access.enabled，
+  #      既有 14 枚 *BootTest 已逐件显式（12 false ＋ 2 true），不受默认值影响。
+  #   ③ 生产（active profile 命中 required-profiles，默认 prod）：必须 true。
+  #      enabled=false 或 AccessGuard bean 缺席 → AccessAssemblyGuard 在启动期抛
+  #      IllegalStateException 直接拒启动；同时禁止开启 X-Dev-User 开发身份入口。
+  #      部署双证：SPRING_PROFILES_ACTIVE=prod ＋ APP_ACCESS_ENABLED=true。
+  #
+  # enabled=true 时：Authorization Bearer → SHA-256 → two_auth_principal → AuthContext，
   # /api/v1/** 统一 fail-closed（AUTH_* 稳定拒绝），检索结果限权与文档暴露面收口生效。
+  # 注意：AccessProperties.enabled 字段兜底仍为 false，与 @ConditionalOnProperty
+  # （无 matchIfMissing）逐字同语义——「键缺失＝不装配」；「默认启用」由本行提供。
   # ------------------------------------------------------------------
   access:
-    enabled: ${APP_ACCESS_ENABLED:false}
+    enabled: ${APP_ACCESS_ENABLED:true}
     # R03-08：生产管理员权限强制门禁（生产 Profile 设 true；AccessGuard 缺席即启动失败）
     enforce-admin: ${APP_ACCESS_ENFORCE_ADMIN:false}
+    # DEF-01：必须启用鉴权的环境档名（逗号分隔或列表；* 表示任意档）。
+    # 本仓不新建 application-prod.yml（ConfigLayeringTest 的 profile 档名册为 test 侧封闭集），
+    # 生产启用靠部署侧 profile ＋ 本条启动闸。
+    required-profiles: prod
     protected-path-patterns:
       - /api/v1/*
   # ------------------------------------------------------------------

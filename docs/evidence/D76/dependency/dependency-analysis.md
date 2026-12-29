@@ -1,7 +1,7 @@
 # 依赖分析（D76 生成件）
 
 - 生成：`DependencyAnalysisTest#writesDependencyAnalysis`（数字与本族断言同源）
-- 批次：D76-F2-full-r2
+- 批次：D76-R2-full-r2
 - 取证口径：**POM 静态解析**（模块 300 行／父 177 行）。classpath 实际版本另有 surefire 报告取证，见 §五，两者口径不同不互替。
 
 ## 一、直接依赖（25 枚）
@@ -92,14 +92,14 @@
 | `org.jsoup.Jsoup` | 1 | 传递：`spring-ai-jsoup-document-reader` → jsoup |
 | `org.jsoup.nodes` | 1 | 传递：同上 |
 | `org.jsoup.select` | 1 | 传递：同上 |
-| `org.slf4j.Logger` | 52 | 传递：`spring-boot-starter` → spring-boot-starter-logging → slf4j-api |
-| `org.slf4j.LoggerFactory` | 53 | 传递：同上 |
+| `org.slf4j.Logger` | 53 | 传递：`spring-boot-starter` → spring-boot-starter-logging → slf4j-api |
+| `org.slf4j.LoggerFactory` | 54 | 传递：同上 |
 | `org.slf4j.MDC` | 3 | 传递：同上（日志脱敏与 TraceId 的落地通道） |
 | `org.springframework.ai` | 45 | `spring-ai-bom:1.1.8` 所辖（deepseek starter／commons／mcp／pgvector／document readers） |
-| `org.springframework.beans` | 48 | `spring-boot-starter-parent:3.5.16` 所辖 spring-beans |
+| `org.springframework.beans` | 51 | `spring-boot-starter-parent:3.5.16` 所辖 spring-beans |
 | `org.springframework.boot` | 74 | `spring-boot-starter-parent:3.5.16` 所辖 boot 核心 |
-| `org.springframework.context` | 30 | 同上（spring-context，含 scheduling／stereotype） |
-| `org.springframework.core` | 10 | 同上（spring-core，含 util） |
+| `org.springframework.context` | 31 | 同上（spring-context，含 scheduling／stereotype） |
+| `org.springframework.core` | 11 | 同上（spring-core，含 util） |
 | `org.springframework.dao` | 14 | 传递：spring-tx／mybatis-plus → spring-tx（含 dao 抽象） |
 | `org.springframework.data` | 2 | 直接依赖 `spring-boot-starter-data-redis` → spring-data-redis |
 | `org.springframework.http` | 7 | 传递：`spring-boot-starter-web` → spring-web |

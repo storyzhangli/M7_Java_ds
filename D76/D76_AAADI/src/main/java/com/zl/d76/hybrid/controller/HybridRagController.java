@@ -50,6 +50,9 @@ public class HybridRagController {
 
     private final RagOrchestrator hybridOrchestrator;
 
+    /** DEF-05：入口显式授权所需的可选 guard 通道（关闭态缺席＝零差异）。 */
+    private final org.springframework.beans.factory.ObjectProvider<com.zl.d76.access.AccessGuard> accessGuardProvider;
+
     public HybridRagController(SimilarityRetrievalService similarityRetrievalService,
                                RagProperties ragProperties,
                                HybridSearchService hybridSearchService,
@@ -58,22 +61,32 @@ public class HybridRagController {
                                GenerationService generationService,
                                PostGenerationValidator postGenerationValidator,
                                CitationExistenceValidator citationExistenceValidator,
-                               EquipmentInformationExtractor equipmentExtractor) {
+                               EquipmentInformationExtractor equipmentExtractor,
+                               org.springframework.beans.factory.ObjectProvider<com.zl.d76.access.AccessGuard>
+                                       accessGuardProvider) {
         HybridRagRetrievalService hybridRetrieval = new HybridRagRetrievalService(
                 similarityRetrievalService, ragProperties, hybridSearchService);
         this.hybridOrchestrator = new RagOrchestrator(hybridRetrieval,
                 evidenceAssessmentService, contextAssemblyService, generationService,
                 postGenerationValidator, citationExistenceValidator, equipmentExtractor,
                 ragProperties);
+        this.accessGuardProvider = accessGuardProvider;
         log.info("混合 RAG 装配完成：第二 RagOrchestrator 为手动实例（非 Bean），"
                 + "决策/生成/校验组件与主链路共享单例");
     }
 
     /**
      * 混合检索版 RAG 问答：检索来源为向量+BM25+RRF，决策/生成门禁与主链路完全同实现。
+     *
+     * <p>资源属性：TENANT_SCOPED。DEF-05 补入口显式 {@code require()}；
+     * 混合轨的向量过滤与 BM25 授权判定（{@code KeywordSearchService} 侧）零改动保留。</p>
      */
     @PostMapping("/answer")
     public Result<RagResponse> answer(@Valid @RequestBody RagRequest request) {
+        com.zl.d76.access.AccessGuard guard = accessGuardProvider.getIfAvailable();
+        if (guard != null) {
+            guard.require();
+        }
         return Result.success(hybridOrchestrator.answer(request));
     }
 }

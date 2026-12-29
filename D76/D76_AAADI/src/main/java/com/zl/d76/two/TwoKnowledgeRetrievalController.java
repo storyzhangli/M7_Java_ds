@@ -62,9 +62,17 @@ public class TwoKnowledgeRetrievalController {
      * two_ Top-K 相似度检索：查询向量化与入库向量同属 two_ 空间。
      * FILTER_REQUIRED——two_ 检索服务在 TwoPgVectorConfiguration 已接入权限策略
      * （同一 vectorFilter 谓词下推），关闭态不过滤。
+     *
+     * <p><b>DEF-05 补齐</b>：本端点此前只有下游过滤、入口层零声明。现补入口显式
+     * {@link AccessGuard#require()}（资源属性 TENANT_SCOPED），下游 vectorFilter
+     * 下推原样保留——入口判「有无身份」，下推算「能看哪些行」，两层职责不互相替代。</p>
      */
     @PostMapping("/api/v1/two/knowledge/retrieval/search")
     public Result<RetrievalResponse> search(@RequestBody RetrievalQueryRequest request) {
+        AccessGuard guard = accessGuardProvider.getIfAvailable();
+        if (guard != null) {
+            guard.require();
+        }
         return Result.success(components.retrievalService().search(request));
     }
 }

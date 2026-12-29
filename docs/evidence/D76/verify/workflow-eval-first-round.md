@@ -1,6 +1,6 @@
 # D76 当日交付物二｜workflow-eval 首轮回放结果（含误分类清单）
 
-> 本件与数据集件同批、同源、同一次回放现算；批次标识 `D76-F2-full-r2`，生成时刻 2026-12-29 13:58:42。
+> 本件与数据集件同批、同源、同一次回放现算；批次标识 `D76-R2-full-r2`，生成时刻 2026-12-29 21:19:57。
 > 数据集规模：`24` 例／3 文档 8 分块（在册语料单源）。
 
 ## 0. 首轮口径
@@ -14,7 +14,7 @@
 | 未过断言 | `0` |
 | 误分类条数 | `0` |
 | 判据失败频次 | `[]` |
-| 观测终态集 | `[WAITING_APPROVAL, CANCELLED, WAITING_INPUT, RUNNING, FAILED, EXPIRED, SUCCEEDED]` |
+| 观测终态集 | `[RUNNING, WAITING_INPUT, CANCELLED, WAITING_APPROVAL, SUCCEEDED, EXPIRED, FAILED]` |
 
 ## 1. 逐例观测轴（首轮全量，24 行）
 

@@ -142,12 +142,50 @@ public class ConversationMemory {
                     session.getTemplateVersion(),
                     new ArrayList<>(session.snapshotMessages()),
                     session.getCreatedAt(),
-                    session.getUpdatedAt());
+                    session.getUpdatedAt(),
+                    // DEF-02：缓存载荷带服务端可信租户；无上下文（鉴权关闭态）写 null
+                    trustedTenant());
             redisTemplate.opsForValue().set(key(session.getSessionId()),
                     objectMapper.writeValueAsString(payload), ttl());
         } catch (Exception e) {
             throw new IllegalStateException("会话写入 Redis 失败，sessionId=" + session.getSessionId()
                     + "，原因: " + e.getMessage(), e);
+        }
+    }
+
+    /**
+     * 服务端可信租户（唯一来源：{@link AuthContextHolder}）。
+     *
+     * <p>本组件自 D17 起不在主链路上（权威存储为 MySQL），此处加固属缓存面纵深防御：
+     * 一旦重新接入主链，跨租户命中他机遗留 Key 会被拒绝而非静默复用。</p>
+     *
+     * @return 可信租户；鉴权关闭或非请求线程返回 {@code null}
+     */
+    private String trustedTenant() {
+        com.zl.d76.access.AuthContext context = com.zl.d76.access.AuthContextHolder.get();
+        if (context == null || context.tenantId() == null || context.tenantId().isBlank()) {
+            return null;
+        }
+        return context.tenantId().trim();
+    }
+
+    /**
+     * 缓存读租户校验（DEF-02 fail-closed 三则）：
+     * <ol>
+     *     <li>当前有可信租户而载荷租户不同 → 拒绝（不返回任何消息）；</li>
+     *     <li>当前有可信租户而载荷租户为 {@code null}（DEF-02 之前写入的旧载荷）→ 拒绝，
+     *     视为「未归属缓存」，禁默认放行；</li>
+     *     <li>当前无上下文（鉴权关闭态）→ 放行，保持关闭态零差异纪律。</li>
+     * </ol>
+     */
+    private void requireTenantMatch(String payloadTenant, String sessionId) {
+        String trusted = trustedTenant();
+        if (trusted == null) {
+            return;
+        }
+        if (!trusted.equals(payloadTenant)) {
+            log.warn("会话缓存租户不匹配，拒绝命中: sessionId={}, reason=AUTH_TENANT_MISMATCH", sessionId);
+            throw new IllegalArgumentException("会话不存在或无权访问: " + sessionId);
         }
     }
 
@@ -167,6 +205,8 @@ public class ConversationMemory {
         }
         try {
             RedisSessionPayload payload = objectMapper.readValue(json, RedisSessionPayload.class);
+            // DEF-02：命中即校验租户，禁「按 sessionId 取到谁的会话都算数」
+            requireTenantMatch(payload.tenantId(), sessionId);
             ConversationSession session = new ConversationSession(
                     payload.sessionId(), payload.scene(), payload.templateId(),
                     payload.templateVersion(), payload.createdAt());
