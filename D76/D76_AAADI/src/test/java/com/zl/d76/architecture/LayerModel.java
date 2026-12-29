@@ -155,10 +155,20 @@ public final class LayerModel {
                            Set<String> externalRoots,
                            String source) {
 
-        /** 该文件内出现的「非本代」包名引用（{@code com.zl.dNN}，NN≠75）。 */
+        /**
+         * 该文件内出现的「非本代」包名引用（{@code com.zl.dNN}，NN≠76）。
+         *
+         * <p><b>D76 迁移 pin 校准（D76-01）</b>：本件自上一代模块 {@code D75/D75_PLE_AOACL} 骨架
+         * 迁移时，包根已全量由上一代改写为本代 {@code com.zl.d76}，但本行的<b>负向前瞻字面量
+         * 仍是上一代编号</b>——于是本代的每一个包名引用都被判成「跨代串」，
+         * AB-05 恒红（基线实测：1193 例中该臂唯一失败项，命中清单为 main 侧逐文件的自包引用）。
+         * 这属判据未随代际更新，不是真实夹带；修正方式是把排除值改成本代 76，
+         * 判定语义（只放行本代）保持不变。本件 javadoc 因此<b>不得写出被禁字面串</b>，
+         * 提及上一代包名时一律省略前缀。</p>
+         */
         public List<String> foreignGenerationLiterals() {
             List<String> out = new ArrayList<>();
-            Matcher m = Pattern.compile("com\\.zl\\.d(?!75)\\d{2}").matcher(source);
+            Matcher m = Pattern.compile("com\\.zl\\.d(?!76)\\d{2}").matcher(source);
             while (m.find()) {
                 out.add(m.group());
             }

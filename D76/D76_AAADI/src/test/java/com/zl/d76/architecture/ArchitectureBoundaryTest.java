@@ -564,7 +564,7 @@ class ArchitectureBoundaryTest {
         sb.append("- 生成：`ArchitectureBoundaryTest#writesModuleBoundary`\n");
         sb.append("- 生成时刻：").append(LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))).append("\n");
         sb.append("- 批次：").append(batchId()).append("\n");
-        sb.append("- 口径：`M7_Java_ds\\D76\\D76_PLE_AOACL`，main 侧 ").append(MAIN.size())
+        sb.append("- 口径：`M7_Java_ds\\D76\\D76_AAADI`，main 侧 ").append(MAIN.size())
                 .append(" 件、顶层包 ").append(byTop.size()).append(" 个（含包根）\n\n");
 
         sb.append("## 一、层职责与允许／禁止\n\n");

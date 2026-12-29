@@ -132,8 +132,13 @@ public class AuthContextFilter extends OncePerRequestFilter {
     /**
      * MCP 端点判定。{@value #MCP_ENDPOINT_PATH} 与
      * {@code McpServerTransportConfiguration#MCP_ENDPOINT}、Servlet 注册 urlMapping
-     * 构成三处双锁（同 {@code spring.ai.mcp.server.name} 的在册纪律），
-     * 一致性由 {@code AuthContextFilterRejectSplitTest} 反射断言锁定。
+     * 构成三处双锁（同 {@code spring.ai.mcp.server.name} 的在册纪律）。
+     *
+     * <p><b>D76 断轴闭合（DEF-07）</b>：本注释此前声称由 {@code AuthContextFilterRejectSplitTest}
+     * 反射断言锁定，而该测试件在本仓（含上一代模块）实际不存在——「有罪证据指向不存在的证人」。
+     * 现改指真实在册的 {@code com.zl.d76.security.SecurityBoundaryRegressionTest}：
+     * 其 SR-02／SR-03 逐分支验证 REST 200/4001 与 MCP 401/403/503 分流，
+     * SR-08 逐字对账三处端点字面量同值。</p>
      */
     private static boolean targetsMcpEndpoint(HttpServletRequest request) {
         String path = request.getRequestURI();

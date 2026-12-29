@@ -1,11 +1,13 @@
 package com.zl.d76.prompt;
 
+import com.zl.d76.access.AccessGuard;
 import com.zl.d76.common.Result;
 import com.zl.d76.prompt.PromptTemplateService;
 import com.zl.d76.prompt.PromptTemplateVersionService;
 import com.zl.d76.prompt.dto.*;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -14,8 +16,19 @@ import java.util.Map;
 /**
  * Prompt 模板管理与角色清单控制器。
  *
- * <p>全部接口沿用统一 {@link Result} 包装与全局异常处理；当前模块没有登录/权限体系，
- * 管理类写接口不做身份鉴权，该风险已在 D15 技术文档中显式标注，后续接入鉴权后在此统一加拦截。</p>
+ * <p>全部接口沿用统一 {@link Result} 包装与全局异常处理。</p>
+ *
+ * <p><b>D76 写面门禁（H-1）</b>：本类 javadoc 在 D15 起即标注「管理类写接口不做身份鉴权，
+ * 后续接入鉴权后在此统一加拦截」。D60 起系统已有唯一鉴权体系
+ * （{@code com.zl.d76.access} 的 {@link AccessGuard} ＋ {@code AuthContextFilter}），
+ * 但拦截始终未落到本类，形成「承诺已写、门禁未接」的断轴。本轮按
+ * {@code KnowledgeDocumentController} 的既有形制补齐：create／update／changeStatus／delete
+ * 四枚写端点在 {@code app.access.enabled=true} 时要求 ADMIN，读端点与角色清单不变
+ * （模板正文非租户数据，属全局配置，越权面在写侧）。</p>
+ *
+ * <p><b>零差异纪律</b>：注入用 {@link ObjectProvider}——{@code app.access.enabled=false}
+ * （默认）时 {@code AccessGuard} bean 根本不装配，{@code getIfAvailable()} 返回 null，
+ * 行为与改动前逐字一致，既有 107 件测试的装配前提不受影响。</p>
  */
 @Slf4j
 @RestController
@@ -26,10 +39,29 @@ public class PromptTemplateController {
 
     private final PromptTemplateVersionService promptTemplateVersionService;
 
+    private final ObjectProvider<AccessGuard> accessGuardProvider;
+
     public PromptTemplateController(PromptTemplateService promptTemplateService,
-                                    PromptTemplateVersionService promptTemplateVersionService) {
+                                    PromptTemplateVersionService promptTemplateVersionService,
+                                    ObjectProvider<AccessGuard> accessGuardProvider) {
         this.promptTemplateService = promptTemplateService;
         this.promptTemplateVersionService = promptTemplateVersionService;
+        this.accessGuardProvider = accessGuardProvider;
+    }
+
+    /**
+     * 写面门禁：复用既有 {@link AccessGuard#requireAdmin()}，拒绝通道由
+     * {@code RetrievalException(AUTH_FORBIDDEN)} ＋ 全局异常处理器统一包装
+     * （不新增 ResultCode、不改异常处理器）。
+     *
+     * @param action 仅用于日志定位，不参与判定
+     */
+    private void requireAdminForWrite(String action) {
+        AccessGuard guard = accessGuardProvider.getIfAvailable();
+        if (guard != null) {
+            guard.requireAdmin();
+            log.info("模板写面鉴权通过: action={}", action);
+        }
     }
 
     /**
@@ -64,6 +96,7 @@ public class PromptTemplateController {
      */
     @PostMapping("/prompts")
     public Result<PromptTemplateView> create(@Valid @RequestBody PromptTemplateUpsertRequest request) {
+        requireAdminForWrite("PROMPT_CREATE");
         log.info("收到模板创建请求，templateId={}", request.getTemplateId());
         return Result.success(promptTemplateService.create(request));
     }
@@ -74,6 +107,7 @@ public class PromptTemplateController {
     @PutMapping("/prompts/{templateId}")
     public Result<PromptTemplateView> update(@PathVariable String templateId,
                                              @Valid @RequestBody PromptTemplateUpsertRequest request) {
+        requireAdminForWrite("PROMPT_UPDATE");
         log.info("收到模板更新请求，templateId={}", templateId);
         return Result.success(promptTemplateService.update(templateId, request));
     }
@@ -84,6 +118,7 @@ public class PromptTemplateController {
     @PatchMapping("/prompts/{templateId}/status")
     public Result<PromptTemplateView> changeStatus(@PathVariable String templateId,
                                                    @Valid @RequestBody TemplateStatusUpdateRequest request) {
+        requireAdminForWrite("PROMPT_STATUS");
         return Result.success(promptTemplateService.changeStatus(templateId, request.getStatus()));
     }
 
@@ -92,6 +127,7 @@ public class PromptTemplateController {
      */
     @DeleteMapping("/prompts/{templateId}")
     public Result<Map<String, String>> delete(@PathVariable String templateId) {
+        requireAdminForWrite("PROMPT_DELETE");
         promptTemplateService.logicalDelete(templateId);
         return Result.success(Map.of("templateId", templateId, "deleted", "true"));
     }
