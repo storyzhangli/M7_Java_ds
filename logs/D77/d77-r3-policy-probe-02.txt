@@ -1,0 +1,54 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+RULESET=D77-R3-1 RULES=[ANTHROPIC_STYLE_KEY, OPENAI_STYLE_KEY, GITHUB_STYLE_TOKEN, AWS_STYLE_KEY_ID, PEM_KEY_BLOCK, BEARER_VALUE, ASSIGNED_SECRET, LABELED_SECRET, JWT_TRIPLET, CN_MOBILE, CN_ID_CARD_SHAPE, EMAIL, BASE64_WRAPPED]
+[1 ���Ļ��]
+   hits=4 rules=[OPENAI_STYLE_KEY, ASSIGNED_SECRET, CN_MOBILE, EMAIL]
+   out=��ѯ [REDACTED:OPENAI_STYLE_KEY] �� [REDACTED:ASSIGNED_SECRET] �ֻ�[REDACTED:CN_MOBILE] ���� [REDACTED:EMAIL]<scrub=4>
+[2 �ٷֺű���]
+   hits=1 rules=[BEARER_VALUE]
+   out=query=[REDACTED:BEARER_VALUE]3D&tenantId=T1<scrub=1>
+[3 ������]
+   hits=1 rules=[OPENAI_STYLE_KEY]
+   out=key: [REDACTED:OPENAI_STYLE_KEY] ����<scrub=1>
+[4 ȫ���α�]
+   hits=1 rules=[OPENAI_STYLE_KEY]
+   out=��ʾ��[REDACTED:OPENAI_STYLE_KEY] �����<scrub=1>
+[5 base64 ����(c2stYWJjMTIzREVGNDU2Z2hpNzg5)]
+   hits=1 rules=[BASE64_WRAPPED]
+   out=����=[REDACTED:BASE64_WRAPPED]&x=1<scrub=1>
+[6 ��������]
+   hits=3 rules=[BEARER_VALUE, ASSIGNED_SECRET]
+   out=X-[REDACTED:ASSIGNED_SECRET]; [REDACTED:ASSIGNED_SECRET]; Authorization: [REDACTED:BEARER_VALUE]<scrub=3>
+[7 JWT]
+   hits=1 rules=[JWT_TRIPLET]
+   out=token [REDACTED:JWT_TRIPLET] ���·�<scrub=1>
+[8 PEM]
+   hits=1 rules=[PEM_KEY_BLOCK]
+   out=���� [REDACTED:PEM_KEY_BLOCK] ���<scrub=1>
+[9 AWS/GH]
+   hits=1 rules=[AWS_STYLE_KEY_ID]
+   out=[REDACTED:AWS_STYLE_KEY_ID] �� ghp_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa<scrub=1>
+[10 �����ĵ�(����������)]
+   hits=0 rules=[]
+   out=�豸D-A�ĳ�����������Щ��3�ű��񶯳���Ӧ�Ų飬����T-2026-001������¶���ֵ 85�棬�ͺ� SK-100 �� SK-200���汾�� 1.23.456.7890�����к� 4001234567890������ 2026-12-30 13:45:12��sha256 ǰ׺ sha256:1f3a9c2e���ӿ� /api/v1/rag/answer ��ʱ 1500ms������ 3 �Σ��ĵ� doc-9<trunc,originChars=210>
+[11 reference] chars=210,digest=sha256:59c8e5ed  ��ԭ��=false
+[12 describe] type=java.lang.RuntimeException,cause=IllegalStateException,message=ģ�ͷ��� 401 Unauthorized [REDACTED:ASSIGNED_SECRET+OPENAI_STYLE_KEY] �����庬�����񶯡�<scrub=1>
+[12 ԭ�Ļ��Լ��] �� sk-abc123=false �� ����=true
+[13 text(limit=40)] �޹������޹������޹������޹������޹������޹������޹������޹������޹������޹�����<trunc,originChars=187><scrub=1>
+[13 ������] 1
+SLF4J: A SLF4J service provider failed to instantiate:
+org.slf4j.spi.SLF4JServiceProvider: ch.qos.logback.classic.spi.LogbackServiceProvider Unable to get public no-arg constructor
+SLF4J: No SLF4J providers were found.
+SLF4J: Defaulting to no-operation (NOP) logger implementation
+SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+[14] null=null empty=<empty> ref(null)=chars=0,digest=absent describe(null)=type=null hits(null)=0 traceId=-
+[15 ���ر���(%253264)]
+   hits=0 rules=[]
+   out=v=sk%253264abc123DEF456ghi789
+=== ���������� ===
+OK   OPENAI_STYLE_KEY
+OK   ANTHROPIC_STYLE_KEY
+OK   GITHUB_STYLE_TOKEN
+OK   AWS_STYLE_KEY_ID
+OK   BEARER_VALUE
+OK   ASSIGNED_SECRET
+PROBE DONE pass=0 fail=0

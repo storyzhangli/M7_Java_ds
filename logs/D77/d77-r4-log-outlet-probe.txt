@@ -1,0 +1,33 @@
+=== ARM A：缺省（无覆盖） ===
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+CONFIG=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP\src\main\resources\logback-spring.xml exists=true
+2026-12-30 20:29:41.108 [34mINFO [0;39m [main] [traceId=] [36mprobe.outlet[0;39m - D77-R4 outlet probe line
+CWD=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP
+APP_LOG_HOME(sys)=null
+APPENDER name=CONSOLE class=ConsoleAppender started=true
+ROLLING name=FILE started=true file=../../logs/D77/D77-access.log
+RESOLVED=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\logs\D77\D77-access.log
+EXISTS=true SIZE=89
+IN_M7_JAVA_DS=true
+IN_OLD_LINE=false
+RESULT=PASS
+STATUS_ERROR_COUNT=0
+=== ARM B：APP_LOG_HOME 覆盖 ===
+Picked up JAVA_TOOL_OPTIONS: -Dfile.encoding=UTF-8
+CONFIG=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP\src\main\resources\logback-spring.xml exists=true
+2026-12-30 20:29:42.612 [34mINFO [0;39m [main] [traceId=] [36mprobe.outlet[0;39m - D77-R4 outlet probe line
+CWD=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP
+APP_LOG_HOME(sys)=E:/AI/project/AI-Learning-two-lp/M7_Java_ds/docs/temp_docs/D77/probe-log-home
+APPENDER name=CONSOLE class=ConsoleAppender started=true
+ROLLING name=FILE started=true file=E:/AI/project/AI-Learning-two-lp/M7_Java_ds/docs/temp_docs/D77/probe-log-home/D77/D77-access.log
+RESOLVED=E:\AI\project\AI-Learning-two-lp\M7_Java_ds\docs\temp_docs\D77\probe-log-home\D77\D77-access.log
+EXISTS=true SIZE=89
+IN_M7_JAVA_DS=true
+IN_OLD_LINE=false
+RESULT=CHECK
+STATUS_ERROR_COUNT=0
+=== 落点复核 ===
+EXISTS E:\AI\project\AI-Learning-two-lp\M7_Java_ds\logs\D77\D77-access.log  size=89  20:29:41
+EXISTS E:\AI\project\AI-Learning-two-lp\M7_Java_ds\docs\temp_docs\D77\probe-log-home\D77\D77-access.log  size=89  20:29:42
+--- tail ---
+2026-12-30 20:29:41.108 INFO  [main] [traceId=] probe.outlet - D77-R4 outlet probe line
