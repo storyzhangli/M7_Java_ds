@@ -989,9 +989,8 @@ public class DocumentVectorIndexService {
         if (message == null) {
             return "";
         }
-        return message.length() > MAX_ERROR_MESSAGE
-                ? message.substring(0, MAX_ERROR_MESSAGE)
-                : message;
+        // R3：旧形制只按长度截断，等于"截断即脱敏"；收编到统一策略件——先清洗后限长。
+        return com.zl.d77.logging.SafeLogSupport.text(message, MAX_ERROR_MESSAGE);
     }
 
     /**

@@ -13,6 +13,7 @@ import com.zl.d77.knowledge.retrieval.model.QueryVector;
 import com.zl.d77.knowledge.retrieval.service.QueryEmbeddingService;
 import com.zl.d77.knowledge.retrieval.support.RetrievalFilterBuilder;
 import com.zl.d77.knowledge.retrieval.support.RetrievalHitMapper;
+import com.zl.d77.logging.SafeLogSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
@@ -132,8 +133,8 @@ public class SimilarityRetrievalService {
             }
         }
         long elapsedMillis = (System.nanoTime() - start) / 1_000_000L;
-        log.info("相似度检索完成: query=[{}], topK={}, filter=[{}], hits={}, elapsedMs={}",
-                truncate(queryVector.query(), 40), effectiveTopK,
+        log.info("相似度检索完成: query={}, topK={}, filter=[{}], hits={}, elapsedMs={}",
+                SafeLogSupport.reference(queryVector.query()), effectiveTopK,
                 filterDescription(request, permissionDescription), hits.size(), elapsedMillis);
         return new RetrievalResponse(
                 queryVector.query(),
@@ -181,10 +182,4 @@ public class SimilarityRetrievalService {
         return parts.isEmpty() ? null : String.join(", ", parts);
     }
 
-    private String truncate(String value, int maxLength) {
-        if (value == null) {
-            return null;
-        }
-        return value.length() <= maxLength ? value : value.substring(0, maxLength) + "...";
-    }
 }

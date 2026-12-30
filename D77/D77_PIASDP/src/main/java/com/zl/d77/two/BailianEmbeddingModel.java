@@ -370,11 +370,9 @@ public class BailianEmbeddingModel implements EmbeddingModel {
         if (body == null || body.isBlank()) {
             return "";
         }
-        String cleaned = body.replaceAll("(?i)bearer\\s+[A-Za-z0-9._\\-]+", "Bearer ***");
-        cleaned = cleaned.replaceAll("sk-[A-Za-z0-9._\\-]+", "sk-***");
-        return cleaned.length() > MAX_ERROR_BODY
-                ? cleaned.substring(0, MAX_ERROR_BODY) + "...(truncated)"
-                : cleaned;
+        // R3：旧形制只剥 Bearer/sk 两类再截断，gh_/AKIA/JWT/PEM/base64 包裹与个人数据形态
+        // 会整段放行；本代收编到同一策略件（清洗面单调扩大，退化形制不变）。
+        return com.zl.d77.logging.SafeLogSupport.text(body, MAX_ERROR_BODY);
     }
 
     private static String safeMessage(String message) {

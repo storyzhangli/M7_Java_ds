@@ -6,6 +6,7 @@ import com.zl.d77.knowledge.embedding.EmbeddingException;
 import com.zl.d77.knowledge.embedding.EmbeddingModelDescriptor;
 import com.zl.d77.knowledge.vectorstore.VectorMetadataBuilder;
 import com.zl.d77.knowledge.vectorstore.VectorSearchHit;
+import com.zl.d77.logging.SafeLogSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
@@ -75,8 +76,8 @@ public class KnowledgeVectorStoreService {
                 .build();
         List<Document> hits = vectorStore.similaritySearch(request);
         List<VectorSearchHit> result = hits.stream().map(VectorSearchHit::from).toList();
-        log.info("向量检索完成: query=[{}], topK={}, hits={}",
-                truncate(query.strip(), 40), effectiveTopK, result.size());
+        log.info("向量检索完成: query={}, topK={}, hits={}",
+                SafeLogSupport.reference(query.strip()), effectiveTopK, result.size());
         return result;
     }
 
@@ -98,10 +99,4 @@ public class KnowledgeVectorStoreService {
         return new Document(UUID.randomUUID().toString(), chunk.content(), metadata);
     }
 
-    private String truncate(String value, int maxLength) {
-        if (value == null) {
-            return null;
-        }
-        return value.length() <= maxLength ? value : value.substring(0, maxLength) + "...";
-    }
 }

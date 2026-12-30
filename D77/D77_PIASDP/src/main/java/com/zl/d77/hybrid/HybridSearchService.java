@@ -15,6 +15,7 @@ import com.zl.d77.knowledge.retrieval.dto.RetrievalQueryRequest;
 import com.zl.d77.knowledge.retrieval.dto.RetrievalResponse;
 import com.zl.d77.knowledge.retrieval.service.SimilarityRetrievalService;
 import com.zl.d77.knowledge.retrieval.support.RetrievalHitMapper;
+import com.zl.d77.logging.SafeLogSupport;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -173,8 +174,8 @@ public class HybridSearchService {
                     base.lifecycleStatus(), base.effectiveAt(), base.expiresAt()));
         }
         long totalElapsedMillis = (System.nanoTime() - start) / 1_000_000L;
-        log.info("混合检索完成: query=[{}], topK={}, candidates={}, fused={}, vectorMs={}, keywordMs={}, fusionMs={}",
-                truncate(query, 40), effectiveTopK, candidateTopN, fusedHits.size(),
+        log.info("混合检索完成: query={}, topK={}, candidates={}, fused={}, vectorMs={}, keywordMs={}, fusionMs={}",
+                SafeLogSupport.reference(query), effectiveTopK, candidateTopN, fusedHits.size(),
                 vectorElapsedMillis, keywordElapsedMillis, fusionElapsedMillis);
 
         var stats = keywordSearchService.currentIndex().stats();
@@ -202,7 +203,4 @@ public class HybridSearchService {
         return value;
     }
 
-    private String truncate(String value, int maxLength) {
-        return value.length() <= maxLength ? value : value.substring(0, maxLength) + "...";
-    }
 }

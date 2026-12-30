@@ -1,6 +1,7 @@
 package com.zl.d77.rag.service;
 
 import com.zl.d77.common.ResultCode;
+import com.zl.d77.logging.SafeLogSupport;
 import com.zl.d77.dto.CitationDto;
 import com.zl.d77.equipment.EquipmentFacts;
 import com.zl.d77.equipment.EquipmentInformationExtractor;
@@ -108,14 +109,17 @@ public class RagOrchestrator {
             retrievalElapsedMillis = (System.nanoTime() - retrievalStart) / 1_000_000L;
         } catch (RetrievalException ex) {
             long elapsed = elapsedMillis(start);
-            log.warn("RAG 检索失败：errorCode={}，message={}", ex.getErrorCode(), ex.getMessage());
+            // R3 整改：检索异常消息可能夹带查询原文（向量侧错误体会回显过滤条件），
+            // 故只记错误码＋不透明异常形（类型/原因链/消息长度与摘要），零消息正文。
+            log.warn("RAG 检索失败：errorCode={}，failure={}", ex.getErrorCode(),
+                    SafeLogSupport.describeOpaque(ex));
             return new RagResponse(query, RagStatus.RETRIEVAL_FAILED,
                     "检索执行失败：" + ex.getMessage(), null, List.of(), List.of(), List.of(),
                     0, 0L, SCORE_SEMANTIC, 0, 0, 0, 0, null, false, elapsed,
                     null, null, RagDecisionDetail.empty());
         } catch (RuntimeException ex) {
             long elapsed = elapsedMillis(start);
-            log.warn("RAG 检索异常，类型={}，message={}", ex.getClass().getSimpleName(), ex.getMessage());
+            log.warn("RAG 检索异常：{}", SafeLogSupport.describeOpaque(ex));
             return new RagResponse(query, RagStatus.RETRIEVAL_FAILED,
                     "检索执行失败：" + ex.getClass().getSimpleName(), null,
                     List.of(), List.of(), List.of(),
@@ -126,8 +130,8 @@ public class RagOrchestrator {
         // 2. 空检索：拒答，模型零调用
         if (retrieved.isEmpty()) {
             long elapsed = elapsedMillis(start);
-            log.info("RAG 空检索：query=[{}]，decision=REFUSE/NO_EVIDENCE，模型零调用",
-                    truncate(query, 40));
+            log.info("RAG 空检索：query={}，decision=REFUSE/NO_EVIDENCE，模型零调用",
+                    SafeLogSupport.reference(query));
             return new RagResponse(query, RagStatus.NO_HIT,
                     "检索成功但无命中，已拒绝调用模型", null,
                     List.of(), List.of(), List.of(),
@@ -145,8 +149,8 @@ public class RagOrchestrator {
         switch (assessment.decision()) {
             case CLARIFY -> {
                 long elapsed = elapsedMillis(start);
-                log.info("RAG 需澄清：query=[{}]，reason={}，模型零调用",
-                        truncate(query, 40), assessment.reasonCode());
+                log.info("RAG 需澄清：query={}，reason={}，模型零调用",
+                        SafeLogSupport.reference(query), assessment.reasonCode());
                 return new RagResponse(query, RagStatus.CLARIFY_REQUIRED,
                         "缺少必要条件，需要澄清：" + assessment.reason(), null,
                         List.of(), List.of(), List.of(),
@@ -158,8 +162,8 @@ public class RagOrchestrator {
             }
             case CONFLICT -> {
                 long elapsed = elapsedMillis(start);
-                log.info("RAG 证据冲突：query=[{}]，冲突组={}，模型零调用",
-                        truncate(query, 40), assessment.conflictGroups().size());
+                log.info("RAG 证据冲突：query={}，冲突组={}，模型零调用",
+                        SafeLogSupport.reference(query), assessment.conflictGroups().size());
                 return new RagResponse(query, RagStatus.EVIDENCE_CONFLICT,
                         assessment.reason(), null,
                         List.of(), List.of(), List.of(),
@@ -171,8 +175,8 @@ public class RagOrchestrator {
             }
             case REFUSE -> {
                 long elapsed = elapsedMillis(start);
-                log.info("RAG 拒绝回答：query=[{}]，reasonCode={}，模型零调用",
-                        truncate(query, 40), assessment.reasonCode());
+                log.info("RAG 拒绝回答：query={}，reasonCode={}，模型零调用",
+                        SafeLogSupport.reference(query), assessment.reasonCode());
                 return new RagResponse(query, RagStatus.NO_USABLE_CONTEXT,
                         assessment.reason() + "，已拒绝调用模型", null,
                         List.of(), List.of(), List.of(),
@@ -191,8 +195,8 @@ public class RagOrchestrator {
         AssembledContext context = assemblyService.assemble(assessment.acceptedChunks());
         if (!context.usable()) {
             long elapsed = elapsedMillis(start);
-            log.info("RAG 无可用上下文：query=[{}]，accepted={}，返回 NO_USABLE_CONTEXT，模型零调用",
-                    truncate(query, 40), assessment.acceptedEvidenceIds().size());
+            log.info("RAG 无可用上下文：query={}，accepted={}，返回 NO_USABLE_CONTEXT，模型零调用",
+                    SafeLogSupport.reference(query), assessment.acceptedEvidenceIds().size());
             return new RagResponse(query, RagStatus.NO_USABLE_CONTEXT,
                     "证据评估通过但上下文组装无可用内容（低于最低分阈值或超出预算），已拒绝调用模型",
                     null, List.of(), List.of(), List.of(),
@@ -225,8 +229,9 @@ public class RagOrchestrator {
                 outcome.content(), assessment.acceptedChunks(), facts);
         long elapsed = elapsedMillis(start);
         if (!validation.passed()) {
-            log.info("RAG 生成后校验失败：query=[{}]，reasonCode={}，detail={}",
-                    truncate(query, 40), validation.reasonCode(), validation.detail());
+            log.info("RAG 生成后校验失败：query={}，reasonCode={}，detail={}",
+                    SafeLogSupport.reference(query), validation.reasonCode(),
+                    SafeLogSupport.reference(validation.detail()));
             return new RagResponse(query, RagStatus.GENERATION_FAILED,
                     "生成结果未通过事实支持校验：" + validation.detail() + "，已拦截", null,
                     context.citations(), List.of(), List.of(),
@@ -241,8 +246,8 @@ public class RagOrchestrator {
         CitationExistenceValidator.ExistenceResult existence = citationExistenceValidator.validate(
                 outcome.citedSources().stream().map(CitationDto::chunkId).toList());
         if (existence.hasMissing()) {
-            log.info("RAG 引用存在性核验失败：query=[{}]，失效 chunkId={}",
-                    truncate(query, 40), existence.missingChunkIds());
+            log.info("RAG 引用存在性核验失败：query={}，失效 chunkId={}",
+                    SafeLogSupport.reference(query), existence.missingChunkIds());
             return new RagResponse(query, RagStatus.GENERATION_FAILED,
                     "引用的来源在响应返回前已被删除或失效，已拦截", null,
                     context.citations(), List.of(), List.of(),
@@ -269,10 +274,4 @@ public class RagOrchestrator {
         return (System.nanoTime() - startNanos) / 1_000_000L;
     }
 
-    private String truncate(String value, int maxLength) {
-        if (value == null) {
-            return null;
-        }
-        return value.length() <= maxLength ? value : value.substring(0, maxLength) + "...";
-    }
 }

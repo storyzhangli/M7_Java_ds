@@ -1,5 +1,6 @@
 package com.zl.d77.logging;
 
+import com.zl.d77.logging.SafeLogSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -117,7 +118,7 @@ public class ControllerAccessLogAspect {
             LoggerFactory.getLogger(CachedBodyAccessLogFilter.ACCESS_LOGGER_NAME)
                     .info(maskingUtils.toJsonLine(event));
         } catch (Exception loggingFailure) {
-            log.warn("Controller 成功日志记录失败（不影响业务）: {}", loggingFailure.getMessage());
+            log.warn("Controller 成功日志记录失败（不影响业务）: {}", SafeLogSupport.describe(loggingFailure));
         }
     }
 
@@ -136,7 +137,7 @@ public class ControllerAccessLogAspect {
             LoggerFactory.getLogger(CachedBodyAccessLogFilter.ACCESS_LOGGER_NAME)
                     .warn(maskingUtils.toJsonLine(event));
         } catch (Exception loggingFailure) {
-            log.warn("Controller 异常日志记录失败（不影响业务）: {}", loggingFailure.getMessage());
+            log.warn("Controller 异常日志记录失败（不影响业务）: {}", SafeLogSupport.describe(loggingFailure));
         }
     }
 }

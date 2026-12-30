@@ -1,6 +1,7 @@
 package com.zl.d77.rag.service;
 
 import com.zl.d77.dto.CitationDto;
+import com.zl.d77.logging.SafeLogSupport;
 import com.zl.d77.rag.model.AssembledContext;
 import com.zl.d77.rag.model.GenerationOutcome;
 import com.zl.d77.service.AiChatResult;
@@ -98,8 +99,7 @@ public class GenerationService {
                     result.thinkingEnabled(), context.registry().getDroppedUnknownMarkers(),
                     citedIds, citedSources);
         } catch (RuntimeException ex) {
-            log.warn("RAG 生成失败，异常类型={}，message={}",
-                    ex.getClass().getSimpleName(), ex.getMessage());
+            log.warn("RAG 生成失败：{}", SafeLogSupport.describeOpaque(ex));
             return GenerationOutcome.failure(ex);
         }
     }

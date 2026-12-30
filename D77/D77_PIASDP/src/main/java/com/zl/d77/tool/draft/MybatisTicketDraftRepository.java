@@ -2,6 +2,7 @@ package com.zl.d77.tool.draft;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.core.toolkit.Wrappers;
+import com.zl.d77.logging.SafeLogSupport;
 import com.zl.d77.tool.draft.TicketDraftDecision;
 import com.zl.d77.tool.draft.TicketDraftIdempotencyPolicy;
 import com.zl.d77.tool.draft.TicketDraftRepository;
@@ -147,7 +148,7 @@ public class MybatisTicketDraftRepository implements TicketDraftRepository {
             if (back == null) {
                 readBackEmpty.increment();
                 LOG.error("ticket-draft 撞键后回读为空（禁返回 null、禁伪装命中）key={} error={} cause={}",
-                        key, errorCode(e), e.getMessage());
+                        key, errorCode(e), SafeLogSupport.text(e.getMessage(), 120));
                 throw new DataUnavailableException(
                         "同键草稿撞约束后回读为空，无法确认唯一既有行（并发删除或库层异常）：cause="
                                 + e.getMessage());

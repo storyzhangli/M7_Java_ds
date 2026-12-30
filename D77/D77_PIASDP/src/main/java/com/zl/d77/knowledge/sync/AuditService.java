@@ -3,6 +3,7 @@ package com.zl.d77.knowledge.sync;
 import com.zl.d77.access.AuthContext;
 import com.zl.d77.knowledge.sync.AdminAuditRepository;
 import com.zl.d77.knowledge.sync.AdminAuditRow;
+import com.zl.d77.logging.SafeLogSupport;
 import com.zl.d77.logging.TraceIdFilter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataAccessException;
@@ -57,8 +58,8 @@ public class AuditService {
             row.setCreatedAt(LocalDateTime.now());
             auditRepository.insert(row);
         } catch (DataAccessException ex) {
-            log.error("审计落库失败（不阻断主操作）action={} target={} reason={}",
-                    action, targetDocumentId, ex.getMessage());
+            log.error("审计落库失败（不阻断主操作）action={} target={} failure={}",
+                    action, targetDocumentId, SafeLogSupport.describe(ex));
         }
     }
 }

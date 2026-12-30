@@ -7,6 +7,7 @@ import com.zl.d77.knowledge.sync.SyncReasonCode;
 import com.zl.d77.knowledge.sync.SyncRetryHandler;
 import com.zl.d77.knowledge.sync.SyncStatus;
 import com.zl.d77.knowledge.vectorindex.config.VectorIndexProperties;
+import com.zl.d77.logging.SafeLogSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
@@ -88,8 +89,8 @@ public class DocumentSyncService {
             }
         } catch (RuntimeException ex) {
             // 标记失败本身不可吞：上抛由调用方归因 MARK_FAILED（H8 失败必落库）
-            log.error("同步标记 PENDING 失败 documentId={} operation={} reason={}",
-                    documentId, operation, ex.getMessage());
+            log.error("同步标记 PENDING 失败 documentId={} operation={} failure={}",
+                    documentId, operation, SafeLogSupport.describe(ex));
             throw ex;
         }
     }
@@ -214,8 +215,8 @@ public class DocumentSyncService {
                         documentId, operation, classify(ex));
             } else {
                 log.warn("重试处理器异常已由管线层落账，外层不重复计数 documentId={} operation={} "
-                        + "latestStatus={} error={}", documentId, operation, latestStatus,
-                        ex.getMessage());
+                        + "latestStatus={} failure={}", documentId, operation, latestStatus,
+                        SafeLogSupport.describe(ex));
             }
         }
         return repository.find(documentId, operation.name(), version)

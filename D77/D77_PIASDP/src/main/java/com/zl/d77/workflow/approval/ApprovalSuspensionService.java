@@ -1,6 +1,7 @@
 package com.zl.d77.workflow.approval;
 
 import com.zl.d77.common.ResultCode;
+import com.zl.d77.logging.SafeLogSupport;
 import com.zl.d77.tool.approval.TicketApprovalService;
 import com.zl.d77.tool.approval.TicketApprovalResult;
 import com.zl.d77.tool.audit.ToolCallLedger;
@@ -493,7 +494,7 @@ public class ApprovalSuspensionService {
         try {
             return spec.idempotencyKey();
         } catch (RuntimeException invalidArgs) {
-            LOG.info("审批入参未过在册闸，前置拒绝（零审批写）：{}", invalidArgs.getMessage());
+            LOG.info("审批入参未过在册闸，前置拒绝（零审批写）：{}", SafeLogSupport.text(invalidArgs.getMessage(), 160));
             return null;
         }
     }

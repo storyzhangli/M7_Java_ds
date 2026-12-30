@@ -1,5 +1,6 @@
 package com.zl.d77.mcp;
 
+import com.zl.d77.logging.SafeLogSupport;
 import io.modelcontextprotocol.server.transport.HttpServletStreamableServerTransportProvider;
 import jakarta.servlet.ServletConfig;
 import jakarta.servlet.ServletException;
@@ -189,8 +190,8 @@ public final class McpErrorBodySanitizingServlet extends HttpServlet {
             delegate.service(target, wrapped);
         } catch (RuntimeException | ServletException | IOException ex) {
             // 委托件把异常抛出（未自行写响应）：堆栈只进服务端日志，对外给固定帧。
-            LOG.warn("d77_mcp_transport_exception type={} message={} passthrough={}",
-                    ex.getClass().getName(), brief(ex.getMessage()), wrapped.passthrough);
+            LOG.warn("d77_mcp_transport_exception type={} messageSafe={} passthrough={}",
+                    ex.getClass().getName(), SafeLogSupport.text(ex.getMessage(), 160), wrapped.passthrough);
             if (wrapped.passthrough || resp.isCommitted()) {
                 throw ex;
             }
@@ -232,9 +233,6 @@ public final class McpErrorBodySanitizingServlet extends HttpServlet {
         return null;
     }
 
-    private static String brief(String s) {
-        return s == null || s.length() <= 160 ? s : s.substring(0, 160) + "...";
-    }
 
     /** 仅处理「POST ＋ application/json」帧；GET（SSE 订阅流）与 DELETE（会话终止）零介入。 */
     private static boolean isJsonPost(HttpServletRequest req) {

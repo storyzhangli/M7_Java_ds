@@ -38,6 +38,10 @@ public record GenerationOutcome(String content,
         if (message == null || message.isBlank()) {
             return "无异常信息";
         }
-        return message.length() <= 200 ? message : message.substring(0, 200);
+        // R3：本值经 RagResponse.statusMessage 面向调用方，而模型／生成异常消息可能整段回显
+        // 提示词（含用户问题原文与拼入的资料正文）。凭据形清洗不足以覆盖这类内容型泄露
+        // （实测：清洗后"完整提示词如下"与问题片段仍原样透出），故本面只落长度＋摘要引用形；
+        // null／空消息维持在册"无异常信息"文案，可诊断性由日志面的不透明异常形承担。
+        return com.zl.d77.logging.SafeLogSupport.reference(message);
     }
 }

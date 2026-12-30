@@ -1,5 +1,6 @@
 package com.zl.d77.knowledge.sync;
 
+import com.zl.d77.logging.SafeLogSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -32,7 +33,7 @@ public class SyncRetryScheduler {
             }
         } catch (RuntimeException ex) {
             // 调度异常不致命：FAILED 行仍在库，可查询可手动重试（失败必落库原则）
-            log.warn("同步自动重试调度异常 reason={}", ex.getMessage());
+            log.warn("同步自动重试调度异常 {}", SafeLogSupport.describe(ex));
         }
     }
 }
