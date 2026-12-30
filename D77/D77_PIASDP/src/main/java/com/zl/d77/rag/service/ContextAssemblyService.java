@@ -23,14 +23,38 @@ public class ContextAssemblyService {
 
     private final RagProperties properties;
 
+    /** 注入防护开关（装配位单点，缺省 true＝fail-safe）。 */
+    private final boolean injectionEnabled;
+
+    /** 最近一次 assemble 的块隔离计数（观测位：监控与用例断言用，单线程语义）。 */
+    private int lastQuarantinedCount;
+
+    /** 旧签名：手工装配与主线夹具形制，防护默认开（与 Spring 缺省一致）。 */
     public ContextAssemblyService(RagProperties properties) {
+        this(properties, true);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public ContextAssemblyService(RagProperties properties,
+                                  com.zl.d77.rag.guard.InjectionProperties injection) {
+        this(properties, injection.isEnabled());
+    }
+
+    private ContextAssemblyService(RagProperties properties, boolean injectionEnabled) {
         this.properties = properties;
+        this.injectionEnabled = injectionEnabled;
+    }
+
+    /** 最近一次组装被隔离的证据块数（0 表示无命中）。 */
+    public int getLastQuarantinedCount() {
+        return lastQuarantinedCount;
     }
 
     /**
      * 组装上下文：去重 → 排序 → 阈值过滤 → 预算截断 → 来源注册。
      */
     public AssembledContext assemble(List<RetrievedChunk> retrieved) {
+        lastQuarantinedCount = 0;
         if (retrieved == null || retrieved.isEmpty()) {
             return AssembledContext.empty();
         }
@@ -67,6 +91,7 @@ public class ContextAssemblyService {
         List<KnowledgeChunk> chunks = new ArrayList<>();
         StringBuilder contextText = new StringBuilder();
         int truncatedChars = 0;
+        int quarantined = 0;
         int seq = 1;
         for (RetrievedChunk chunk : eligible) {
             String header = evidenceHeader("S" + seq, chunk);
@@ -96,6 +121,20 @@ public class ContextAssemblyService {
             }
             KnowledgeChunk knowledgeChunk = chunk.toKnowledgeChunk(
                     properties.getCitation().getExcerptMaxChars());
+            // 注入防护（文档环）：先无害化伪造标签（防包裹逃逸），再按原文检出 HIGH 命中块隔离。
+            // 隔离只替换摘录内容，引用编号与来源映射保留——防护不改变"哪些资料进过上下文"的事实账。
+            if (injectionEnabled) {
+                excerpt = com.zl.d77.rag.guard.InjectionScanner.neutralizeTags(excerpt);
+                var guardHits = com.zl.d77.rag.guard.InjectionScanner.scan(chunk.content());
+                if (com.zl.d77.rag.guard.InjectionScanner.hasHigh(guardHits)) {
+                    excerpt = "[摘录已隔离：注入防护检出 "
+                            + com.zl.d77.rag.guard.InjectionScanner.patternIds(guardHits) + "]";
+                    quarantined++;
+                    log.warn("注入防护[文档环]：证据块隔离，chunkId={}，patternIds={}",
+                            chunk.chunkId(),
+                            com.zl.d77.rag.guard.InjectionScanner.patternIds(guardHits));
+                }
+            }
             chunks.add(knowledgeChunk);
             contextText.append(header).append(excerpt).append(footer);
             seq++;
@@ -110,6 +149,11 @@ public class ContextAssemblyService {
         }
 
         CitationRegistry registry = new CitationRegistry(chunks);
+        lastQuarantinedCount = quarantined;
+        if (quarantined > 0) {
+            log.info("注入防护[文档环]：本次组装隔离 {} 块（共 {} 块进入上下文）",
+                    quarantined, chunks.size());
+        }
         return new AssembledContext(registry, contextText.toString(),
                 registry.allCitations(), List.copyOf(chunks), chunks.size(),
                 usedChars, truncatedChars, true);

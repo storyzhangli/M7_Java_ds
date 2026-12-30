@@ -38,10 +38,30 @@ public class GenerationService {
             + "引用格式只允许 [S编号]，不得引入资料中未出现的编号；"
             + "是否回答问题由服务端判定，若服务端要求澄清或拒答，以服务端判定为准。\n\n【资料】\n";
 
+    /** 只读访问系统提示前缀（守卫用例族的回声基准位，行为面不使用）。 */
+    public static String systemPrefixForGuardTests() {
+        return RAG_SYSTEM_PREFIX;
+    }
+
     private final AiChatService aiChatService;
 
+    /** 注入防护开关（装配位单点，缺省 true＝fail-safe）。 */
+    private final boolean injectionEnabled;
+
+    /** 旧签名：手工装配与主线夹具形制，防护默认开。 */
     public GenerationService(AiChatService aiChatService) {
+        this(aiChatService, true);
+    }
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public GenerationService(AiChatService aiChatService,
+                             com.zl.d77.rag.guard.InjectionProperties injection) {
+        this(aiChatService, injection.isEnabled());
+    }
+
+    private GenerationService(AiChatService aiChatService, boolean injectionEnabled) {
         this.aiChatService = aiChatService;
+        this.injectionEnabled = injectionEnabled;
     }
 
     /**
@@ -59,6 +79,18 @@ public class GenerationService {
             List<String> citedIds = context.registry().citedCitations().stream()
                     .map(CitationDto::id).toList();
             List<CitationDto> citedSources = context.registry().citedCitations();
+            // 注入防护（输出环）：凭据形态/系统提示回声/边界标签回声三类判据阻断，
+            // 阻断即替换受控文案并清空引用映射（泄露内容不参与引用账），原始回答不落日志。
+            if (injectionEnabled) {
+                var leak = com.zl.d77.rag.guard.OutputLeakGuard.inspect(sanitized, RAG_SYSTEM_PREFIX);
+                if (leak.blocked()) {
+                    log.warn("注入防护[输出环]：回答阻断，reasonCodes={}，answerChars={}",
+                            leak.reasonCodes(), sanitized == null ? 0 : sanitized.length());
+                    sanitized = com.zl.d77.rag.guard.OutputLeakGuard.BLOCKED_ANSWER;
+                    citedIds = List.of();
+                    citedSources = List.of();
+                }
+            }
             log.info("RAG 生成完成，model={}，answerChars={}，引用编号={}，拦截未知编号={}",
                     result.model(), sanitized == null ? 0 : sanitized.length(),
                     citedIds, context.registry().getDroppedUnknownMarkers());

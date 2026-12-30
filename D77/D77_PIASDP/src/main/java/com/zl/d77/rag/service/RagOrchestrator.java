@@ -90,6 +90,15 @@ public class RagOrchestrator {
         }
         long start = System.nanoTime();
 
+        // 注入防护（输入环，观测面）：可疑指令只登记不硬拦——正当安全研究问句允许出现
+        // 同形文字；阻断权威在输出环与服务端权限门禁（模型/文本指令永不替代权限检查）。
+        // 本登记不受防护关断位影响：关断只停用中和/隔离/阻断三个执行面动作。
+        var queryHits = com.zl.d77.rag.guard.InjectionScanner.scan(query);
+        if (!queryHits.isEmpty()) {
+            log.warn("注入防护[输入环]：query 登记 patternIds={}，queryChars={}",
+                    com.zl.d77.rag.guard.InjectionScanner.patternIds(queryHits), query.length());
+        }
+
         // 1. 检索：异常与空结果严格区分，不伪装成空检索
         List<RetrievedChunk> retrieved;
         long retrievalElapsedMillis;

@@ -64,10 +64,11 @@ class ArchitectureBoundaryTest {
     /**
      * 在册：main 侧 Java 文件数（口径＝{@code src/main/java} 下 {@code *.java} 枚数）。
      *
-     * <p>R2：621 → 622，新增 {@code access/AccessAssemblyGuard.java}（DEF-01 启动闸）。
+     * <p>R2：621 → 622，新增 ` {@code access/AccessAssemblyGuard.java}（DEF-01 启动闸）。
+ * <p>D77 注入防护：622 → 626，新增 {@code rag/guard} 四件（T-01..T-03 检测/中和/阻断/装配位）。
      * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
      */
-    private static final int MAIN_FILE_BASELINE = 622;
+    private static final int MAIN_FILE_BASELINE = 626;
 
     /** 在册：已登记顶层包数（不含包根）。 */
     private static final int MAPPED_TOP_PACKAGES = 23;
@@ -182,7 +183,7 @@ class ArchitectureBoundaryTest {
     @DisplayName("AB-01 24 个顶层包 100% 归层：未登记的新包即红（架构整理的受控入口）")
     void everyTopPackageIsMapped() {
         assertEquals(MAIN_FILE_BASELINE, MAIN.size(),
-                "统计口径：src/main/java 下 .java 文件枚数（骨架基线＝621）");
+                "统计口径：src/main/java 下 .java 文件枚数（骨架基线＝622，D77 注入防护＋4）");
         Set<String> tops = new LinkedHashSet<>();
         List<String> unmapped = new ArrayList<>();
         for (JavaUnit u : MAIN) {

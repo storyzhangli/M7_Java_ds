@@ -285,11 +285,10 @@ class McpGenerationHygieneTest {
             }
         }
         // 臂 2｜仓根（cwd/../.. = M7_Java_ds）：枚举在册代际目录，判据是「恰为本仓在册代际集合」。
-        // 本仓事实纠偏（D77-02，线级 §1.2 要求数字现算、§跨仓禁互引）：
+        // 本仓事实纠偏（D77-R1 代际链刷新，线级 §1.2 要求数字现算、§跨仓禁互引）：
         // M7_Java_ds 是独立新仓，来源仓 M6-Java-ds 的 D64~D74 属<b>另一仓</b>，按线级规则不得出现在本仓；
-        // 但 D75 是<b>本仓自己的上一代交付</b>（同仓连续迭代，D77 骨架即由 D75 迁移而来），
-        // 属合法在册，不是「整代夹带」。迁移前本判据写成「仓根只有 D77」，前提是错的——
-        // 基线实测该臂恒红：git ls-tree --name-only HEAD 顶层 = .gitattributes/.gitignore/D75/D77/docs。
+        // 本仓在册代际＝[D75, D76, D77]（D75/D76＝本仓既有代际交付，D77＝本代；
+        // 任务书前提钉死：D77 骨架由 D76 迁移而来，D76 目录属合法在册，不是「整代夹带」）。
         // 判定仍是<b>封闭集合</b>：新增代际目录须随实扫同步入册，来源仓代际（D64~D74）任一出现即红，
         // 禁止改成「包含即绿」，也禁止把枚数改少。
         try (var s = Files.list(Paths.get("..", ".."))) {
@@ -301,8 +300,9 @@ class McpGenerationHygieneTest {
             }
         }
         java.util.Collections.sort(generations);
-        assertEquals(List.of("D75", "D77"), generations,
-                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D77]（D75＝本仓上一代交付，D77＝本代；"
+        assertEquals(List.of("D75", "D76", "D77"), generations,
+                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D76, D77]（D75/D76＝本仓既有代交付，"
+                        + "D77＝本代，骨架自 D76 迁移属任务书前提；"
                         + "来源仓 M6-Java-ds 的 D64~D74 属另一仓，按线级规则不得出现在本仓），实=" + generations);
         assertEquals(List.of(), copies,
                 "代际根 D77 内不得出现非本代模块目录副本（D77 整改口径：本仓骨架自 M6-Java-ds/D74 迁移，"
@@ -314,7 +314,7 @@ class McpGenerationHygieneTest {
     void previousModuleIsUntouched() throws Exception {
         Path d62 = Paths.get("..", "..", "D62", "D62_MCP_NATIVE", "src", "test", "java");
         org.junit.jupiter.api.Assumptions.assumeTrue(Files.isDirectory(d62),
-                "本仓（M7_Java_ds）不存在 D62 模块目录（本仓在册代际为 D75/D77，D62 属来源仓 M6-Java-ds；"
+                "本仓（M7_Java_ds）不存在 D62 模块目录（本仓在册代际为 D75/D76/D77，D62 属来源仓 M6-Java-ds；"
                         + "本代骨架自来源仓 D74 迁移）："
                         + "本臂 NOT RUN，前代零删除证据属来源仓，本轮未跨仓读取");
         long count;

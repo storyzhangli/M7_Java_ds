@@ -57,7 +57,7 @@ class SecurityDefectRegisterTest {
                         "否（用户本轮明确要求生产必须启用）"),
                 new Defect("DEF-02", "P0", "CLOSED",
                         "R1 事实：会话面无租户轴（chat_session 只有 owner）。R2 整改：chat_session/chat_message 双表加 tenant_id/dept_id（可空）＋租户复合索引；会话读写、父行锁、取号、分页、上下文窗口、消息分页全部带可信租户条件；PO↔领域双向映射补齐；租户值只承认可信上下文或开发态服务端常量",
-                        "history/ChatHistoryService.java（trustedTenant／requireSessionTenant／各读位点条件）；db/schema-chat-history.sql；db/migration/R2-01-chat-session-tenant.sql；由 AM-08／SD-03／SR2-02 锁定",
+                        "history/ChatHistoryService.java（trustedTenant／requireSessionTenant／各读位点条件）；db/schema-chat-history.sql；db/migration/D76-R2-01-chat-session-tenant.sql；由 AM-08／SD-03／SR2-02 锁定",
                         "语义取「NULL＝未归属＝读取一律拒绝」，不做 NOT NULL 收紧（收紧不可逆且会把历史行永久封死）；历史行归属问题另立 DEF-11，本项只关闭「新写入无租户」「读取不校验租户」两个缺陷面",
                         "否（DDL 加列为可空叠加列，用户本轮已授权整改）"),
                 new Defect("DEF-03", "P1", "CLOSED",
@@ -261,9 +261,9 @@ class SecurityDefectRegisterTest {
                 "部门列同步落表（与租户同址判定，免 JOIN）");
 
         // 迁移件：必须幂等、可回滚、且不含破坏性动作（用户硬约束：不可逆风险须暂停）
-        String ddl = ToolSurfaceFixture.readSource("src/main/resources/db/migration/R2-01-chat-session-tenant.sql");
-        String backfill = ToolSurfaceFixture.readSource("src/main/resources/db/migration/R2-02-chat-session-backfill.sql");
-        String rollback = ToolSurfaceFixture.readSource("src/main/resources/db/migration/R2-01-rollback.sql");
+        String ddl = ToolSurfaceFixture.readSource("src/main/resources/db/migration/D76-R2-01-chat-session-tenant.sql");
+        String backfill = ToolSurfaceFixture.readSource("src/main/resources/db/migration/D76-R2-02-chat-session-backfill.sql");
+        String rollback = ToolSurfaceFixture.readSource("src/main/resources/db/migration/D76-R2-01-rollback.sql");
         for (String script : List.of(ddl, backfill, rollback)) {
             String lower = script.toLowerCase();
             assertFalse(lower.contains("drop table"), "迁移件禁止 DROP TABLE（不可逆）");
@@ -482,7 +482,7 @@ class SecurityDefectRegisterTest {
         Matcher lookahead = Pattern.compile("d\\(\\?!(\\d{2})\\)").matcher(
                 ToolSurfaceFixture.readSource("src/test/java/com/zl/d77/architecture/LayerModel.java"));
         assertTrue(lookahead.find(), "DEF-08 的证据锚点（跨代串负向前瞻）必须能在守卫件中找到");
-        assertEquals("76", lookahead.group(1),
+        assertEquals("77", lookahead.group(1),
                 "负向前瞻必须排除本代编号；排除上一代会让 AB-05 把本代包名全判为跨代串");
         assertFalse(layer.endsWith("75"), "包根必须已是本代，实=" + layer);
 

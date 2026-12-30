@@ -168,7 +168,7 @@ public final class LayerModel {
          */
         public List<String> foreignGenerationLiterals() {
             List<String> out = new ArrayList<>();
-            Matcher m = Pattern.compile("com\\.zl\\.d(?!76)\\d{2}").matcher(source);
+            Matcher m = Pattern.compile("com\\.zl\\.d(?!77)\\d{2}").matcher(source);
             while (m.find()) {
                 out.add(m.group());
             }

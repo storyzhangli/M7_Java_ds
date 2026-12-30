@@ -241,7 +241,7 @@ class SecurityRemediationR2Test {
                 "会话列表按 (owner_id, tenant_id, last_at) 建索引——租户条件进热路径必须留覆盖索引，否则加列即性能回归");
         assertTrue(schema.contains("idx_session_tenant_sequence"),
                 "消息按 (session_id, tenant_id, sequence) 建索引（上下文窗口与分页共用）");
-        String ddl = ToolSurfaceFixture.readSource("src/main/resources/db/migration/R2-01-chat-session-tenant.sql");
+        String ddl = ToolSurfaceFixture.readSource("src/main/resources/db/migration/D76-R2-01-chat-session-tenant.sql");
         for (String needle : List.of("chat_session", "chat_message", "tenant_id", "dept_id")) {
             assertTrue(ddl.toLowerCase().contains(needle), "迁移件缺失对象：" + needle);
         }
