@@ -175,3 +175,5 @@ Set-Location E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP
 | C1 | fix(D77/R3): close log sensitive-info outlets via SafeLogSupport policy（main 16 件） | `7ef79389b1ac8add03f30199243b1e7471d8c2ac` |
 | C2 | test/docs(D77/R3): 日志脱敏行为测试、攻击变体臂与整改证据入册（29 文件：test 4 件＋docs 证据与技术文档，+2533 / −47） | `c00c2225a1bf9df062601cb285e3c56490f279c1` |
 | C3 | docs(D77/R3): 提交号回填（C2 哈希与台账路径） | 见 `git log --oneline -1` |
+| C4 | fix(D77/R4): R-03 日志落点收口（裁决项落地，详见 `log-outlet-adjudication-r4.md`） | `
+| C5 | docs(D77/R4): 提交号回填 | 见 `git log --oneline -1` |

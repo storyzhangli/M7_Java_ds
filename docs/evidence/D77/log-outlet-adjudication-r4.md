@@ -99,3 +99,14 @@ mvn -o -B "-Dmaven.repo.local=D:\SoftwareInstall\Apache\repository" test "-Dtest
 | test | 1（`ConfigLayeringTest`） | CL-12 臂＋CL-11 增列＋helper |
 | evidence 生成件 | 1（`config/config-matrix.md`，由 CL-11 重写） | 现算 |
 | 本轮新登证据件 | 1（本件） | — |
+
+## 六、提交登记
+
+R3 三笔：C1 `7ef79389b1ac8add03f30199243b1e7471d8c2ac`｛C2 `c00c2225a1bf9df062601cb285e3c56490f279c1`｛C3 `f7db4297e5e24289423d08ab870feb154ad8397b`。
+
+| 序 | 内容 | 哈希 |
+| --- | --- | --- |
+| C4 | fix(D77/R4): \u65e5\u5fd7\u843d\u70b9\u6536\u53e3\uff08logback +6/\u22123\uff09\u3001CL-12 \u5b88\u536b\u4e0e R4 \u8bc1\u636e\u4ef6\uff0816 \u6587\u4ef6\uff0c+307 / \u221227\uff09 | `910626247b0c5ab34a344a4e6f84e2fbe3dfa3aa` |
+| C5 | docs(D77/R4): 回填 C4 号（本节与 R3 报告登记） | 见 `git log --oneline -1` |
+
+均未执行 `git push`；工作区变更范围台账见 `docs/temp_docs/D77/d77-r4-git-status.txt`。
