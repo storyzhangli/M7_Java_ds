@@ -1,9 +1,9 @@
 # 模块边界说明（D77 生成件）
 
 - 生成：`ArchitectureBoundaryTest#writesModuleBoundary`
-- 生成时刻：2026-12-30 14:15:41
+- 生成时刻：2026-12-30 19:38:05
 - 批次：unset
-- 口径：`M7_Java_ds\D77\D77_AAADI`，main 侧 626 件、顶层包 24 个（含包根）
+- 口径：`M7_Java_ds\D77\D77_AAADI`，main 侧 627 件、顶层包 24 个（含包根）
 
 ## 一、层职责与允许／禁止
 
@@ -15,7 +15,7 @@
 | RETRIEVAL（rank=4） | hybrid、knowledge、rerank | 183 | 摄取、切块、向量化、混合检索与重排 | DOMAIN_DATA、SUPPORT | 依赖 `e2e`（G1）；新增对 `experiment` 的入边（B8 冻结） |
 | TOOL_ADAPTER（rank=5） | mcp、tool | 116 | 工具目录、参数校验、审批与协议适配 | DOMAIN_DATA、SUPPORT | 依赖 `e2e`（G1）；反向依赖 APP_SERVICE 的新增边（B3） |
 | DOMAIN_DATA（rank=6） | dto、history、model | 29 | 领域模型、视图对象与持久化 | SUPPORT | 依赖 API（G5，实测 0）；依赖演练包 |
-| SUPPORT（rank=7） | access、common、config、logging、observability | 32 | 返回体、装配、日志脱敏、身份权限、可观测 | SUPPORT（同层）与第三方库 | 依赖 API（G6，实测 0）；新增对业务层的反向边（B3）；依赖演练包 |
+| SUPPORT（rank=7） | access、common、config、logging、observability | 33 | 返回体、装配、日志脱敏、身份权限、可观测 | SUPPORT（同层）与第三方库 | 依赖 API（G6，实测 0）；新增对业务层的反向边（B3）；依赖演练包 |
 | DRILL（rank=8） | e2e、experiment | 29 | 端到端演练与对照实验（非运行期） | 任意业务层（演练是消费者） | 被运行期包依赖（G1 对 `e2e` 实测 0） |
 
 ## 二、逐包事实表（现算）
@@ -35,7 +35,7 @@
 | history | DOMAIN_DATA | 15 | 1 | 4 | 0 | 否 |
 | hybrid | RETRIEVAL | 15 | 3 | 0 | 0 | 否 |
 | knowledge | RETRIEVAL | 144 | 8 | 6 | 8 | 否 |
-| logging | SUPPORT | 6 | 0 | 0 | 0 | 否 |
+| logging | SUPPORT | 7 | 0 | 0 | 0 | 否 |
 | mcp | TOOL_ADAPTER | 15 | 0 | 0 | 0 | 否 |
 | model | DOMAIN_DATA | 9 | 0 | 0 | 0 | 否 |
 | observability | SUPPORT | 3 | 0 | 0 | 0 | 否 |

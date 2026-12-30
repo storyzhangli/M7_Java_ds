@@ -94,7 +94,7 @@
 | `org.jsoup.select` | 1 | 传递：同上 |
 | `org.slf4j.Logger` | 53 | 传递：`spring-boot-starter` → spring-boot-starter-logging → slf4j-api |
 | `org.slf4j.LoggerFactory` | 54 | 传递：同上 |
-| `org.slf4j.MDC` | 3 | 传递：同上（日志脱敏与 TraceId 的落地通道） |
+| `org.slf4j.MDC` | 4 | 传递：同上（日志脱敏与 TraceId 的落地通道） |
 | `org.springframework.ai` | 45 | `spring-ai-bom:1.1.8` 所辖（deepseek starter／commons／mcp／pgvector／document readers） |
 | `org.springframework.beans` | 52 | `spring-boot-starter-parent:3.5.16` 所辖 spring-beans |
 | `org.springframework.boot` | 74 | `spring-boot-starter-parent:3.5.16` 所辖 boot 核心 |

@@ -1,0 +1,140 @@
+{
+  "exposedTools": [
+    "search_fault_manual",
+    "get_device_status",
+    "query_ticket",
+    "get_ticket_detail",
+    "query_spare_part",
+    "get_spare_part_stock",
+    "assess_request_risk",
+    "query_workflow_mainline",
+    "query_route_decision"
+  ],
+  "package": "com.zl.d77.mcp",
+  "generatedAt": "2026-12-30 13:37:04",
+  "generator": "docs/temp_docs/D77/D77FreezeManifestGen.ps1",
+  "note": "M7_Java_ds 本仓 D77 代重建的冻结基线；清单由当前源码现算，不引用其它代际数值；件序=V5-G FROZEN_FILES 在册序",
+  "fileCount": 15,
+  "files": [
+    {
+      "file": "CatalogMcpToolSpecFactory.java",
+      "sha256": "3bd427ac0fe9b0152bc0768eaad3df29ce289fa73f040be15806efde98c3dd54",
+      "bytes": 11543,
+      "lines": 211,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "EquipmentStatusMcpTool.java",
+      "sha256": "ee2e7c8790ae0135f0de1b2600a86c4627e02d2d73440eafde91357aa9cdb541",
+      "bytes": 8763,
+      "lines": 160,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "LocalStatusTool.java",
+      "sha256": "444584d5522462e9d788d5d771fc2310b8248220d07b760d54cd5e3f5bf75f76",
+      "bytes": 8085,
+      "lines": 159,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpAuthContextBridge.java",
+      "sha256": "227de76afbee183f5bb031d803787c8b39bebe1e1db642118def4a62c9c6ca35",
+      "bytes": 4606,
+      "lines": 89,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpClientBridgeConfiguration.java",
+      "sha256": "513ad61d85d84eae01ea8ab4505863f59442904553674d6af7bcbd4288271279",
+      "bytes": 9827,
+      "lines": 172,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpClientHealthProbe.java",
+      "sha256": "2cf12b6fc0738ef8e9e1994c8dcf8542c91afa62a89d4d5e20f31f125cf83e6c",
+      "bytes": 8742,
+      "lines": 183,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpErrorBodySanitizingServlet.java",
+      "sha256": "92459c2cc9275f7b44ae5816688b7c315e36873fe563db121ed5ed442ba489d1",
+      "bytes": 27472,
+      "lines": 662,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpPromptArgumentPolicy.java",
+      "sha256": "8816f90ca336910993536bf2b87322e0896b4ae80a2bfdd543cd590e8c28aa54",
+      "bytes": 3628,
+      "lines": 79,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpPromptRegistrationConfiguration.java",
+      "sha256": "caea9eb5d5769616c76681405d8e8ebbd32ba0933e724a5793247ad819403d44",
+      "bytes": 7152,
+      "lines": 127,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpResourceBoundary.java",
+      "sha256": "d0d72580403a441dc1cc98b935674454a81a07f4a7a7e576215ce2fdcf47af76",
+      "bytes": 5942,
+      "lines": 116,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpResourceRegistrationConfiguration.java",
+      "sha256": "106beeadd1fba7dd7ce31e72ca023adf652bbaa7dbcda4be87c476f6b96e65fe",
+      "bytes": 12608,
+      "lines": 236,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpServerTransportConfiguration.java",
+      "sha256": "ae69ec593f47083700a908e0faa21d4b5e39863d5c5c393ac0bfbc10a78df66c",
+      "bytes": 8556,
+      "lines": 135,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpStdioServerMain.java",
+      "sha256": "4d759278a0f25de784b4b2ee2f61c286c41e55f2881c1fcdd4b843da79ff63e6",
+      "bytes": 3378,
+      "lines": 54,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpToolBundle.java",
+      "sha256": "7a779cf1cfad1df22bd415bc52efa78074502891a230f36e8e8644153fd95b8f",
+      "bytes": 5006,
+      "lines": 121,
+      "cr": 0,
+      "bom": false
+    },
+    {
+      "file": "McpToolResultMapper.java",
+      "sha256": "b572a2b82e107304fb263f03314e30d231b9190914c4379cf8f79dac9a31437f",
+      "bytes": 5238,
+      "lines": 106,
+      "cr": 0,
+      "bom": false
+    }
+  ]
+}

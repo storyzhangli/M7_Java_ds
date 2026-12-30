@@ -11,7 +11,7 @@
     "query_route_decision"
   ],
   "package": "com.zl.d77.mcp",
-  "generatedAt": "2026-12-30 13:37:04",
+  "generatedAt": "2026-12-30 19:35:22",
   "generator": "docs/temp_docs/D77/D77FreezeManifestGen.ps1",
   "note": "M7_Java_ds 本仓 D77 代重建的冻结基线；清单由当前源码现算，不引用其它代际数值；件序=V5-G FROZEN_FILES 在册序",
   "fileCount": 15,
@@ -66,9 +66,9 @@
     },
     {
       "file": "McpErrorBodySanitizingServlet.java",
-      "sha256": "92459c2cc9275f7b44ae5816688b7c315e36873fe563db121ed5ed442ba489d1",
-      "bytes": 27472,
-      "lines": 662,
+      "sha256": "f8a6b6620e68e23ee91097eea360e9629227f16e8f64d2e30c8bebec1d88d949",
+      "bytes": 27406,
+      "lines": 660,
       "cr": 0,
       "bom": false
     },

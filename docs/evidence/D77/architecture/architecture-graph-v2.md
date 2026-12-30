@@ -1,9 +1,9 @@
 # 架构图 v2（D77 生成件）
 
 - 生成：`ArchitectureBoundaryTest#writesArchitectureGraphV2`（数字与本族断言同源）
-- 生成时刻：2026-12-30 14:15:41
+- 生成时刻：2026-12-30 19:38:05
 - 批次：unset
-- 统计口径：节点＝8 层＋包根；边权＝跨层<b>包级边枚数</b>（不是 import 次数）；main 文件 626 件、包级边 96 条
+- 统计口径：节点＝8 层＋包根；边权＝跨层<b>包级边枚数</b>（不是 import 次数）；main 文件 627 件、包级边 99 条
 
 ## 一、分层依赖图 v2
 
@@ -19,8 +19,8 @@ graph TD
   DRILL["DRILL rank=8"]
   AI_ORCHESTRATION -->|x4| APP_SERVICE
   AI_ORCHESTRATION -->|x5| DOMAIN_DATA
-  AI_ORCHESTRATION -->|x6| SUPPORT
   AI_ORCHESTRATION -->|x8| RETRIEVAL
+  AI_ORCHESTRATION -->|x8| SUPPORT
   API -->|x2| RETRIEVAL
   API -->|x4| APP_SERVICE
   API -->|x5| SUPPORT
@@ -28,7 +28,7 @@ graph TD
   APP_SERVICE -->|x17| AI_ORCHESTRATION
   APP_SERVICE -->|x25| DOMAIN_DATA
   APP_SERVICE -->|x30| RETRIEVAL
-  APP_SERVICE -->|x35| SUPPORT
+  APP_SERVICE -->|x36| SUPPORT
   APP_SERVICE -->|x46| TOOL_ADAPTER
   DOMAIN_DATA -->|x6| SUPPORT
   DRILL -->|x22| RETRIEVAL
@@ -37,13 +37,13 @@ graph TD
   RETRIEVAL -->|x2| APP_SERVICE
   RETRIEVAL -->|x2| DOMAIN_DATA
   RETRIEVAL -->|x2| TOOL_ADAPTER
-  RETRIEVAL -->|x52| SUPPORT
+  RETRIEVAL -->|x57| SUPPORT
   RETRIEVAL -->|x9| AI_ORCHESTRATION
   SUPPORT -->|x2| DOMAIN_DATA
   SUPPORT -->|x4| RETRIEVAL
   TOOL_ADAPTER -->|x14| APP_SERVICE
   TOOL_ADAPTER -->|x20| RETRIEVAL
-  TOOL_ADAPTER -->|x30| SUPPORT
+  TOOL_ADAPTER -->|x32| SUPPORT
   TOOL_ADAPTER -->|x5| DOMAIN_DATA
   TOOL_ADAPTER -->|x7| AI_ORCHESTRATION
 ```
@@ -55,10 +55,10 @@ graph TD
 | 源\目标 | API | APP_SERVICE | AI_ORCHESTRATION | RETRIEVAL | TOOL_ADAPTER | DOMAIN_DATA | SUPPORT | DRILL |
 |---|---|---|---|---|---|---|---|---|
 | API | 0 | 4 | 0 | 2 | 0 | 7 | 5 | 0 |
-| APP_SERVICE | 0 | 31 | 17 | 30 | 46 | 25 | 35 | 0 |
-| AI_ORCHESTRATION | 0 | 4 | 0 | 8 | 0 | 5 | 6 | 0 |
-| RETRIEVAL | 0 | 2 | 9 | 27 | 2 | 2 | 52 | 1 |
-| TOOL_ADAPTER | 0 | 14 | 7 | 20 | 6 | 5 | 30 | 0 |
+| APP_SERVICE | 0 | 31 | 17 | 30 | 46 | 25 | 36 | 0 |
+| AI_ORCHESTRATION | 0 | 4 | 0 | 8 | 0 | 5 | 8 | 0 |
+| RETRIEVAL | 0 | 2 | 9 | 27 | 2 | 2 | 57 | 1 |
+| TOOL_ADAPTER | 0 | 14 | 7 | 20 | 6 | 5 | 32 | 0 |
 | DOMAIN_DATA | 0 | 0 | 0 | 0 | 0 | 0 | 6 | 0 |
 | SUPPORT | 0 | 0 | 0 | 4 | 0 | 2 | 3 | 0 |
 | DRILL | 0 | 0 | 3 | 22 | 0 | 0 | 0 | 1 |

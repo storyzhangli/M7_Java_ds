@@ -36,8 +36,8 @@
 | 源件 | 出现的端点字面量 |
 | --- | --- |
 | `McpErrorBodySanitizingServlet` | [] |
-| `AuthContextFilter` | [/api/v1/mcp] |
 | `McpServerTransportConfiguration` | [/api/v1/mcp] |
+| `AuthContextFilter` | [/api/v1/mcp] |
 
 身份闸（`AuthContextFilter.MCP_ENDPOINT_PATH`）与传输面端点常量、错误收敛 Servlet 的注册路径必须同值：任一处改写，MCP 面的拒绝就会退回「HTTP 200＋业务信封」形制，客户端只能得到握手超时（在册 D-04 病灶）。
 

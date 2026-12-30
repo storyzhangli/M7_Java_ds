@@ -68,7 +68,7 @@ class ArchitectureBoundaryTest {
  * <p>D77 注入防护：622 → 626，新增 {@code rag/guard} 四件（T-01..T-03 检测/中和/阻断/装配位）。
      * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
      */
-    private static final int MAIN_FILE_BASELINE = 626;
+    private static final int MAIN_FILE_BASELINE = 627;
 
     /** 在册：已登记顶层包数（不含包根）。 */
     private static final int MAPPED_TOP_PACKAGES = 23;
@@ -82,7 +82,7 @@ class ArchitectureBoundaryTest {
      * 注：R1 在册常量写作 93 而 R1 证据件实测 94，属上一代的<b>陈旧常量</b>（该常量当时
      * 未被任何断言消费）；本代起由 AB-11 显式判定，故按实测写 96。</p>
      */
-    private static final int PACKAGE_EDGE_BASELINE = 96;
+    private static final int PACKAGE_EDGE_BASELINE = 99;
 
     /**
      * 在册：层间非零边键数（{@code 源层=>目标层}）。
@@ -183,7 +183,7 @@ class ArchitectureBoundaryTest {
     @DisplayName("AB-01 24 个顶层包 100% 归层：未登记的新包即红（架构整理的受控入口）")
     void everyTopPackageIsMapped() {
         assertEquals(MAIN_FILE_BASELINE, MAIN.size(),
-                "统计口径：src/main/java 下 .java 文件枚数（骨架基线＝622，D77 注入防护＋4）");
+                "统计口径：src/main/java 下 .java 文件枚数（骨架基线＝622，D77 注入防护＋4，R3 安全日志策略件＋1＝627）");
         Set<String> tops = new LinkedHashSet<>();
         List<String> unmapped = new ArrayList<>();
         for (JavaUnit u : MAIN) {
@@ -490,7 +490,7 @@ class ArchitectureBoundaryTest {
         Map<String, Map<String, Integer>> matrix = LayerModel.layerMatrix(MAIN);
         // 本代起把包级边数纳入判定（R1 仅把它写进证据表头，常量处于死值状态）
         assertEquals(PACKAGE_EDGE_BASELINE, LayerModel.packageEdges(MAIN).size(),
-                "统计口径：跨顶层包的去重包级边枚数（main 侧显式 import）。R2 新增 2 条：knowledge->tool（DEF-04 归因端口复用）、history->access（DEF-02 可信租户取值）");
+                "统计口径：跨顶层包的去重包级边枚数（main 侧显式 import）。R2 新增 2 条：knowledge->tool（DEF-04 归因端口复用）、history->access（DEF-02 可信租户取值）；R3 新增 3 条：rag->logging、hybrid->logging、mcp->logging（日志敏感信息出口收口到统一策略件，实测依据见 docs/temp_docs/D77/d77-r3-edge-probe.txt 与基线 git grep 计数）");
         assertEquals(LAYER_EDGE_KEY_BASELINE, nonZeroCells(matrix),
                 "统计口径：层间非零边键数（源层=>目标层），实测＝" + flatKeys(matrix));
 

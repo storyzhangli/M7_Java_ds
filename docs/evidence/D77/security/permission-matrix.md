@@ -2,7 +2,7 @@
 
 - 批次：unspecified
 - 生成件：`AccessControlMatrixTest#AM-13`（判据＝对 `src/main/java` 的端点与门禁字面量现扫）
-- 统计口径：main 侧 .java 626 件；控制器端点 54 枚；在册登记 54 行
+- 统计口径：main 侧 .java 627 件；控制器端点 54 枚；在册登记 54 行
 - 鉴权体系：自研单套（`com.zl.d77.access` 共 12 件，与 AM-01 在册集合同源现算）；全仓 Spring Security 形制命中 0（AM-01）
 - 承担方式图例：`CTRL`＝控制器面门禁（直接或经类内私有门禁件一跳）；`SVC`＝服务层承载；`SVC2`＝两跳以上落到权限谓词；`FLT`＝仅身份闸无资源域判定；`PUB`＝设计豁免公开面
 
