@@ -22,6 +22,7 @@ import java.util.regex.Pattern;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -41,7 +42,12 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  * 而是把该断链事实<b>锁进断言</b>，一旦有人补上默认值，本族会红并要求同步复核装配面。</p>
  *
  * <p>静态、零容器、零数据库，不需门控（DEC-07）。证据件：
- * {@code docs/../config/config-matrix.md}（配置矩阵，CL-11 生成）。</p>
+ * {@code docs/../config/config-matrix.md}（配置矩阵，CL-11 生成；§六 为日志出口落点口径）。</p>
+ *
+ * <p><b>D77-R4 增臂 CL-12</b>：日志文件落点收口（裁决项 R-03）。骨架自带 {@code APP_LOG_HOME} 环境变量
+ * 覆盖形，但 {@code <property>} 的 {@code :-} 默认值是<b>相对 {@code user.dir}（模块目录）的相对路径</b>——
+ * 文件日志会写进模块目录内部，既与任务书「日志落 {@code M7_Java_ds/logs}」不符，也让日志混入工作区
+ * （会被源码扫描类断言误计）。本臂把默认值锁成仓根相对形，并禁止 main resources 出现任何盘符绝对路径。</p>
  *
  * @author 项目迭代（D77：架构整理与配置分层）
  */
@@ -457,7 +463,14 @@ class ConfigLayeringTest {
                 .append(PROFILE_NAMES.size()).append(" 份 | 分层完全在测试侧，main 侧无 profile 件 |\n");
         sb.append("| 模板件 | `application-local.yml.example` | 1 份 | 不参与激活（非 .yml 后缀） |\n");
         sb.append("| 装配条件 | `@ConditionalOnProperty` | ≥55 处 | prefix＋name 双形态 |\n");
-        sb.append("| 绑定前缀 | `@ConfigurationProperties` | ").append(prefixes.size()).append(" 枚 | 全部落 app. 命名空间 |\n\n");
+        sb.append("| 绑定前缀 | `@ConfigurationProperties` | ").append(prefixes.size()).append(" 枚 | 全部落 app. 命名空间 |\n");
+        String logbackXml = Files.readString(MAIN_RES.resolve("logback-spring.xml"), StandardCharsets.UTF_8);
+        String logHomeDef = logHomeDefault(logbackXml);
+        sb.append("| 日志出口 | `src/main/resources/logback-spring.xml` | LOG_HOME 缺省 `")
+                .append(logHomeDef == null ? "<未解析>" : logHomeDef)
+                .append("`（可被 `APP_LOG_HOME` 覆盖）；跨线仓名命中 ")
+                .append(crossLineHitsInMainResources().size()).append(" 处")
+                .append(" | 按模块目录解析即本线仓 `logs`，代际子目录 `D77/`（CL-12 锁） |\n\n");
 
         sb.append("## 二、profile 矩阵\n\n");
         sb.append("| 档名 | 文件 | 激活方式 | @ActiveProfiles 引用 | 说明 |\n|---|---|---|---|---|\n");
@@ -520,6 +533,82 @@ class ConfigLayeringTest {
         sb.append("4. 风险点集中在「未定义属性被替换为空串」这类<b>静默失败</b>，已由 CL-07 转为显式红牌。\n");
 
         writeAndReadBack(EVIDENCE.resolve("config-matrix.md"), sb.toString());
+    }
+
+    /** main resources 内的跨线仓名（禁词）：出现即为配置越界写入他人工作区。 */
+    private static final List<String> CROSS_LINE_REPO_TOKENS = List.of(
+            "M5-Java-ds", "M6-Java-ds", "AI-Learning-one");
+
+    /** 盘符绝对路径形态（{@code E:/}、{@code E:\}），logback 缺省值禁止使用。 */
+    private static final Pattern DRIVE_ABSOLUTE = Pattern.compile("[A-Za-z]:[/\\\\]");
+
+    /**
+     * 从 {@code logback-spring.xml} 取 LOG_HOME 的缺省值（{@code ${APP_LOG_HOME:-xxx}} 的 xxx 段）。
+     *
+     * @return 缺省值文本；解析不到返回 {@code null}（由调用方判红）
+     */
+    private static String logHomeDefault(String xml) {
+        Matcher m = Pattern.compile(
+                "<property\\s+name=\"LOG_HOME\"\\s+value=\"\\$\\{APP_LOG_HOME:-([^\"]*)\\}\"").matcher(xml);
+        return m.find() ? m.group(1) : null;
+    }
+
+    /**
+     * main resources 全域的跨线仓名命中清单（空表＝合规）。CL-11 入矩阵、CL-12 判红，两处同源。
+     */
+    private static List<String> crossLineHitsInMainResources() throws IOException {
+        List<String> hits = new ArrayList<>();
+        try (var s = Files.list(MAIN_RES)) {
+            for (Path p : s.toList()) {
+                if (!Files.isRegularFile(p)) {
+                    continue;
+                }
+                String text = Files.readString(p, StandardCharsets.UTF_8);
+                for (String token : CROSS_LINE_REPO_TOKENS) {
+                    if (text.contains(token)) {
+                        hits.add(p.getFileName() + " 含 " + token);
+                    }
+                }
+            }
+        }
+        hits.sort(String::compareTo);
+        return hits;
+    }
+
+    // ---------- CL-12 日志落点与跨线禁词（D77-R4 裁决项 R-03） ----------
+
+    /**
+     * R-03 整改后的回归位。<b>为什么锁配置文本而不是只跑一次启动</b>：文件落点错误只在真正启动写盘时
+     * 暴露，而 boot 族默认门控关断（DEC-07）；把它写成静态断言，默认回归轮每次都会验，成本一次读文件。
+     *
+     * <p>四条判据：① main resources 全域零跨线仓名；② {@code LOG_HOME} 必须保留
+     * {@code ${APP_LOG_HOME:-…}} 覆盖形（部署期可指定绝对路径）；③ 缺省值不得是盘符绝对路径，
+     * 且按模块目录解析后必须落在<b>本线仓</b>的 {@code logs} 目录；④ 文件 appender 必须带代际子目录
+     * {@code ${LOG_HOME}/D77/}，防跨代互相覆盖。仅断言 ① 不够——相对路径写错（如 {@code ../logs}）
+     * 会落到代际目录而非仓根，故 ③ 用 {@link Path#normalize()} 实测解析结果。</p>
+     */
+    @Test
+    @Order(12)
+    @DisplayName("CL-12 日志落点：main resources 零跨线仓名，LOG_HOME 缺省解析落本仓 logs/D77")
+    void logHomeStaysInsideThisLine() throws IOException {
+        List<String> crossHits = crossLineHitsInMainResources();
+        assertEquals(List.of(), crossHits, "main resources 出现跨线仓名（配置会把日志写进另一条线的工作区）");
+
+        Path logback = MAIN_RES.resolve("logback-spring.xml");
+        assertTrue(Files.isRegularFile(logback), "logback-spring.xml 缺失");
+        String xml = Files.readString(logback, StandardCharsets.UTF_8);
+
+        String def = logHomeDefault(xml);
+        assertNotNull(def, "LOG_HOME 必须保留 ${APP_LOG_HOME:-…} 覆盖形");
+        assertFalse(DRIVE_ABSOLUTE.matcher(def).find(),
+                "LOG_HOME 缺省值不得为盘符绝对路径（换机/换线即越界），实测=" + def);
+        Path resolved = MODULE_ROOT.resolve(def).normalize();
+        Path repoRoot = MODULE_ROOT.getParent().getParent();   // D77/D77_PIASDP → 仓根
+        assertTrue(resolved.startsWith(repoRoot),
+                "LOG_HOME 缺省解析必须在本线仓内，实测=" + resolved + "，仓根=" + repoRoot);
+        assertEquals(repoRoot.resolve("logs"), resolved,
+                "LOG_HOME 缺省必须解析为仓根 logs（代际子目录由 appender 追加）");
+        assertTrue(xml.contains("${LOG_HOME}/D77/"), "文件 appender 必须带代际子目录 ${LOG_HOME}/D77/");
     }
 
     // ---------- 共用子程序 ----------

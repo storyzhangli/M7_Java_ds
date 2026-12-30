@@ -14,6 +14,7 @@
 | 模板件 | `application-local.yml.example` | 1 份 | 不参与激活（非 .yml 后缀） |
 | 装配条件 | `@ConditionalOnProperty` | ≥55 处 | prefix＋name 双形态 |
 | 绑定前缀 | `@ConfigurationProperties` | 21 枚 | 全部落 app. 命名空间 |
+| 日志出口 | `src/main/resources/logback-spring.xml` | LOG_HOME 缺省 `../../logs`（可被 `APP_LOG_HOME` 覆盖）；跨线仓名命中 0 处 | 按模块目录解析即本线仓 `logs`，代际子目录 `D77/`（CL-12 锁） |
 
 ## 二、profile 矩阵
 

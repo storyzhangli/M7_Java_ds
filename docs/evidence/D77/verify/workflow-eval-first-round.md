@@ -1,6 +1,6 @@
 # D77 当日交付物二｜workflow-eval 首轮回放结果（含误分类清单）
 
-> 本件与数据集件同批、同源、同一次回放现算；批次标识 `UNSET`，生成时刻 2026-12-30 19:38:39。
+> 本件与数据集件同批、同源、同一次回放现算；批次标识 `UNSET`，生成时刻 2026-12-30 20:31:36。
 > 数据集规模：`24` 例／3 文档 8 分块（在册语料单源）。
 
 ## 0. 首轮口径
@@ -14,7 +14,7 @@
 | 未过断言 | `0` |
 | 误分类条数 | `0` |
 | 判据失败频次 | `[]` |
-| 观测终态集 | `[FAILED, RUNNING, WAITING_INPUT, CANCELLED, WAITING_APPROVAL, SUCCEEDED, EXPIRED]` |
+| 观测终态集 | `[SUCCEEDED, EXPIRED, FAILED, RUNNING, WAITING_INPUT, CANCELLED, WAITING_APPROVAL]` |
 
 ## 1. 逐例观测轴（首轮全量，24 行）
 

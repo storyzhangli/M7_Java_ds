@@ -160,7 +160,7 @@ Set-Location E:\AI\project\AI-Learning-two-lp\M7_Java_ds\D77\D77_PIASDP
 | --- | --- | --- | --- |
 | R-01 | P2 | OPEN | `%252532D` 三重以上混排编码不命中（探针实测＝0）。判据锚在「解码后确实是秘密」，继续加深解码轮次会放大误伤面。缓解：`describe/describeOpaque` 对该类文本走引用形（零正文），主链已无自由文本出口承载用户原文。 |
 | R-02 | P2 | OPEN | 跨参数拼接的拆分（同一秘密拆成两个字段再拼接）不覆盖——策略件只处理单串。属日志拼装纪律问题，靠「禁拼接变量入日志」的代码审查约束。 |
-| R-03 | P2 | OPEN | `logback-spring.xml` 的 `LOG_HOME` 默认值仍指向 `M5-Java-ds/logs`（跨仓遗留），FILE appender 会写 `${LOG_HOME}/D77/D77-access.log`。本轮未改（属配置迁移，需授权），文件日志落点须由部署期环境变量确定。 |
+| R-03 | P2 | 已处置（R4） | `logback-spring.xml` 的 `LOG_HOME` 默认倾向旧线仓（骨架遗留）。用户裁决「全部走推荐」后，已在 **D77-R4** 改为相对缺省 `../../logs`（保留 `APP_LOG_HOME` 覆盖）并新增 CL-12 守卫；改前后取证见 `docs/evidence/D77/log-outlet-adjudication-r4.md`。 |
 | R-04 | P3 | OPEN | `GlobalExceptionHandler:94/115` 记 bean-validation `detail`、`ObservationFailureLedger:117` 记在册常量明细、`McpServerTransportConfiguration:94` 记容量计数——逐条判定为开发者文本，接受现状并登记；若未来校验消息允许夹带用户输入，须改 `reference()`。 |
 | R-05 | P3 | OPEN | 正常技术文档中与凭据同形的设备位号（`AKIA…`／`ghp_…`）会被掩码。判据优先安全；R3-10 已用 8 段真实手册文本证伪常见同形（`AK-1024`、`GH-7`、工单号 13 位等不误伤）。 |
 | R-06 | P3 | 已处置 | `docs/evidence/D77/**` 12 件在测试运行中被回写（如 `permission-matrix.md` 统计口径 626→627）——这是 AB 族「产出＋回读自证」的既有机制，非人为改写前代结论；差异均为计数／批次头，已核。旧冻结清单已备份为 `freeze/freeze-manifest.D77-R2.bak.json`。 |
