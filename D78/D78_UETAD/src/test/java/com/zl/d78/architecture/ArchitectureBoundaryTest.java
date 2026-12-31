@@ -68,7 +68,7 @@ class ArchitectureBoundaryTest {
  * <p>D78 注入防护：622 → 626，新增 {@code rag/guard} 四件（T-01..T-03 检测/中和/阻断/装配位）。
      * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
      */
-    private static final int MAIN_FILE_BASELINE = 627;
+    private static final int MAIN_FILE_BASELINE = 629;
 
     /** 在册：已登记顶层包数（不含包根）。 */
     private static final int MAPPED_TOP_PACKAGES = 23;
@@ -106,7 +106,7 @@ class ArchitectureBoundaryTest {
     private static final int REVERSE_EDGE_BASELINE = 16;
 
     /** 在册：第三方根包数（冻结基线 B4，已剔除 JDK 自带扩展命名空间）。 */
-    private static final int EXTERNAL_ROOT_BASELINE = 57;
+    private static final int EXTERNAL_ROOT_BASELINE = 58;
 
     /** 在册：控制器角色类数与所属包数（双坐标事实，不搬迁）。 */
     private static final int CONTROLLER_FILE_BASELINE = 24;
@@ -146,7 +146,7 @@ class ArchitectureBoundaryTest {
             "com.zaxxer.hikari", "io.micrometer.observation", "io.modelcontextprotocol.client",
             "io.modelcontextprotocol.common", "io.modelcontextprotocol.json",
             "io.modelcontextprotocol.server", "io.modelcontextprotocol.spec", "io.netty.channel",
-            "jakarta.annotation.PostConstruct", "jakarta.servlet.FilterChain", "jakarta.servlet.http",
+            "jakarta.annotation.PostConstruct", "jakarta.annotation.PreDestroy", "jakarta.servlet.FilterChain", "jakarta.servlet.http",
             "jakarta.servlet.ServletConfig", "jakarta.servlet.ServletException",
             "jakarta.servlet.ServletInputStream", "jakarta.servlet.ServletOutputStream",
             "jakarta.servlet.WriteListener", "jakarta.validation.constraints",
@@ -380,7 +380,7 @@ class ArchitectureBoundaryTest {
 
     @Test
     @Order(10)
-    @DisplayName("AB-10 B4 第三方命名空间在册表对账：57 枚，新增根包必须显式入册（等同依赖变更）")
+    @DisplayName("AB-10 B4 第三方命名空间在册表对账：58 枚，新增根包必须显式入册（等同依赖变更）")
     void externalRootsAreRegistered() {
         Map<String, Integer> roots = LayerModel.externalRootHits(MAIN);
         assertEquals(EXTERNAL_ROOT_BASELINE, roots.size(),

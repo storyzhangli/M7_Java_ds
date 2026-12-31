@@ -11,7 +11,7 @@
 
     <!-- 缺省相对进程工作目录（mvn/IDE 默认为模块目录）→ 解析到本线仓 logs；
          部署期务必用 -DAPP_LOG_HOME 或环境变量 APP_LOG_HOME 指定绝对路径 -->
-    <property name="LOG_HOME" value="${APP_LOG_HOME:-E:/AI/project/AI-Learning-two-lp/M7_Java_ds/logs}"/>
+    <property name="LOG_HOME" value="${APP_LOG_HOME:-../../logs}"/>
 
     <property name="CONSOLE_PATTERN"
               value="%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [%thread] [traceId=%X{requestId}] %cyan(%logger{36}) - %msg%n"/>

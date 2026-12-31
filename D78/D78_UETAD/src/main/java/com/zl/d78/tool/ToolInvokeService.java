@@ -1,6 +1,7 @@
 package com.zl.d78.tool;
 
 import com.zl.d78.access.AccessGuard;
+import jakarta.annotation.PreDestroy;
 import com.zl.d78.access.AccessPolicyService;
 import com.zl.d78.access.AuthContext;
 import com.zl.d78.access.AuthContextHolder;
@@ -932,6 +933,12 @@ public final class ToolInvokeService {
         return budget.rejectedTotal();
     }
 
+    /**
+     * D78 资源释放收口：容器停止/上下文关闭时强制释放虚拟线程执行器。
+     * 此前 shutdown 仅由测试手工调用，进程停止路径不触发——执行器悬挂即"资源释放"缺口。
+     * shutdownNow 语义下在途任务被取消，late_completion 观测面保留副作用未知态记录。
+     */
+    @PreDestroy
     public void shutdown() {
         virtualThreads.shutdownNow();
     }

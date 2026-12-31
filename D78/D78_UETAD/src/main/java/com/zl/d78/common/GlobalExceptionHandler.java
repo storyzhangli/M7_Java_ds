@@ -24,6 +24,9 @@ import org.springframework.web.multipart.MaxUploadSizeExceededException;
 import org.springframework.web.multipart.MultipartException;
 
 import java.io.IOException;
+import java.net.ConnectException;
+import java.net.SocketTimeoutException;
+import java.util.concurrent.TimeoutException;
 
 /**
  * 全局异常处理器。
@@ -177,6 +180,25 @@ public class GlobalExceptionHandler {
     public Object handleServletIo(IOException ex, HttpServletResponse response) {
         log.info("Servlet 响应流已关闭，停止写出，异常类型={}", ex.getClass().getSimpleName());
         return response.isCommitted() ? null : Result.fail(ResultCode.SYSTEM_ERROR);
+    }
+
+    /**
+     * D78 超时与建连分臂：Socket/连接/未来超时三类网络语义异常统一收口为 5041/5031。
+     *
+     * <p>口径：读超时与预算耗尽→{@code UPSTREAM_TIMEOUT}（结果未知态，写语义禁盲目重放）；
+     * 建连失败→{@code DEPENDENCY_UNAVAILABLE}（请求未达上游，可安全重试）。
+     * 响应体只用固定话术，异常 message 不进响应（防 JDBC url / host:port / SQL 泄漏）；
+     * 异常类型与分类只进服务端日志。SocketTimeoutException 虽为 IOException 子类，
+     * Spring 按最近类型匹配优先命中本臂，SSE 断流臂只接其余 IOException。</p>
+     */
+    @ExceptionHandler({SocketTimeoutException.class, TimeoutException.class, ConnectException.class})
+    public Result<Void> handleUpstreamTimeout(Exception ex) {
+        boolean connectFailure = ex instanceof ConnectException;
+        log.error("上游超时/建连失败收口，异常类型={}，classification={}",
+                ex.getClass().getSimpleName(), connectFailure ? "connect" : "timeout");
+        return connectFailure
+                ? Result.fail(ResultCode.DEPENDENCY_UNAVAILABLE)
+                : Result.fail(ResultCode.UPSTREAM_TIMEOUT);
     }
 
     /**

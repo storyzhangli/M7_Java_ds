@@ -112,10 +112,10 @@ class WorkflowStateEnumTest {
         assertEquals(18, seqs.lastKey().intValue());
         assertEquals(WorkflowFailureCode.AUTHORITY_TYPES, types, "四源必须全部被使用（缺源即映射未闭合）");
 
-        // 四源枚数在册基线（ToolReasonCode 12／RagReasonCode 10／ResultCode 23／MainlineReasonCode 2），本枚举取其子集
+        // 四源枚数在册基线（ToolReasonCode 12／RagReasonCode 10／ResultCode 25（D78+2）／MainlineReasonCode 2），本枚举取其子集
         assertEquals(12, enumCount("com.zl.d78.tool.ToolReasonCode"));
         assertEquals(10, enumCount("com.zl.d78.rag.model.RagReasonCode"));
-        assertEquals(23, enumCount("com.zl.d78.common.ResultCode"));
+        assertEquals(25, enumCount("com.zl.d78.common.ResultCode"), "D78 统一错误契约新增 5031/5041 两枚=存量 23+2；WorkflowFailureCode 取子集不受影响");
         assertEquals(2, enumCount("com.zl.d78.workflow.model.MainlineReasonCode"),
                 "DEC-05 乙 最小 authority 恰 2 枚，出现第 3 枚即越出授权范围");
         long fromTool = 0;

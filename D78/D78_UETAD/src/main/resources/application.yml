@@ -15,11 +15,16 @@ spring:
       - org.springframework.ai.model.deepseek.autoconfigure.DeepSeekChatAutoConfiguration
   # MySQL：D15_PLUS 起作为 Prompt 模板的权威持久化存储。
   # 凭据支持环境变量注入（MYSQL_USER/MYSQL_PASSWORD），冒号后仅为本机开发默认值，生产环境必须通过环境变量覆盖。
+  # D78 超时契约：驱动参数口径为毫秒。connectTimeout=5s 封顶建连挂起，socketTimeout=60s 封顶单条 SQL 墙钟
+  # （实验/长任务面按 60s 上限设计；再挂起即 SQLTimeoutException 走统一超时收口，不再无限等待）。
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/ai_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    url: ${MYSQL_URL:jdbc:mysql://127.0.0.1:3306/ai_db?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true&connectTimeout=5000&socketTimeout=60000}
     username: ${MYSQL_USER:root}
     password: ${MYSQL_PASSWORD:123456}
+    # D78：池获取超时显式化（Hikari 默认 30s，收紧到 5s——池耗尽属于容量事件，快速失败优于线程挂队列）
+    hikari:
+      connection-timeout: 5000
 
   # Spring Boot 3.x Redis 连接配置：模板读缓存 + 多轮会话短期存储。
   data:
@@ -178,7 +183,7 @@ app:
   # --------------------------------------------------------------------------
   vectorstore:
     pgvector:
-      url: ${PG_VECTOR_URL:jdbc:postgresql://192.168.200.153:5432/spring_ai}
+      url: ${PG_VECTOR_URL:jdbc:postgresql://192.168.200.153:5432/spring_ai?connectTimeout=5&socketTimeout=60}
       username: ${PG_VECTOR_USERNAME:postgres}
       # 无默认值：缺失时 PgVectorStoreProperties.requireValid() 启动即失败（fail-fast）
       password: ${PG_VECTOR_PASSWORD:}
@@ -199,7 +204,7 @@ app:
     # ------------------------------------------------------------------
     two-pgvector:
       enabled: ${TWO_PGVECTOR_ENABLED:true}
-      url: ${PG_VECTOR_URL:jdbc:postgresql://192.168.200.153:5432/spring_ai}
+      url: ${PG_VECTOR_URL:jdbc:postgresql://192.168.200.153:5432/spring_ai?connectTimeout=5&socketTimeout=60}
       username: ${PG_VECTOR_USERNAME:postgres}
       password: ${PG_VECTOR_PASSWORD:}
       schema-name: ${PG_VECTOR_SCHEMA:public}

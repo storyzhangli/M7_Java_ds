@@ -482,7 +482,7 @@ class SecurityDefectRegisterTest {
         Matcher lookahead = Pattern.compile("d\\(\\?!(\\d{2})\\)").matcher(
                 ToolSurfaceFixture.readSource("src/test/java/com/zl/d78/architecture/LayerModel.java"));
         assertTrue(lookahead.find(), "DEF-08 的证据锚点（跨代串负向前瞻）必须能在守卫件中找到");
-        assertEquals("77", lookahead.group(1),
+        assertEquals("78", lookahead.group(1),
                 "负向前瞻必须排除本代编号；排除上一代会让 AB-05 把本代包名全判为跨代串");
         assertFalse(layer.endsWith("75"), "包根必须已是本代，实=" + layer);
 

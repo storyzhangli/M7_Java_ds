@@ -287,8 +287,8 @@ class McpGenerationHygieneTest {
         // 臂 2｜仓根（cwd/../.. = M7_Java_ds）：枚举在册代际目录，判据是「恰为本仓在册代际集合」。
         // 本仓事实纠偏（R1 代际链刷新，线级 §1.2 要求数字现算、§跨仓禁互引）：
         // M7_Java_ds 是独立新仓，来源仓 M6-Java-ds 的 D64~D74 属<b>另一仓</b>，按线级规则不得出现在本仓；
-        // 本仓在册代际＝[D75, D76, D78]（D75/D76＝本仓既有代际交付，D78＝本代；
-        // 任务书前提钉死：D78 骨架由 D76 迁移而来，D76 目录属合法在册，不是「整代夹带」）。
+        // 本仓在册代际＝[D75, D76, D77, D78]（D75/D76/D77＝本仓既有代际交付，D78＝本代；
+        // 任务书前提钉死：D78 骨架由 D77 迁移而来，D77 目录属合法在册，不是「整代夹带」）。
         // 判定仍是<b>封闭集合</b>：新增代际目录须随实扫同步入册，来源仓代际（D64~D74）任一出现即红，
         // 禁止改成「包含即绿」，也禁止把枚数改少。
         try (var s = Files.list(Paths.get("..", ".."))) {
@@ -300,9 +300,9 @@ class McpGenerationHygieneTest {
             }
         }
         java.util.Collections.sort(generations);
-        assertEquals(List.of("D75", "D76", "D78"), generations,
-                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D76, D78]（D75/D76＝本仓既有代交付，"
-                        + "D78＝本代，骨架自 D76 迁移属任务书前提；"
+        assertEquals(List.of("D75", "D76", "D77", "D78"), generations,
+                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D76, D77, D78]（D75/D76/D77＝本仓既有代交付，"
+                        + "D78＝本代，骨架自 D77 迁移属任务书前提；"
                         + "来源仓 M6-Java-ds 的 D64~D74 属另一仓，按线级规则不得出现在本仓），实=" + generations);
         assertEquals(List.of(), copies,
                 "代际根 D78 内不得出现非本代模块目录副本（D78 整改口径：本仓骨架自 M6-Java-ds/D74 迁移，"

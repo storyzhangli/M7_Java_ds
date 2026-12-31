@@ -1,6 +1,7 @@
 package com.zl.d78.rerank;
 
 import com.zl.d78.common.Result;
+import com.zl.d78.common.ResultCode;
 import com.zl.d78.knowledge.retrieval.dto.RetrievalHitView;
 import com.zl.d78.knowledge.retrieval.dto.RetrievalQueryRequest;
 import com.zl.d78.knowledge.retrieval.dto.RetrievalResponse;
@@ -39,25 +40,29 @@ public class RerankController {
 
     @PostMapping("/search")
     public Result<RerankSearchResponse> search(@RequestBody RerankSearchRequest request) {
+        // D78 错误契约收编：逃逸通道 Result.fail(硬编码 400) 全部并入 ResultCode.PARAM_INVALID（4001），
+        // 与 400x 分段一致；reasonCode 字符串保留在 msg 中（第一账不变，API 码不再自造）。
         if (request == null || request.query() == null || request.query().isBlank()) {
-            return Result.fail(400, RerankReasonCode.RERANK_CONFIG_INVALID.code() + ": query 空");
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(),
+                    RerankReasonCode.RERANK_CONFIG_INVALID.code() + ": query 空");
         }
         int candidateTopK = request.candidateTopK() == null ? 5 : request.candidateTopK();
         int topN = request.topN() == null ? 5 : request.topN();
         if (candidateTopK < 1 || candidateTopK > 50 || topN < 1 || topN > 50) {
-            return Result.fail(400, RerankReasonCode.RERANK_CONFIG_INVALID.code() + ": topK/topN 越界");
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(),
+                    RerankReasonCode.RERANK_CONFIG_INVALID.code() + ": topK/topN 越界");
         }
 
         RerankPort port;
         if ("bailian".equalsIgnoreCase(request.provider() == null ? "local" : request.provider())) {
             port = remoteRerankerProvider.getIfAvailable();
             if (port == null) {
-                return Result.fail(400, RerankReasonCode.RERANK_REMOTE_DISABLED.code());
+                return Result.fail(ResultCode.PARAM_INVALID.getCode(), RerankReasonCode.RERANK_REMOTE_DISABLED.code());
             }
         } else if ("local".equalsIgnoreCase(request.provider() == null ? "local" : request.provider())) {
             port = localReranker;
         } else {
-            return Result.fail(400, RerankReasonCode.RERANK_CONFIG_INVALID.code()
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(), RerankReasonCode.RERANK_CONFIG_INVALID.code()
                     + ": provider=" + request.provider());
         }
 
@@ -80,7 +85,9 @@ public class RerankController {
         try {
             outcome = port.rerank(new RerankRequest("online", request.query(), candidates, effTopN));
         } catch (IllegalArgumentException e) {
-            return Result.fail(400, e.getMessage());
+            // 异常 message 不进响应（防内部构造细节外泄），统一 4001 + 固定话术。
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(),
+                    RerankReasonCode.RERANK_CONFIG_INVALID.code() + ": 重排请求参数不合法");
         }
         return Result.success(new RerankSearchResponse(port.provider(),
                 outcome.stats().model(), candidates.size(), outcome.hits(),

@@ -1,6 +1,7 @@
 package com.zl.d78.tool.web;
 
 import com.zl.d78.common.Result;
+import com.zl.d78.common.ResultCode;
 import com.zl.d78.tool.ToolExecutionResult;
 import com.zl.d78.tool.ToolInvocationRequest;
 import com.zl.d78.tool.ToolInvokeService;
@@ -59,11 +60,11 @@ public class ToolInvokeController {
         }
         // 拒绝/异常态：机器码前缀 + 枚举中文描述，无细节（探针面最小化）
         if (budget.admitted()) {
-            return Result.fail(4001, result.reasonCode().code() + ": "
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(), result.reasonCode().code() + ": "
                     + ToolReasonCode.valueOf(result.reasonCode().name()).description());
         }
         // 预算闸拒绝：码表仍是 TOOL_TIMEOUT（禁新码），仅把"命中哪道闸"补进同一格式
-        return Result.fail(4001, result.reasonCode().code() + ": "
+        return Result.fail(ResultCode.PARAM_INVALID.getCode(), result.reasonCode().code() + ": "
                 + ToolReasonCode.valueOf(result.reasonCode().name()).description()
                 + "（" + budget.denyMessage() + "）");
     }

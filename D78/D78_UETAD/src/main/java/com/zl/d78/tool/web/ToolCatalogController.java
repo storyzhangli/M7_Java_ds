@@ -1,6 +1,7 @@
 package com.zl.d78.tool.web;
 
 import com.zl.d78.common.Result;
+import com.zl.d78.common.ResultCode;
 import com.zl.d78.tool.ToolCatalogService;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -72,7 +73,7 @@ public class ToolCatalogController {
         requireIdentity("TOOL_SCHEMA");
         var schema = catalogService.schema(name);
         if (schema == null) {
-            return Result.fail(4001, "TOOL_UNKNOWN: 未注册工具 " + name);
+            return Result.fail(ResultCode.PARAM_INVALID.getCode(), "TOOL_UNKNOWN: 未注册工具 " + name);
         }
         return Result.success(schema);
     }

@@ -229,7 +229,7 @@ class DependencyAnalysisTest {
 
     @Test
     @Order(5)
-    @DisplayName("DA-05 第三方命名空间 57 枚全部可归因到在册依赖或传递链（依赖图与源码引用对账）")
+    @DisplayName("DA-05 第三方命名空间 58 枚全部可归因到在册依赖或传递链（依赖图与源码引用对账）")
     void everyNamespaceIsAttributable() {
         Map<String, Integer> roots = LayerModel.externalRootHits(LayerModel.scanMainSource());
         Set<String> actual = roots.keySet();
@@ -428,6 +428,7 @@ class DependencyAnalysisTest {
         m.put("io.modelcontextprotocol.spec", "传递：MCP SDK 协议规范件（同上）");
         m.put("io.netty.channel", "传递：`reactor-netty-http` → netty-transport");
         m.put("jakarta.annotation.PostConstruct", "传递：`spring-boot-starter` → jakarta.annotation-api");
+m.put("jakarta.annotation.PreDestroy", "传递：`spring-boot-starter` → jakarta.annotation-api（D78 资源释放 @PreDestroy 挂接）");
         m.put("jakarta.servlet.FilterChain", "传递：`spring-boot-starter-web` → tomcat-embed-core（Servlet 6）");
         m.put("jakarta.servlet.http", "传递：同上（tomcat-embed-core）");
         m.put("jakarta.servlet.ServletConfig", "传递：同上");
