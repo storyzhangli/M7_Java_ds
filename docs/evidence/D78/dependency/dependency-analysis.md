@@ -104,7 +104,7 @@
 | `org.springframework.dao` | 14 | 传递：spring-tx／mybatis-plus → spring-tx（含 dao 抽象） |
 | `org.springframework.data` | 2 | 直接依赖 `spring-boot-starter-data-redis` → spring-data-redis |
 | `org.springframework.http` | 7 | 传递：`spring-boot-starter-web` → spring-web |
-| `org.springframework.jdbc` | 15 | 传递：`mybatis-plus-spring-boot3-starter` → spring-jdbc |
+| `org.springframework.jdbc` | 16 | 传递：`mybatis-plus-spring-boot3-starter` → spring-jdbc |
 | `org.springframework.retry` | 6 | 传递：spring-ai 重试面 → spring-retry（<b>隐式，DA-07 风险项</b>） |
 | `org.springframework.scheduling` | 3 | spring-context 自带（后台任务／cron 通道） |
 | `org.springframework.stereotype` | 74 | spring-context 自带 |

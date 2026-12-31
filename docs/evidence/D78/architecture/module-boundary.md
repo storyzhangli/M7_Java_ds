@@ -1,7 +1,7 @@
 # 模块边界说明（D78 生成件）
 
 - 生成：`ArchitectureBoundaryTest#writesModuleBoundary`
-- 生成时刻：2026-12-31 10:28:06
+- 生成时刻：2026-12-31 18:07:12
 - 批次：unset
 - 口径：`M7_Java_ds\D78\D78_AAADI`，main 侧 629 件、顶层包 24 个（含包根）
 

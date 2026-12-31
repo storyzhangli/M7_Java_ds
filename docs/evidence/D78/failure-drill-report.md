@@ -78,3 +78,44 @@
 - 演练 stdout：`docs/temp_docs/D78/drill-stdout.txt`（T-01/02/03 三行原文见上表）。
 - T-15/16 stdout 见本报告表格（探针即一次性进程，环境无残留）。
 - FI 族与全量回归：`logs/D78/d78-fi-02.log`（12/12）、`logs/D78/d78-guardrefresh-01.log`（36/0F/0E）、`logs/D78/d78-full-03.log`（终态全量）。
+
+## 六、R2 定向整改轮（P1-01/02/03：超时包装形态 API 码实测）
+
+- 基线：HEAD=`58a567f`（用户提交 R1 全部产物）之上整改；探针 `docs/temp_docs/D78/D78R2ApiCodeProbe.java`（复用 R1 drill 形制，新增"真实驱动异常 → 已部署 `GlobalExceptionHandler` 实例 → API 码"三跳；口令全经环境变量注入，本文件零凭据）。
+- R1 遗留缺陷锚：T-01 已实测 `CommunicationsException←SocketTimeout("Connect timed out")`，但当时 GEH 仅按最外层 `instanceof ConnectException` 判建连——该真形会被误归 5041。R2 定相器改为 cause 链限深遍历后，**同一异常现场直接实测 API 码收口**。
+
+### R2 探针账（6 臂，全真链路：真驱动、真 MySQL、真 PG、真 Hikari）
+
+| # | 臂 | 方法 | 预期 API 码 | 实测 | 判定 |
+| --- | --- | --- | --- | --- | --- |
+| R2P_1 | MySQL 黑洞建连超时 | `10.255.255.1:3306` + 在册 `connectTimeout=5000` | **5031** | `CommunicationsException←CJCommunicationsException←SocketTimeout: Connect timed out`，elapsed≈5244ms，**api_code=5031 match=true zero_leak=true** | **PASS** |
+| R2P_2 | MySQL 挂起端口读超时 | `:3399` accept 不回握手 + 演练口径 `socketTimeout=2000` | 5041 | `CommunicationsException←SocketTimeout: Read timed out`，elapsed≈2097ms，**api_code=5041 match=true** | **PASS** |
+| R2P_3 | PG 黑洞建连超时 | `10.255.255.1:5432` + 在册 `connectTimeout=5`（秒口径） | 5031 | `PSQLException←SocketTimeout: Connect timed out`，elapsed≈5090ms，**api_code=5031 match=true** | **PASS** |
+| R2P_4 | **真 PG 服务端读超时** | 连真库 `192.168.200.153:5432` + `socketTimeout=2` 执行 `SELECT pg_sleep(10)`（演练口径；在册 60 不动，FI-04 钉） | 5041 | `PSQLException(An I/O error occurred…)←SocketTimeout: Read timed out`，elapsed≈2357ms，**api_code=5041 match=true** | **PASS** |
+| R2P_5 | **真 Hikari 池耗尽** | maxPool=1 占满，第二请求 `connectionTimeout=3000` | **5031（P1-03 收口）** | `SQLTransientConnectionException: d78r2probe - Connection is not available, request timed out after …`，elapsed≈3147ms（预算内结束），**api_code=5031 match=true zero_leak=true**（池名/配额明细不进响应） | **PASS** |
+| R2P_6 | 资源释放复验 | 探针收尾 `pool.close()` | isClosed=true 且池线程清零 | `isClosed=true poolThreads_after_close=0` | **PASS** |
+
+- 留痕：`docs/temp_docs/D78/drill-r2-stdout.txt`（UTF-8 现跑原文；R2P_1/2 的 chain 字段含驱动原文换行，逐行 grep 会截断，属驱动 message 固有形制非留痕缺陷）。
+
+### R2 D 组状态升级（对照第二节）
+
+| 原项 | R1 状态 | R2 状态 |
+| --- | --- | --- |
+| N-02 Hikari 池耗尽快速失败 | NOT RUN | **PASS**（R2P_5/6 真库真池实测） |
+| N-03 真实 PG 服务端挂起读超时 | NOT RUN | **PASS**（R2P_4 真 PG `pg_sleep` 臂；容器零停机，方法合规） |
+| N-01 真实模型上游 hang | NOT RUN | 维持 NOT RUN（本轮范围外，理由同 R1） |
+| N-04 带外进程 kill 崩溃恢复 | NOT RUN | 维持 NOT RUN（D74 面先例禁互洗，本轮范围外） |
+
+### R2 契约与守卫臂（FI 族扩 8 臂，FI-13..FI-20，20/20 PASS）
+
+- FI-13 建连契约字面量：`SocketTimeout("Connect timed out")`→5031；未知变体 message 保守→5041（禁文本猜建连）。
+- FI-14/15 JDBC 驱动实际类型：`CommunicationsException(String,Throwable)` 与 `PSQLException(String,PSQLState,Throwable)` 直构建连/读取双形→5031/5041，响应零泄露。
+- FI-16 池耗尽两形：`SQLTransientConnectionException`（Hikari 契约串）与 `CannotGetJdbcConnectionException` 包装形→5031，池名/配额明细不进响应。
+- FI-17 多层 cause（三层链判相）+ 自环链限深防挂终止。
+- FI-18 未知形态安全兜底：无链 SQL 语法错→**5000**（不冒充超时码）+ SQL 片段零泄露。
+- FI-19/20 HTTP 客户端包装形定相（`ResourceAccessException` 链、`NoRouteToHostException`）与定相封闭性（建连先到先判、读信号在前仍继续找建连、`TimeoutException`→READ）。
+- 日志留痕：`logs/D78/d78-r2-fi-02.log`（20/20）；surefire:test 单跑因 mockito argLine 属性晚绑定 fork 崩溃（`d78-r2-fi-01.log`，已改用 lifecycle `test` 通道，非在册缺陷）。
+
+### R2 纪律核对
+
+- 未放宽任何在册超时（yml 零改动，FI-04 原样绿）；未吞异常（NONE 相走 5000 兜底且日志 classification=unattributed 可排障）；ResultCode 零新增（25 枚，WorkflowStateEnumTest 钉不动）；AB-01/AB-10/DA-05 三册零漂移（main 无新文件，新增 import 落 `org.springframework.dao`/`org.springframework.jdbc` 已在册根，netty 内联全限定不计 import）；D76 权限面与 D77 敏感防护面零触碰。

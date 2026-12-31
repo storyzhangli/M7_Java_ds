@@ -29,19 +29,19 @@
 
 | 轴 | 样本键 | 合形态 | 两次同值 |
 |---|---|---|---|
-| `TICKET_APPROVAL` | `AP-23fc550d9d1c0f39e81bf89caed41fd2` | 是 | 是 |
 | `TICKET_DRAFT` | `DR-889cc6996c8bfa3c6b396bb7a4cb014a` | 是 | 是 |
-| `CANDIDATE_REF` | `CAND-59c89b2dedeb` | 是 | 是 |
-| `STATE_EVENT` | `WS-218f5be0c4a7e8f304714a2d2d4977b2` | 是 | 是 |
 | `RESUME_TASK` | `ART-a447b39d6bf4075b11934b18c6582466` | 是 | 是 |
+| `CANDIDATE_REF` | `CAND-59c89b2dedeb` | 是 | 是 |
+| `TICKET_APPROVAL` | `AP-23fc550d9d1c0f39e81bf89caed41fd2` | 是 | 是 |
+| `STATE_EVENT` | `WS-218f5be0c4a7e8f304714a2d2d4977b2` | 是 | 是 |
 
 ## 4. 随机号段轴（不可逐字复现，判据只在形态与不碰撞）
 
 | 轴 | 第一次 | 第二次 | 不同值 | 合形态 |
 |---|---|---|---|---|
-| `RUN` | `WFS-17c36f8bb91b443d831b967684e3aaf1` | `WFS-8fede84dd2df45bda8a0d6fceb9f7413` | 是 | 是 |
-| `CHAIN_ATTEMPT` | `WFC-f145c42519e64e1daca4d147ffe1779b` | `WFC-31a8e7d25ffd49fbb495e28fb9f59c89` | 是 | 是 |
-| `ROUTE_DECISION` | `RTD-33ea0cf8e8c74e8bbb75d468446fe705` | `RTD-97a09d8e376246ff87cb7b469aa44782` | 是 | 是 |
+| `RUN` | `WFS-100f1fcf887b4839b17cc38f70181e97` | `WFS-a398c1d98d3d481ab968aac264a57bd6` | 是 | 是 |
+| `CHAIN_ATTEMPT` | `WFC-67aa9e13b3944723bfe5da7ab084541a` | `WFC-da68ba197467449db02d195cc9aad84c` | 是 | 是 |
+| `ROUTE_DECISION` | `RTD-b8b1fd1002734d8daeb5809a39a5a5d3` | `RTD-40f35a35eb9c4c0382e982579191abae` | 是 | 是 |
 
 ## 5. 五类故障的幂等判据回放
 

@@ -13,7 +13,9 @@ import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.retry.NonTransientAiException;
 import org.springframework.ai.retry.TransientAiException;
+import org.springframework.dao.DataAccessException;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -25,7 +27,13 @@ import org.springframework.web.multipart.MultipartException;
 
 import java.io.IOException;
 import java.net.ConnectException;
+import java.net.NoRouteToHostException;
 import java.net.SocketTimeoutException;
+import java.net.http.HttpConnectTimeoutException;
+import java.net.http.HttpTimeoutException;
+import java.sql.SQLException;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.concurrent.TimeoutException;
 
 /**
@@ -183,22 +191,87 @@ public class GlobalExceptionHandler {
     }
 
     /**
-     * D78 超时与建连分臂：Socket/连接/未来超时三类网络语义异常统一收口为 5041/5031。
+     * D78-R1 整改轮 P1-01/P1-03：网络与数据库访问异常的统一分类臂（R2 收编）。
      *
-     * <p>口径：读超时与预算耗尽→{@code UPSTREAM_TIMEOUT}（结果未知态，写语义禁盲目重放）；
-     * 建连失败→{@code DEPENDENCY_UNAVAILABLE}（请求未达上游，可安全重试）。
-     * 响应体只用固定话术，异常 message 不进响应（防 JDBC url / host:port / SQL 泄漏）；
-     * 异常类型与分类只进服务端日志。SocketTimeoutException 虽为 IOException 子类，
-     * Spring 按最近类型匹配优先命中本臂，SSE 断流臂只接其余 IOException。</p>
+     * <p>口径：建连阶段不再按最外层异常类型判定——真实 JDBC 驱动的建连超时呈包装形态
+     * （MySQL {@code CommunicationsException} ← {@code SocketTimeoutException: Connect timed out}），
+     * 连接池耗尽呈 {@code SQLTransientConnectionException} / Spring
+     * {@code CannotGetJdbcConnectionException}，一律经 cause 链限深遍历定相。
+     * 建连失败 / 建连超时 / 取不到连接（请求未达上游，可安全重试）→
+     * {@code DEPENDENCY_UNAVAILABLE}（5031）；读取超时 / 执行预算耗尽（结果未知，禁盲目重放）→
+     * {@code UPSTREAM_TIMEOUT}（5041）；{@code SocketTimeoutException} 携带 JDK
+     * connect 契约字面量之外的 message 时不猜阶段，保守按读取相归 5041；
+     * JDBC / Spring 数据访问异常无法归出任何网络阶段（如纯 SQL 错误）→ 兜底
+     * {@code SYSTEM_ERROR}（5000），不误报超时、不吞语义。响应体只用固定话术，
+     * 异常 message、连接串、SQL 一律不进响应；异常类型与分类只进服务端日志。
+     * Spring 按最近类型匹配：DataIntegrityViolation 等专有条臂不受扩型影响；
+     * SSE 断流臂只接本臂之外的 IOException。</p>
      */
-    @ExceptionHandler({SocketTimeoutException.class, TimeoutException.class, ConnectException.class})
+    @ExceptionHandler({SocketTimeoutException.class, TimeoutException.class, ConnectException.class,
+            SQLException.class, DataAccessException.class})
     public Result<Void> handleUpstreamTimeout(Exception ex) {
-        boolean connectFailure = ex instanceof ConnectException;
-        log.error("上游超时/建连失败收口，异常类型={}，classification={}",
-                ex.getClass().getSimpleName(), connectFailure ? "connect" : "timeout");
-        return connectFailure
-                ? Result.fail(ResultCode.DEPENDENCY_UNAVAILABLE)
-                : Result.fail(ResultCode.UPSTREAM_TIMEOUT);
+        UpstreamPhase phase = classifyUpstreamPhase(ex);
+        log.error("上游网络/数据访问异常收口，异常类型={}，classification={}",
+                ex.getClass().getSimpleName(), phase.token());
+        return switch (phase) {
+            case CONNECT -> Result.fail(ResultCode.DEPENDENCY_UNAVAILABLE);
+            case READ -> Result.fail(ResultCode.UPSTREAM_TIMEOUT);
+            case NONE -> Result.fail(ResultCode.SYSTEM_ERROR);
+        };
+    }
+
+    /** 上游阶段语义（GEH 内部判定轴，不进对外契约）。 */
+    enum UpstreamPhase {
+        CONNECT("connect"), READ("timeout"), NONE("unattributed");
+
+        private final String token;
+
+        UpstreamPhase(String token) {
+            this.token = token;
+        }
+
+        String token() {
+            return token;
+        }
+    }
+
+    /** cause 链遍历限深（防御恶意/自引用异常链，正常 JDBC 包装深度远小于此）。 */
+    private static final int MAX_CAUSE_DEPTH = 16;
+
+    /**
+     * cause 链限深 + 防环遍历定相：建连契约信号命中即 CONNECT（先到先判，外层包装语义
+     * 优先于内层）；读取信号记相继续找建连信号；两者皆无 → NONE。建连识别只用类型级
+     * 契约（连接异常族、{@code CannotGetJdbcConnectionException}、
+     * {@code SQLTransientConnectionException}）与 JDK {@code Socket.connect} 的契约字面量
+     * "Connect timed out"，其余 message 不做文本猜测。
+     */
+    static UpstreamPhase classifyUpstreamPhase(Throwable ex) {
+        boolean readHit = false;
+        Set<Throwable> seen = new HashSet<>();
+        Throwable current = ex;
+        for (int depth = 0; current != null && depth < MAX_CAUSE_DEPTH && seen.add(current); depth++) {
+            if (current instanceof ConnectException
+                    || current instanceof NoRouteToHostException
+                    || current instanceof HttpConnectTimeoutException
+                    || current instanceof io.netty.channel.ConnectTimeoutException
+                    || current instanceof CannotGetJdbcConnectionException
+                    || current instanceof java.sql.SQLTransientConnectionException) {
+                return UpstreamPhase.CONNECT;
+            }
+            if (current instanceof SocketTimeoutException socketTimeout) {
+                String message = socketTimeout.getMessage();
+                if ("Connect timed out".equals(message)) {
+                    return UpstreamPhase.CONNECT;
+                }
+                readHit = true;
+            } else if (current instanceof TimeoutException
+                    || current instanceof HttpTimeoutException
+                    || current instanceof io.netty.handler.timeout.ReadTimeoutException) {
+                readHit = true;
+            }
+            current = current.getCause();
+        }
+        return readHit ? UpstreamPhase.READ : UpstreamPhase.NONE;
     }
 
     /**

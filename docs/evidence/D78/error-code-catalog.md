@@ -3,7 +3,7 @@
 - 代际：D78（two 线 M7_Java_ds / 模块 D78_UETAD / 包 com.zl.d78）
 - 权威来源：`src/main/java/com/zl/d78/common/ResultCode.java`（25 枚）＋ `src/main/java/com/zl/d78/common/errors/ApiErrorCatalog.java`（分类账 25 行 + 映射账 63 行）＋ `DegradationCatalog.java`（降级账 8 条）
 - 一致性守卫：`UnifiedErrorTimeoutDegradationTest` FI-02（漏登即红）/ FI-12（码值唯一）；本表由在册代码现算生成，非另行人肉账
-- 生成时间：2026-12-31（基线 HEAD=60a8764 之上 R1 增量，未 commit，git status 见收口件）
+- 生成时间：2026-12-31（基线 HEAD=60a8764 之上 R1 增量，用户已 commit 为 58a567f；**R2 整改轮修订**：GEH 超时臂链定相扩型，见第四节 R2 注与 `failure-drill-report.md` 第六节）
 
 ## 一、响应契约总则
 
@@ -39,8 +39,8 @@
 | 5001 | AI_CONFIG_ERROR | SERVER | AI 配置/鉴权错误（占位密钥、上游 4xx 含 401） | 修配置 |
 | 5002 | AI_UNAVAILABLE | UPSTREAM | AI 服务暂不可用（5xx/超时/限流且重试耗尽） | 有限重试 |
 | 5003 | APPROVAL_AUDIT_UNAVAILABLE | SERVER | 审计写入不可用→整体回滚 fail-closed（见降级账条 8） | 恢复审计后 |
-| **5031** | **DEPENDENCY_UNAVAILABLE**（D78 新增） | UPSTREAM | 依赖不可用：建连失败（GEH ConnectException 臂）/上游不可达/同步重试耗尽 | 可安全重试（请求未达上游） |
-| **5041** | **UPSTREAM_TIMEOUT**（D78 新增） | TIMEOUT | 上游超时：读超时/预算耗尽（GEH SocketTimeout/TimeoutException 臂；TOOL_TIMEOUT/RERANK_TIMEOUT/MODEL_TIMEOUT/MEASUREMENT_TIMEOUT 收口） | **结果未知态：读可重试，写语义禁盲目重放** |
+| **5031** | **DEPENDENCY_UNAVAILABLE**（D78 新增） | UPSTREAM | 依赖不可用：建连失败/建连超时（R2：含 JDBC 包装链与 JDK connect 契约字面量定相）/**连接池取连接超时（R2 收口）**/上游不可达/同步重试耗尽 | 可安全重试（请求未达上游） |
+| **5041** | **UPSTREAM_TIMEOUT**（D78 新增） | TIMEOUT | 上游超时：读取超时/执行预算耗尽（R2：message 不可判相的 SocketTimeout 保守归此轴）；TOOL_TIMEOUT/RERANK_TIMEOUT/MODEL_TIMEOUT/MEASUREMENT_TIMEOUT 收口 | **结果未知态：读可重试，写语义禁盲目重放** |
 
 分类语义：CLIENT=调用方修参；SERVER=本服务排障（日志 category 轴）；UPSTREAM=依赖方（按有限恢复策略）；TIMEOUT=结果未知态（对齐工具面 late_completion 副作用未知纪律）；NOT_FAILURE=不构成错误。
 
@@ -125,12 +125,14 @@
 | DataIntegrityViolationException | 4001 | 固定业务提示（SQL 状态只进日志） | warn |
 | AiConfigurationException / NonTransientAiException | 5001（分类器） | 固定话术 | error（category/status） |
 | TransientAiException / ResourceAccessException | 5002（分类器） | 固定话术 | error（category） |
-| **SocketTimeoutException / TimeoutException** | **5041** | 枚举固定话术（FI-11 钉零泄露） | error（异常类型+classification=timeout） |
-| **ConnectException** | **5031** | 枚举固定话术 | error（classification=connect） |
+| **SocketTimeoutException / TimeoutException**（R2 定相后） | **按 cause 链定相：建连相→5031，读取/预算相→5041** | 枚举固定话术（FI-11 钉零泄露） | error（异常类型+classification=connect/timeout/unattributed） |
+| **ConnectException / 建连契约链形**（R2 扩型） | **5031**（链含 ConnectException/NoRouteToHost/HttpConnectTimeout/CannotGetJdbcConnection/SQLTransientConnection，或 SocketTimeout message=JDK 契约字面量 "Connect timed out"） | 枚举固定话术 | error（classification=connect） |
+| **SQLException / DataAccessException**（R2 扩型收编） | **链定相 5031/5041；无法归相（如纯 SQL 语法错）→5000 兜底**，不冒充超时码 | 枚举固定话术 | error（classification 三档） |
 | IOException（SSE 断流） | 已提交→静默；未提交→5000 | — | info |
 | Exception 兜底 | 分类器收口码 | 通用提示（堆栈仅日志） | error（category+全栈） |
 
 注：SocketTimeoutException 是 IOException 子类，Spring 按最近类型匹配优先命中 D78 超时臂；SSE 断流臂只接其余 IOException。
+R2 整改要点（P1-01/03）：**建连/读取不再按最外层类型判定**——真实 JDBC 驱动建连超时呈 `CommunicationsException←SocketTimeout("Connect timed out")`、池耗尽呈 `SQLTransientConnectionException`/`CannotGetJdbcConnectionException`，统一由 `GlobalExceptionHandler.classifyUpstreamPhase()` cause 链限深（16 层+防环）定相；建连识别只用类型级契约与 JDK connect 契约字面量，其余 message 不猜阶段、保守归 5041（结果未知轴）；测试 FI-13..20 八臂钉死。
 
 ## 五、超时与恢复策略总表（在册值，环级）
 
@@ -138,9 +140,9 @@
 | --- | --- | --- | --- | --- | --- |
 | 模型（ModelCallProperties） | 5s | 30s | 90s（流式 180s） | max 2 次，backoff 500ms~10s±jitter0.2 | 耗尽→5002；装配期链预算校验 |
 | Embedding（BailianEmbeddingModel） | 5s | 30s | — | HTTP 尝试上限 2（FI-10 常量钉） | 耗尽→EmbeddingException（5002/4222） |
-| MySQL 驱动（D78 新增） | 5s（5000ms） | 60s（60000ms） | 单 SQL 墙钟≤60s | 驱动层不重试 | SQLTimeout/Communications→GEH 超时臂 5041/5031（演练 A/B 实测） |
-| Hikari 池（D78 新增） | connection-timeout 5s | — | — | — | 池耗尽快速失败（5s，非默认 30s） |
-| PG 驱动（D78 新增） | 5s（5=秒口径） | 60s（60=秒口径） | 单 SQL 墙钟≤60s | 驱动层不重试 | PSQLException→5041/5031（演练 C 实测） |
+| MySQL 驱动（D78 新增） | 5s（5000ms） | 60s（60000ms） | 单 SQL 墙钟≤60s | 驱动层不重试 | CommunicationsException 链定相：建连形→5031、读形→5041（R2 探针 R2P_1/2 API 码实测） |
+| Hikari 池（D78 新增） | connection-timeout 5s | — | — | — | 池耗尽快速失败（5s，非默认 30s）→SQLTransientConnection 定相 **5031**（R2 收口，R2P_5 实测 3147ms） |
+| PG 驱动（D78 新增） | 5s（5=秒口径） | 60s（60=秒口径） | 单 SQL 墙钟≤60s | 驱动层不重试 | PSQLException 链定相：建连形→5031、读形→5041（R2 探针 R2P_3/4 实测，含真 PG pg_sleep 读超时臂） |
 | Redis | — | 3s（命令超时） | — | — | Lettuce 超时上抛 |
 | 工具（per-tool） | — | timeoutMillis≤10000 | 不等式：acquireWait+n×timeout+Σbackoff≤chainBudget（默认 250+1×3000=3250≤10000） | ToolRetryPolicy.DEFAULT n=1 fail-closed | 超时→TOOL_TIMEOUT reasonCode→5041；装配越界启动失败（FI-05 n=3 负向钉） |
 | MCP client | — | request-timeout 3s | — | — | 上抛 |

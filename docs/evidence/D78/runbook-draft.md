@@ -1,6 +1,6 @@
 # D78 运行手册（草稿 · 统一错误 / 超时 / 降级运维面）
 
-- 状态：草稿（D78 R1 交付面，随后续代际验证升版）
+- 状态：草稿（D78 R1 交付面；**R2 整改轮修订**：超时臂 cause 链定相、池耗尽收口 5031，见 §2/§3 与 `failure-drill-report.md §六`）
 - 权威来源：`ApiErrorCatalog`（错误码/映射）＋ `DegradationCatalog`（降级账）＋ `application.yml`（超时值）——本手册不另立数值账，引用生成时间 2026-12-31
 - 适用：two 线 M7_Java_ds / D78_UETAD（本机开发态；生产部署参数经环境变量覆盖，见 §5）
 
@@ -19,7 +19,9 @@
 | --- | --- | --- | --- |
 | CLIENT | 4001/4031/4041/409x | 修请求（参数/身份/状态前置），重试无效 | 4031 带 reasonCode 细分（TOOL_DENIED_*）走授权流程 |
 | TIMEOUT | 5041 | **先判幂等**：写语义（工单/审批/导入）禁止盲目重放——先看对应台账（工具 late_completion / 同步失败态 / 审批幂等键）确认副作用是否已发生 | 读语义可直接重试；持续 5041 → 按 §3 环表定位挂起上游 |
-| UPSTREAM | 5002/4222/5031 | 5031（建连轴）可安全重试；5002/4222 有限重试 | 查上游进程/网络；DB 类 5031 看 MySQL/PG 可达性 |
+| UPSTREAM | 5002/4222/5031 | 5031（建连轴：建连失败/**建连超时**/**池取连接超时**，R2 起同轴收口）可安全重试；5002/4222 有限重试 | 查上游进程/网络；DB 类 5031 看 MySQL/PG 可达性与池占用（active/waiting） |
+
+**超时定相口径（R2 起）**：5041/5031 不再按最外层异常类型划分，由 GEH `classifyUpstreamPhase()` 沿 cause 链限深判定——链含建连契约（ConnectException/NoRouteToHost/HttpConnectTimeout/池取连接失败/CannotGetJdbcConnection）或 SocketTimeout 携 JDK connect 契约字面量 `"Connect timed out"` → 5031；读取/预算相 → 5041；`SocketTimeout` message 非契约字面量 → 保守 5041；纯 SQL 错误等非网络相 → 5000。排障时服务端日志 `classification=connect/timeout/unattributed` 即定相结果，响应 msg 恒为枚举话术（无驱动原文）。
 | SERVER | 5000/5001/5003/422x | 看服务端日志 `category=` 与堆栈（堆栈不进响应） | 5003=审计不可用→审批全部回滚属预期 fail-closed，先修审计载体 |
 | NOT_FAILURE | 200/201 | 无需处置 | 需要区分降级成功/正常时用响应 reasonCode 与降级账（§4） |
 
@@ -29,9 +31,9 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | 模型 | 5s | 30s | 90s（流 180s） | 2 次，500ms~10s 退避 | `application.yml` AI 段（ModelCallProperties） | 5002；装配期链预算校验拦配置 |
 | Embedding | 5s | 30s | — | HTTP≤2 次 | BailianEmbeddingModel 常量（FI-10 钉） | EmbeddingException |
-| MySQL 驱动 | 5s | 60s | 单 SQL≤60s | 驱动层无 | MYSQL_URL 默认值内参数（毫秒口径） | SQLTimeout→5041/5031 |
-| Hikari 池 | 5s | — | — | — | spring.datasource.hikari.connection-timeout | 池耗尽快速失败（5s） |
-| PG 驱动 | 5s | 60s | 单 SQL≤60s | 驱动层无 | PG_VECTOR_URL 默认值内参数（**秒口径**） | PSQLException→5041/5031 |
+| MySQL 驱动 | 5s | 60s | 单 SQL≤60s | 驱动层无 | MYSQL_URL 默认值内参数（毫秒口径） | CommunicationsException 链定相→5031/5041（R2P_1/2 实测） |
+| Hikari 池 | 5s | — | — | — | spring.datasource.hikari.connection-timeout | 池耗尽快速失败（5s）→**5031**（R2 收口，R2P_5 实测） |
+| PG 驱动 | 5s | 60s | 单 SQL≤60s | 驱动层无 | PG_VECTOR_URL 默认值内参数（**秒口径**） | PSQLException 链定相→5031/5041（R2P_3/4 实测） |
 | Redis | — | 3s | — | — | spring.data.redis.timeout | Lettuce 超时上抛 |
 | 工具 | — | per-tool timeoutMillis≤10000 | 不等式 acquireWait+n×timeout+Σbackoff≤chainBudget（默认 3250≤10000） | DEFAULT n=1 fail-closed | tool 段 yml | 超时→TOOL_TIMEOUT/5041；**配置越界=启动失败**（禁调小 timeout-millis 蒙过，在册裁决） |
 | MCP client | — | 3s | — | — | mcp client request-timeout | 上抛 |
@@ -66,11 +68,14 @@
 # 正常路径带参探针（口令走环境变量，禁写入命令行明文/文件）
 & "D:\SoftwareInstall\JDK\JDK21\bin\java.exe" -cp "<两驱动 jar>" `
   docs\temp_docs\D78\D78DbNormalPathProbe.java
-# 契约守卫族（默认回归轮已含，单跑）
+# 契约守卫族（默认回归轮已含，单跑——必须走 lifecycle test，surefire:test 单跑会丢 mockito argLine）
 mvn -o -B test "-Dtest=UnifiedErrorTimeoutDegradationTest"
+# R2 API 码实测探针（真驱动异常→GEH→码值；需 target/classes+cp.txt 全依赖在 -cp）
+$deps=([IO.File]::ReadAllText("docs\temp_docs\D78\cp.txt") -split "`n" | ?{ $_.Trim() }) -join ';'
+& "D:\SoftwareInstall\JDK\JDK21\bin\java.exe" -cp "D78\D78_UETAD\target\classes;$deps" docs\temp_docs\D78\D78R2ApiCodeProbe.java
 ```
 
 ## 7. 待办与边界（草稿如实申报）
 
-- N-01~N-04 未演练项见 `failure-drill-report.md §D`（真模型 hang/池压测/PG 挂起/进程 kill），升版运行手册前补。
+- R1 申报的 N-02（池耗尽）/N-03（真 PG 读超时）已在 **R2 补实测**（R2P_4/5，PASS）；剩余未演练项=N-01（真模型上游 hang）/N-04（带外进程 kill），升版运行手册前补。
 - 运行手册升版触发条件：超时值变更、新增降级路径（必须同改 DegradationCatalog+守卫）、新增第三方根包（AB-10/DA-05 册同步）。

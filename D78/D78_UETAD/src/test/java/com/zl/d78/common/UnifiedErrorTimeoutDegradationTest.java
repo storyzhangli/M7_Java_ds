@@ -1,5 +1,6 @@
 package com.zl.d78.common;
 
+import com.mysql.cj.jdbc.exceptions.CommunicationsException;
 import com.zl.d78.common.errors.ApiErrorCatalog;
 import com.zl.d78.common.errors.DegradationCatalog;
 import com.zl.d78.e2e.E2eReasonCode;
@@ -18,16 +19,23 @@ import com.zl.d78.tool.config.ToolRetryPolicy;
 import com.zl.d78.workflow.model.MainlineReasonCode;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.postgresql.util.PSQLException;
+import org.postgresql.util.PSQLState;
+import org.springframework.jdbc.CannotGetJdbcConnectionException;
+import org.springframework.web.client.ResourceAccessException;
 
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import java.net.ConnectException;
+import java.net.NoRouteToHostException;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.sql.SQLException;
+import java.sql.SQLTransientConnectionException;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -320,6 +328,175 @@ class UnifiedErrorTimeoutDegradationTest {
                 "超时异常必须给出收口 ResultCode");
         assertNotNull(classifier.classify(new ConnectException("Connection refused")).category(),
                 "建连失败必须可分类");
+    }
+
+    // ==================== R2 整改组：超时包装形态分类（P1-01/02/03） ====================
+
+    @Test
+    @DisplayName("FI-13 建连契约字面量收口：SocketTimeout(Connect timed out)→5031，其余 message 保守→5041")
+    void socketTimeoutConnectLiteralIsDependencyUnavailable() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler(null);
+        // JDK Socket.connect 契约字面量：建连阶段超时（真实 MySQL/PG 黑洞演练 T-01/T-03 实测形）。
+        Result<Void> connectLiteral = handler.handleUpstreamTimeout(new SocketTimeoutException("Connect timed out"));
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(), connectLiteral.getCode(),
+                "建连阶段 SocketTimeout 必须归 5031，不得沿用读取相 5041");
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getMsg(), connectLiteral.getMsg());
+        // 读取契约字面量与未知变体均落 5041（结果未知保守轴，FI-11 同形）。
+        assertEquals(ResultCode.UPSTREAM_TIMEOUT.getCode(),
+                handler.handleUpstreamTimeout(new SocketTimeoutException("Read timed out")).getCode());
+        assertEquals(ResultCode.UPSTREAM_TIMEOUT.getCode(),
+                handler.handleUpstreamTimeout(new SocketTimeoutException("vendor custom wording")).getCode(),
+                "message 不可判相的 SocketTimeout 必须保守归 5041（禁按文本猜建连）");
+    }
+
+    @Test
+    @DisplayName("FI-14 MySQL 驱动实际包装形：CommunicationsException←connect/read SocketTimeout→5031/5041")
+    void mysqlDriverRealWrapShape() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler(null);
+        // 真形制=演练 T-01/T-02：CommunicationsException 外层（extends SQLRecoverableException），
+        // 阶段信号在链内 SocketTimeout message。
+        Result<Void> connectArm = handler.handleUpstreamTimeout(new CommunicationsException(
+                "Communications link failure\n\nThe last packet sent successfully to the server was 0 milliseconds ago.",
+                new SocketTimeoutException("Connect timed out")));
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(), connectArm.getCode(),
+                "真驱动建连超时禁误归 5041（P1-01 缺陷钉）");
+        assertFalse(connectArm.getMsg().contains("Communications"), "响应禁回显驱动原文");
+
+        Result<Void> readArm = handler.handleUpstreamTimeout(new CommunicationsException(
+                "Communications link failure",
+                new SocketTimeoutException("Read timed out")));
+        assertEquals(ResultCode.UPSTREAM_TIMEOUT.getCode(), readArm.getCode());
+        // 驱动建连超时的另一路 JDK 形：CommunicationsException←ConnectException。
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(),
+                handler.handleUpstreamTimeout(new CommunicationsException(
+                        "Communications link failure",
+                        new ConnectException("Connection refused: connect"))).getCode());
+    }
+
+    @Test
+    @DisplayName("FI-15 PG 驱动实际包装形：PSQLException←connect/read→5031/5041，无链 SQL 错→5000")
+    void postgresDriverRealWrapShape() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler(null);
+        Result<Void> connectArm = handler.handleUpstreamTimeout(new PSQLException(
+                "The connection to host 192.168.200.153 port 5432 could not be established.",
+                PSQLState.CONNECTION_UNABLE_TO_CONNECT,
+                new SocketTimeoutException("Connect timed out")));
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(), connectArm.getCode());
+        assertFalse(connectArm.getMsg().contains("192.168.200.153"), "响应禁含 PG 主机地址");
+
+        Result<Void> readArm = handler.handleUpstreamTimeout(new PSQLException(
+                "An I/O error occurred while sending to the backend.",
+                PSQLState.COMMUNICATION_ERROR,
+                new SocketTimeoutException("Read timed out")));
+        assertEquals(ResultCode.UPSTREAM_TIMEOUT.getCode(), readArm.getCode());
+    }
+
+    @Test
+    @DisplayName("FI-16 连接池耗尽两形：SQLTransientConnection/CannotGetJdbc→5031，禁误判读超时，零泄露")
+    void poolExhaustionClosesToDependencyUnavailable() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler(null);
+        // HikariCP 取连接超时真形（message 为 Hikari 源码级固定契约串，判相只用类型）。
+        SQLTransientConnectionException poolTimeout = new SQLTransientConnectionException(
+                "HikariPool-1 - Connection is not available, request timed out after 5000ms "
+                        + "(total=1, active=1, idle=0, waiting=2).", "08001");
+        Result<Void> raw = handler.handleUpstreamTimeout(poolTimeout);
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(), raw.getCode(),
+                "池耗尽=请求未达 DB，可安全重试轴，禁落 5041 结果未知态");
+        assertFalse(raw.getMsg().contains("HikariPool"), "响应禁含池名与配额明细");
+        // Spring JDBC 包装形（MyBatis/JdbcTemplate 链路实际外层的常见形态）。
+        Result<Void> wrapped = handler.handleUpstreamTimeout(new CannotGetJdbcConnectionException(
+                "Failed to obtain JDBC Connection; nested exception is "
+                        + "java.sql.SQLException: A connection could not be returned within the blockingTimeout",
+                poolTimeout));
+        assertEquals(ResultCode.DEPENDENCY_UNAVAILABLE.getCode(), wrapped.getCode());
+        assertFalse(wrapped.getMsg().contains("blockingTimeout"), "响应禁回显 Spring 包装原文");
+        // 定相函数对池形钉死。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(poolTimeout));
+    }
+
+    @Test
+    @DisplayName("FI-17 多层 cause 与环链防挂：三层链判相正确，自环链限深终止")
+    void multiLayerChainAndCycleGuard() {
+        // 三层包装：CannotGetJdbc ← SQLException ← SocketTimeout(Connect timed out)。
+        SQLException middle = new SQLException(
+                "Communications link failure on jdbc:mysql://hidden-host:3306/ai_db", "08S01",
+                new SocketTimeoutException("Connect timed out"));
+        CannotGetJdbcConnectionException outer = new CannotGetJdbcConnectionException("outer wrap", middle);
+        // 外层 CannotGetJdbc 先到先判 → CONNECT（即使内层同有建连信号，结论一致）。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(outer));
+        // 去掉外层建连类型信号后，链内建连字面量仍须被遍历命中。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(middle));
+        // 恶意自环链：a←b←a，遍历必须靠防环/限深终止而非栈爆或死循环。
+        Throwable a = new RuntimeException("cycle-a");
+        Throwable b = new RuntimeException("cycle-b");
+        a.initCause(b);
+        b.initCause(a);
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.NONE,
+                GlobalExceptionHandler.classifyUpstreamPhase(a), "自环链必须安全终止于 NONE");
+    }
+
+    @Test
+    @DisplayName("FI-18 未知形态安全兜底：无链 SQL 错→5000 固定话术，禁误报超时/泄露原文")
+    void unknownSqlFallsBackWithoutTimeoutMislabel() {
+        GlobalExceptionHandler handler = new GlobalExceptionHandler(null);
+        // 纯语法错误形：不是超时也不是建连，不得被扩型后的网络臂误收编为 5031/5041。
+        SQLException syntax = new SQLException(
+                "You have an error in your SQL syntax near 'SELEC * FROM one_admin_user'", "42000", 1064);
+        Result<Void> result = handler.handleUpstreamTimeout(syntax);
+        assertEquals(ResultCode.SYSTEM_ERROR.getCode(), result.getCode(),
+                "无法归相的 SQL 异常兜底 5000，不得冒充超时码");
+        assertEquals(ResultCode.SYSTEM_ERROR.getMsg(), result.getMsg());
+        assertFalse(result.getMsg().contains("SQL"), "响应禁回显 SQL 片段");
+        // 空链非网络异常：定相 NONE（该形实际不会进本臂类型，钉函数语义防误扩）。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.NONE,
+                GlobalExceptionHandler.classifyUpstreamPhase(new RuntimeException("plain")));
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.NONE,
+                GlobalExceptionHandler.classifyUpstreamPhase(new IllegalStateException("no-cause-unknown")));
+    }
+
+    @Test
+    @DisplayName("FI-19 HTTP 客户端包装形定相：ResourceAccessException 按链内信号判 CONNECT/READ")
+    void resourceAccessWrapPhases() {
+        // 模型 HTTP 环的收口码走既有 5002 专有条臂（在册），本臂只钉定相函数对包装链的语义，
+        // 防后续把网络收编误接到 HTTP 形态上。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(new ResourceAccessException(
+                        "I/O error on POST request for \"https://hidden.example/api\": Connection refused",
+                        new ConnectException("Connection refused"))));
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.READ,
+                GlobalExceptionHandler.classifyUpstreamPhase(new ResourceAccessException(
+                        "I/O error on POST request: Read timed out",
+                        new SocketTimeoutException("Read timed out"))));
+        // JDK HttpClient 超时族（HttpConnectTimeoutException/HttpTimeoutException）构造器为
+        // package-private，测试不可直构（分类器同约束）；其语义由继承轴覆盖：两者均为
+        // TimeoutException 子类，connect 形判 CONNECT 依赖定相器中 HttpConnectTimeoutException
+        // 检查先于通用 TimeoutException 分支的源码排序（走查在册；本模块 DB 环不直发 HTTP）。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(new NoRouteToHostException("no route")));
+        // 读取字面量无链：只成立 READ 相（建连判定不外溢到任意 IOException）。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.READ,
+                GlobalExceptionHandler.classifyUpstreamPhase(new SocketTimeoutException("Read timed out")));
+    }
+
+    @Test
+    @DisplayName("FI-20 定相器封闭性：链上建连优先于读取、深度上限常量在册、扩型臂不吞他臂")
+    void phaseClassifierClosure() {
+        // 同链双信号：ConnectException 在外层先命中。
+        Throwable chain = new java.sql.SQLException("transient", "08001",
+                new ConnectException("Connection reset"));
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(chain));
+        // 读取信号在前、建连信号在后：遍历继续找建连，最终 CONNECT（建连轴=可安全重试，优先取证）。
+        Throwable readThenConnect = new SocketTimeoutException("Read timed out");
+        readThenConnect.initCause(new ConnectException("refused"));
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.CONNECT,
+                GlobalExceptionHandler.classifyUpstreamPhase(readThenConnect));
+        // 超时预算族：TimeoutException 直入→READ（既有 FI-01 码轴之外的定相钉）。
+        assertEquals(GlobalExceptionHandler.UpstreamPhase.READ,
+                GlobalExceptionHandler.classifyUpstreamPhase(new TimeoutException("budget")));
     }
 
     // ==================== 工具方法 ====================
