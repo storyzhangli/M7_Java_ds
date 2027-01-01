@@ -34,6 +34,14 @@ public final class McpAuthContextBridge implements McpTransportContextExtractor<
     /** transportContext 装载键（本代自定义，全链路唯一）。 */
     public static final String CTX_KEY = "d79.mcp.auth.context";
 
+    /**
+     * R2 整改③新增：业务 TraceId 装载键。{@link #extract} 在 servlet 线程读
+     * MDC requestId（TraceIdFilter 对 /api/v1/mcp 的 HTTP POST 本就生效，客户端注头
+     * 即同值复用）装进同一 transportContext；handler 侧 {@link #readTraceId} 读回，
+     * 由调用方恢复 MDC——跨进程 TraceId 经协议元数据（HTTP 头）真实传递，非时间窗猜测。
+     */
+    public static final String CTX_KEY_TRACE = "d79.mcp.server.trace";
+
     // ==== 诊断观测面（volatile 静态，最后写入值；测试与冒烟取证用，零业务耦合） ====
     public static volatile String lastExtractThreadName;
     public static volatile String lastHandlerThreadName;
@@ -55,14 +63,32 @@ public final class McpAuthContextBridge implements McpTransportContextExtractor<
     @Override
     public McpTransportContext extract(HttpServletRequest request) {
         AuthContext ac = AuthContextHolder.get();
+        // R2 整改③：同请求 servlet 线程的 MDC requestId 一并装运（身份有无都不影响装 trace）。
+        String trace = com.zl.d79.logging.TraceIdFilter.currentTraceId();
         EXTRACT_COUNT.incrementAndGet();
         lastExtractThreadName = Thread.currentThread().getName();
         lastExtractHadContext = ac != null;
         if (ac != null) {
             CONTEXT_PRESENT_EXTRACTS.incrementAndGet();
-            return McpTransportContext.create(Map.of(CTX_KEY, ac));
+            Map<String, Object> entries = (trace == null || trace.isBlank())
+                    ? Map.of(CTX_KEY, ac)
+                    : Map.of(CTX_KEY, ac, CTX_KEY_TRACE, trace);
+            return McpTransportContext.create(entries);
+        }
+        if (trace != null && !trace.isBlank()) {
+            return McpTransportContext.create(Map.of(CTX_KEY_TRACE, trace));
         }
         return McpTransportContext.EMPTY;
+    }
+
+    /** R2 整改③：handler 侧读取桥接 TraceId（缺失/空白一律 null，回落 UNTRACKED 申报）。 */
+    public static String readTraceId(McpSyncServerExchange exchange) {
+        if (exchange == null) {
+            return null;
+        }
+        McpTransportContext ctx = exchange.transportContext();
+        Object v = ctx == null ? null : ctx.get(CTX_KEY_TRACE);
+        return v instanceof String s && !s.isBlank() ? s : null;
     }
 
     /** handler 侧读取（不恢复）：exchange 空/键缺失/类型不符一律 null。 */

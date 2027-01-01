@@ -166,3 +166,29 @@
 
 - 轨数：9（直轴 7／二跳 2）
 - 步骤名取值口径与状态轴权威枚举逐轨登记于 `ObservTrack`，本件不复述常量值
+
+<!-- R1-RUNTIME-BEGIN -->
+
+## 真实执行段（R1·boot 臂真库读出，非夹具）
+
+- 生成者：`ObservRuntimeBootTest`（`D79_BOOT_RUN=true`）；批次：`（未注入 D79_BATCH_ID）`。
+- 关联号：`24f68d70dd5241dc1b8889f5317bd132`；出数轨 STEP、STATE、TOOL、ROUTE、RECOVERY；缺数轨 RUN、APPROVAL、RESUME、DRAFT；异租户拒读行数=0。
+- 下表来源列逐条标 `RUNTIME`（读自 MySQL 在册九表与工具台账文件），与本件上文夹具段分栏；同轴混装会被 `SOURCE_MIXED`（BLOCK）打红。
+
+| 轨 | TraceId | run | 步骤名称 | 耗时 | 序号 | 状态 | 失败码 | 身份来源 | 脱敏 | 租户 | 用户 | 来源 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 主链步骤 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | AUTHZ/INPUT_VALIDATE | 0 ms | 1 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 主链步骤 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | CLASSIFY/INTENT_CLASSIFY | 0 ms | 2 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 主链步骤 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | CONTEXT_LOAD/EVIDENCE_RETRIEVAL | 23 ms | 3 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 主链步骤 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | EMIT/ANSWER_GENERATION | 0 ms | 4 | CLARIFY | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 主链步骤 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | AUDIT/GOVERNANCE | 16 ms | 5 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 状态机 | `24f68d70dd5241dc1b8889f5317bd132` | `WFS-f7ecb8d0fbc649938e41dd782aaf775a` | AUDIT | 122 ms | 6 | SUCCEEDED | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | two-fixture-d79-ri-user-a | 真实运行 |
+| 路由决策 | `24f68d70dd5241dc1b8889f5317bd132` | — | KNOWLEDGE_QA／ANSWER | 无耗时轴 | 无序数轴 | ANSWER | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+| 工具台账 | `24f68d70dd5241dc1b8889f5317bd132` | — | search_fault_manual | 6 ms | 1 | OK | — | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | two-fixture-d79-ri-user-a | 真实运行 |
+| 恢复尝试 | `（经 run_id 二跳）` | `WFS-834f18593879ec0bd93c43444fd48e12` | EVIDENCE_EMPTY／RETRIEVE | 无耗时轴 | 1 | FAILED | `NO_EVIDENCE` | 服务端可信 | 已脱敏 | two-fixture-d79-ri-a | — | 真实运行 |
+
+- 记录行数（统计口径：本臂 `RuntimeObservationAdapter#observe` 实返行数）=9。
+- 缺数轨原因（逐轨取自降级台账，禁把缺数读成零命中即通过）：降级 4 条（关联键零行 4）。
+- 在册边界：`two_workflow_run` 在产线无写入方（DEC-R1-16），故 RUN 轨缺数属预期；TOOL 轨需两份 JSONL 同 traceId 成行，本臂未驱动真实工具调用即落缺数原因。
+
+<!-- R1-RUNTIME-END -->

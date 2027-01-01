@@ -153,6 +153,14 @@ public final class ToolInvokeService {
         this.executors = Map.copyOf(executors);
         this.guardProvider = guardProvider;
         this.policyService = policyService;
+        // R2 整改④：装配期一次性登记 tool 轴封闭词表（在册工具名全集）。
+        // 未注册名的调用（外部自由文本）在 OpsMetrics 写闸处归 __other__ 并计
+        // d79.metrics.tag_rejected——工具名基数被契约面钉死，用户输入进不了标签维度。
+        java.util.Set<String> toolAxes = new java.util.HashSet<>();
+        for (ToolDefinitionSpec spec : catalog.list()) {
+            toolAxes.add(spec.toolName());
+        }
+        com.zl.d79.ops.OpsMetrics.registerVocabulary("tool", toolAxes);
     }
 
     /** 挂载预算闸（自注册守卫在 afterSingletonsInstantiated 期调用；A4 上限内不改装配文件）。 */

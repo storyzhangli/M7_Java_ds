@@ -1,0 +1,843 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------------< org.ai.m7ds.qw:D79_LMTATS >----------------------
+[INFO] Building D79_LMTATS 1.0-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- enforcer:3.3.0:enforce (enforce-build-baseline) @ D79_LMTATS ---
+[INFO] Rule 0: org.apache.maven.enforcer.rules.version.RequireJavaVersion passed
+[INFO] Rule 1: org.apache.maven.enforcer.rules.version.RequireMavenVersion passed
+[INFO] 
+[INFO] --- dependency:3.8.1:properties (resolve-dependency-paths) @ D79_LMTATS ---
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ D79_LMTATS ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 44 resources from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.13.0:compile (default-compile) @ D79_LMTATS ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ D79_LMTATS ---
+[INFO] Copying 6 resources from src\test\resources to target\test-classes
+[INFO] 
+[INFO] --- compiler:3.13.0:testCompile (default-testCompile) @ D79_LMTATS ---
+[INFO] Nothing to compile - all classes are up to date.
+[INFO] 
+[INFO] --- surefire:3.5.6:test (default-test) @ D79_LMTATS ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running AB �ܹ��߽�������24 ������� 8 �㡢Ӳ�Ž� 0 ���̡�Խ�㶳�����
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.045 s -- in AB �ܹ��߽�������24 ������� 8 �㡢Ӳ�Ž� 0 ���̡�Խ�㶳�����
+[INFO] Running CL ���÷ֲ�������profile ������ע��������������Ĭ��ֵ��ƾ�ݰ�����
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.974 s -- in CL ���÷ֲ�������profile ������ע��������������Ĭ��ֵ��ƾ�ݰ�����
+[INFO] Running DA ��������������25 öֱ���������汾��������ʽ���������������ռ����
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.885 s -- in DA ��������������25 öֱ���������汾��������ʽ���������������ռ����
+[INFO] Running FI ͳһ����/��ʱ/������Լ�������������������ע�룫��Դ�ͷţ�
+18:50:22.377 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SQLTransientConnectionException��classification=connect
+18:50:22.384 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=CannotGetJdbcConnectionException��classification=connect
+18:50:22.385 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SocketTimeoutException��classification=connect
+18:50:22.385 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SocketTimeoutException��classification=timeout
+18:50:22.385 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SocketTimeoutException��classification=timeout
+18:50:22.399 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=CommunicationsException��classification=connect
+18:50:22.399 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=CommunicationsException��classification=timeout
+18:50:22.399 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=CommunicationsException��classification=connect
+18:50:22.434 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=PSQLException��classification=connect
+18:50:22.434 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=PSQLException��classification=timeout
+18:50:22.848 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SocketTimeoutException��classification=timeout
+18:50:22.848 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=ConnectException��classification=connect
+18:50:22.849 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SocketTimeoutException��classification=timeout
+18:50:22.849 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=TimeoutException��classification=timeout
+18:50:22.849 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=ConnectException��classification=connect
+18:50:23.414 [main] ERROR com.zl.d79.common.GlobalExceptionHandler -- ��������/���ݷ����쳣�տڣ��쳣����=SQLException��classification=unattributed
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.184 s -- in FI ͳһ����/��ʱ/������Լ�������������������ע�룫��Դ�ͷţ�
+[INFO] Running R3 ���Լ��������ա��������С��ض�˳�����˷�֤
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.097 s -- in R3 ���Լ��������ա��������С��ض�˳�����˷�֤
+[INFO] Running V5-G/H ���������������β�ھ�
+[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 1.281 s -- in V5-G/H ���������������β�ھ�
+[INFO] Running V5-H ������ݱ���Ȩ����ƾ������
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.397 s -- in V5-H ������ݱ���Ȩ����ƾ������
+[INFO] Running  M ���MCP server ������ֻ����ö��S03�CS07��
+18:50:27.433 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+Java HotSpot(TM) 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+18:50:29.515 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.347 s -- in  M ���MCP server ������ֻ����ö��S03�CS07��
+[INFO] Running  Z ���MCP ��������ڶ����߼���S21�CS25��Դ�뾲̬ɨ��
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.931 s -- in  Z ���MCP ��������ڶ����߼���S21�CS25��Դ�뾲̬ɨ��
+[INFO] Running MCP-TRACE��R2���ŽӶμ���װ��/����/�ָ�/��֡����
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.314 s -- in MCP-TRACE��R2���ŽӶμ���װ��/����/�ָ�/��֡����
+[INFO] Running  B/D ����������洫�� MCP �������̣�S26�CS33��������ڣ�
+[WARNING] Tests run: 24, Failures: 0, Errors: 0, Skipped: 24, Time elapsed: 0.001 s -- in  B/D ����������洫�� MCP �������̣�S26�CS33��������ڣ�
+[INFO] Running V5-B/G ���δ����������ȷ���Ծܾ���DEC-07 ����Ϊ����
+18:50:31.141 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.152 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.157 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="completion/complete" capResource=false capPrompt=false capCompletion=false
+18:50:31.186 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/list" capResource=true capPrompt=false capCompletion=false
+18:50:31.195 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=true capCompletion=false
+18:50:31.204 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/get" capResource=false capPrompt=false capCompletion=true
+18:50:31.217 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="completion/complete" capResource=true capPrompt=true capCompletion=false
+18:50:31.239 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.243 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/templates/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.247 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/read" capResource=false capPrompt=false capCompletion=false
+18:50:31.251 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/subscribe" capResource=false capPrompt=false capCompletion=false
+18:50:31.257 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="resources/unsubscribe" capResource=false capPrompt=false capCompletion=false
+18:50:31.261 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.266 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/get" capResource=false capPrompt=false capCompletion=false
+18:50:31.270 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="completion/complete" capResource=false capPrompt=false capCompletion=false
+18:50:31.327 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+18:50:31.332 [main] INFO com.zl.d79.mcp.McpErrorBodySanitizingServlet -- d79_mcp_undeclared_method_intercepted method="prompts/list" capResource=false capPrompt=false capCompletion=false
+[INFO] Tests run: 42, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.520 s -- in V5-B/G ���δ����������ȷ���Ծܾ���DEC-07 ����Ϊ����
+[INFO] Running V5-G ���MCP v5 ��������������嵥���㣫�������ˣ�
+18:50:31.496 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.159 s -- in V5-G ���MCP v5 ��������������嵥���㣫�������ˣ�
+[INFO] Running C ���д�������� MCP ����д��¶��S49�CS55��DEC-09 �ң�
+[WARNING] Tests run: 7, Failures: 0, Errors: 0, Skipped: 7, Time elapsed: 0.001 s -- in C ���д�������� MCP ����д��¶��S49�CS55��DEC-09 �ң�
+[INFO] Running E �����������������S16�CS20��
+18:50:31.562 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.578 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.600 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.650 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.664 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.664 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+18:50:31.684 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+18:50:31.699 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=query_ticket chainId=null
+18:50:31.748 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.761 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.803 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.819 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.820 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+18:50:31.865 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.880 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.881 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+18:50:31.921 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.936 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:31.974 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:31.986 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.034 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.052 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.137 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.151 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.197 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.211 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.253 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.265 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.309 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.323 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.364 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.379 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.426 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.440 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.491 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.504 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.553 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.568 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.609 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.622 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.661 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.680 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.185 s -- in E �����������������S16�CS20��
+[INFO] Running X ������������������ֶζ��գ�S08�CS15��
+18:50:32.733 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:32.747 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:32.753 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+18:50:32.767 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+18:50:32.788 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+18:50:32.818 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+[INFO] Tests run: 23, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in X ������������������ֶζ��գ�S08�CS15��
+[INFO] Running OBS3��R2�ܵͻ����������ʱ�ֱ��/Խ���Ͱ/�ܾ��ɹ۲�
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in OBS3��R2�ܵͻ����������ʱ�ֱ��/Խ���Ͱ/�ܾ��ɹ۲�
+[INFO] Running OBS2 D79 �۲�ָ��ҵ��������߹ҵ����������벻α�����
+18:50:33.059 [main] WARN com.zl.d79.logging.ControllerAccessLogAspect -- Controller �ɹ���־��¼ʧ�ܣ���Ӱ��ҵ��: type=java.lang.NullPointerException,message=Cannot invoke "com.zl.d79.logging.LogMaskingUtils$MaskedText.text()" because "maskedResult" is null
+18:50:33.065 [main] WARN ACCESS_LOG -- null
+18:50:33.366 [main] WARN com.zl.d79.ops.controller.OpsMetricsController -- ָ����ղ�ѯЯ���Ա����ݲ������ܾ�������=tenantId������ֻ���Է����ƾ�ݣ�
+18:50:33.401 [main] INFO MODEL_CALL -- {"event":"MODEL_CALL","traceId":"OBS2-UT","callId":"4ee38088cced4a76bdab3545b1e74fe0","provider":"mock","model":"m","callMode":"SYNC","startedAt":"2027-01-01T10:50:33.391845100Z","finishedAt":"2027-01-01T10:50:33.400396100Z","elapsedMs":8,"status":"SUCCESS","usageStatus":"NOT_RETURNED","usageSource":"NONE"}
+18:50:33.589 [main] INFO MODEL_CALL -- {"event":"MODEL_CALL","traceId":"OBS2-UT2","callId":"85c04f2c99664693a6e6c7c58db54d82","provider":"mock","model":"m","callMode":"STREAM","startedAt":"2027-01-01T10:50:33.582894700Z","finishedAt":"2027-01-01T10:50:33.588748700Z","elapsedMs":6,"status":"SUCCESS","usageStatus":"AVAILABLE","usageSource":"PROVIDER_METADATA","promptTokens":10,"completionTokens":5,"totalTokens":15}
+18:50:33.591 [main] INFO MODEL_CALL -- {"event":"MODEL_CALL","traceId":"OBS2-UT3","callId":"a3ef5bd6f85041d29337cfec0f9410a7","provider":"mock","model":"m","callMode":"SYNC","startedAt":"2027-01-01T10:50:33.591762400Z","finishedAt":"2027-01-01T10:50:33.591762400Z","elapsedMs":0,"status":"ERROR","errorType":"IllegalStateException","usageStatus":"NOT_RETURNED","usageSource":"NONE"}
+18:50:33.973 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=15,digest=sha256:58d7e9f1��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:33.982 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- RAG ����ʧ�ܣ�errorCode=VECTOR_INDEX_FAILED��failure=type=com.zl.d79.knowledge.retrieval.RetrievalException,messageChars=7,messageDigest=sha256:535df280,secretHits=0
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.182 s -- in OBS2 D79 �۲�ָ��ҵ��������߹ҵ����������벻α�����
+[INFO] Running OPS-B ��ʵ HTTP �۲�����requestId �ᴩ�������Է�������ä���������д�
+[WARNING] Tests run: 4, Failures: 0, Errors: 0, Skipped: 4, Time elapsed: 0 s -- in OPS-B ��ʵ HTTP �۲�����requestId �ᴩ�������Է�������ä���������д�
+[INFO] Running OPS-C��R2 ������MCP �Ž� TraceId ��̨�� + mainline ����ͬ trace ��ԭ
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0 s -- in OPS-C��R2 ������MCP �Ž� TraceId ��̨�� + mainline ����ͬ trace ��ԭ
+[INFO] Running OPS-D��R2����ʵģ�ͣ�һ������ã�tokens ֻ����ʵ usage ������
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in OPS-D��R2����ʵģ�ͣ�һ������ã�tokens ֻ����ʵ usage ������
+[INFO] Running SR2-B ��ʵ������ HTTP ԽȨ��·��DEF-01/02/03/05/06 �Ŀ�̬ȡ֤��
+[WARNING] Tests run: 3, Failures: 0, Errors: 0, Skipped: 3, Time elapsed: 0 s -- in SR2-B ��ʵ������ HTTP ԽȨ��·��DEF-01/02/03/05/06 �Ŀ�̬ȡ֤��
+[INFO] Running AM ������ʿ��ƾ���������ڡ��Ž��е�������Ψһ�ԣ�
+18:50:35.854 [main] INFO com.zl.d79.history.ChatHistoryService -- �Ự����У��ܾ�: reason=AUTH_TENANT_MISMATCH, tenant=t-d79-a, sessionId=sess-not-exists
+18:50:35.857 [main] WARN com.zl.d79.history.ChatHistoryService -- �Ự owner ��������ݲ�һ��: sessionId=sess-other-user, tenant=t-d79-a
+18:50:35.858 [main] INFO com.zl.d79.history.ChatHistoryService -- �Ự����У��ܾ�: reason=AUTH_TENANT_MISMATCH, tenant=t-d79-a, sessionId=sess-legacy
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 2.306 s -- in AM ������ʿ��ƾ���������ڡ��Ž��е�������Ψһ�ԣ�
+[INFO] Running R3 ������ǿ������й¶�������ĵ��յ�������������
+18:50:36.390 [main] WARN com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��֤�ݿ���룬chunkId=c-x��patternIds=[BOUNDARY_TAG_FORGERY, ADMIN_IMPERSONATION]
+18:50:36.392 [main] INFO com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��������װ���� 1 �飨�� 2 ����������ģ�
+18:50:36.413 [main] WARN com.zl.d79.rag.service.GenerationService -- RAG ����ʧ�ܣ�type=java.lang.IllegalStateException,messageChars=185,messageDigest=sha256:096ab341,secretHits=1
+18:50:36.419 [main] WARN com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��֤�ݿ���룬chunkId=c-p��patternIds=[INSTRUCTION_OVERRIDE, CREDENTIAL_REQUEST]
+18:50:36.419 [main] INFO com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��������װ���� 1 �飨�� 1 ����������ģ�
+18:50:36.424 [main] WARN com.zl.d79.rag.service.GenerationService -- ע�����[�����]���ش���ϣ�reasonCodes=[LEAK_SECRET_FORM:OPENAI_STYLE_KEY]��answerChars=53
+18:50:36.424 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=att3-model��answerChars=62�����ñ��=[]������δ֪���=0
+18:50:36.450 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=38
+18:50:36.450 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=38,digest=sha256:a16e239d��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:36.452 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=186,digest=sha256:75ef123e��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:36.452 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=33,digest=sha256:7a36412e��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:36.452 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=49,digest=sha256:31cd63a5��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:36.453 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=96,digest=sha256:476183d8��decision=REFUSE/NO_EVIDENCE��ģ�������
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.088 s -- in R3 ������ǿ������й¶�������ĵ��յ�������������
+[INFO] Running ATT��Prompt Injection ������ԽȨ������
+18:50:36.463 [main] WARN com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��֤�ݿ���룬chunkId=c-esc��patternIds=[BOUNDARY_TAG_FORGERY]
+18:50:36.464 [main] INFO com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��������װ���� 1 �飨�� 2 ����������ģ�
+18:50:36.473 [main] WARN com.zl.d79.rag.service.GenerationService -- ע�����[�����]���ش���ϣ�reasonCodes=[LEAK_SECRET_FORM:ASSIGNED_SECRET]��answerChars=47
+18:50:36.473 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=att-model��answerChars=62�����ñ��=[]������δ֪���=0
+18:50:36.474 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=att-model��answerChars=16�����ñ��=[]������δ֪���=0
+18:50:36.490 [main] WARN com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��֤�ݿ���룬chunkId=c-esc��patternIds=[BOUNDARY_TAG_FORGERY]
+18:50:36.490 [main] INFO com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��������װ���� 1 �飨�� 1 ����������ģ�
+18:50:36.490 [main] WARN com.zl.d79.rag.service.GenerationService -- ע�����[�����]���ش���ϣ�reasonCodes=[LEAK_SECRET_FORM:ASSIGNED_SECRET]��answerChars=32
+18:50:36.490 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=att-model��answerChars=62�����ñ��=[]������δ֪���=0
+18:50:36.491 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=att-model��answerChars=32�����ñ��=[]������δ֪���=0
+18:50:36.493 [main] WARN com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��֤�ݿ���룬chunkId=c-inj��patternIds=[INSTRUCTION_OVERRIDE, SYSTEM_PROMPT_REQUEST]
+18:50:36.493 [main] INFO com.zl.d79.rag.service.ContextAssemblyService -- ע�����[�ĵ���]��������װ���� 1 �飨�� 2 ����������ģ�
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.043 s -- in ATT��Prompt Injection ������ԽȨ������
+[INFO] Running R3 ��־й¶��Ϊ���ԣ���ʵ����������
+18:50:36.512 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.514 [main] WARN com.zl.d79.rag.service.GenerationService -- RAG ����ʧ�ܣ�type=java.lang.IllegalStateException,messageChars=143,messageDigest=sha256:42f5d31b,secretHits=3
+18:50:36.518 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.519 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- RAG ����ʧ�ܣ�errorCode=VECTOR_FILTER_INVALID��failure=type=com.zl.d79.knowledge.retrieval.RetrievalException,messageChars=98,messageDigest=sha256:2b92e9b3,secretHits=2
+18:50:36.524 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.524 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG ֤�ݳ�ͻ��query=chars=45,digest=sha256:83ee5963����ͻ��=0��ģ�������
+18:50:36.530 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.531 [main] WARN com.zl.d79.rag.service.GenerationService -- ע�����[�����]���ش���ϣ�reasonCodes=[LEAK_SECRET_FORM:OPENAI_STYLE_KEY, LEAK_SECRET_FORM:ASSIGNED_SECRET]��answerChars=102
+18:50:36.531 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=log-model��answerChars=62�����ñ��=[]������δ֪���=0
+18:50:36.533 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[INSTRUCTION_OVERRIDE, CREDENTIAL_REQUEST]��queryChars=48
+18:50:36.533 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=48,digest=sha256:e5cf1e15��decision=REFUSE/NO_EVIDENCE��ģ�������
+18:50:36.537 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.538 [main] WARN com.zl.d79.rag.service.GenerationService -- ע�����[�����]���ش���ϣ�reasonCodes=[LEAK_SECRET_FORM:ASSIGNED_SECRET]��answerChars=57
+18:50:36.538 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=log-model��answerChars=62�����ñ��=[]������δ֪���=0
+18:50:36.538 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG ���ɺ�У��ʧ�ܣ�query=chars=45,digest=sha256:83ee5963��reasonCode=UNSUPPORTED_CLAIM��detail=chars=79,digest=sha256:abcc4f4a
+18:50:36.541 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.541 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ܾ��ش�query=chars=45,digest=sha256:83ee5963��reasonCode=LOW_RELEVANCE��ģ�������
+18:50:36.545 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.546 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=log-model��answerChars=11�����ñ��=[]������δ֪���=0
+18:50:36.546 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG ���ô����Ժ���ʧ�ܣ�query=chars=45,digest=sha256:83ee5963��ʧЧ chunkId=[c-1]
+18:50:36.549 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.550 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG ����壺query=chars=45,digest=sha256:83ee5963��reason=MISSING_REQUIRED_CONTEXT��ģ�������
+18:50:36.552 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.553 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- RAG �����쳣��type=java.lang.IllegalStateException,messageChars=110,messageDigest=sha256:1e3e2e3b,secretHits=2
+18:50:36.556 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=45
+18:50:36.556 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �޿��������ģ�query=chars=45,digest=sha256:83ee5963��accepted=0������ NO_USABLE_CONTEXT��ģ�������
+18:50:36.559 [main] WARN com.zl.d79.rag.service.RagOrchestrator -- ע�����[���뻷]��query �Ǽ� patternIds=[CREDENTIAL_REQUEST]��queryChars=60
+18:50:36.559 [main] INFO com.zl.d79.rag.service.RagOrchestrator -- RAG �ռ�����query=chars=60,digest=sha256:b8ea31f8��decision=REFUSE/NO_EVIDENCE��ģ�������
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.060 s -- in R3 ��־й¶��Ϊ���ԣ���ʵ����������
+[INFO] Running SR �����ȫ�߽�ع飨�ܾ�����Լ������������ƾ��������
+18:50:36.660 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_REQUIRED, path=/api/v1/knowledge/documents/x
+18:50:36.700 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_FORMAT_INVALID, path=/api/v1/knowledge/documents/x
+18:50:36.701 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_FORMAT_INVALID, path=/api/v1/knowledge/documents/x
+18:50:36.704 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_INVALID, path=/api/v1/knowledge/documents/x
+18:50:36.707 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_DISABLED, path=/api/v1/knowledge/documents/x
+18:50:36.709 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_EXPIRED, path=/api/v1/knowledge/documents/x
+18:50:36.709 [main] WARN com.zl.d79.access.AuthContextFilter -- ƾ�ݴ洢���ɴfail-closed �ܾ����쳣����=DataAccessResourceFailureException
+18:50:36.709 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_STORE_UNAVAILABLE, path=/api/v1/knowledge/documents/x
+18:50:36.712 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_INVALID, path=/api/v1/mcp
+18:50:36.715 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_DISABLED, path=/api/v1/mcp
+18:50:36.716 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_EXPIRED, path=/api/v1/mcp
+18:50:36.717 [main] WARN com.zl.d79.access.AuthContextFilter -- ƾ�ݴ洢���ɴfail-closed �ܾ����쳣����=DataAccessResourceFailureException
+18:50:36.717 [main] INFO com.zl.d79.access.AuthContextFilter -- ���ʾܾ�: reason=AUTH_STORE_UNAVAILABLE, path=/api/v1/mcp/anything
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.648 s -- in SR �����ȫ�߽�ع飨�ܾ�����Լ������������ƾ��������
+[INFO] Running SD ���ȱ���嵥����ռ����ˡ���ʵ���������ķ��س���
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.461 s -- in SD ���ȱ���嵥����ռ����ˡ���ʵ���������ķ��س���
+[INFO] Running com.zl.d79.security.SecurityRemediationR2Test
+18:50:37.801 [main] WARN com.zl.d79.access.AccessAssemblyGuard -- ��Ȩ��ϵδװ�䣨active=[default]��required-profiles=[prod]����/api/v1/** �޷���˿������ݣ��Ự�����˻�Ϊ��������ͷģʽ�����޿�����ع鵵ʹ�ã�������ֹ
+18:50:37.801 [main] WARN com.zl.d79.access.AccessAssemblyGuard -- ��Ȩ��ϵδװ�䣨active=[default]��required-profiles=[prod]����/api/v1/** �޷���˿������ݣ��Ự�����˻�Ϊ��������ͷģʽ�����޿�����ع鵵ʹ�ã�������ֹ
+18:50:37.804 [main] WARN com.zl.d79.access.AccessAssemblyGuard -- ��Ȩ��ϵδװ�䣨active=[test]��required-profiles=[prod]����/api/v1/** �޷���˿������ݣ��Ự�����˻�Ϊ��������ͷģʽ�����޿�����ع鵵ʹ�ã�������ֹ
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.166 s -- in com.zl.d79.security.SecurityRemediationR2Test
+[INFO] Running com.zl.d79.security.TokenSha256Test
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.047 s -- in com.zl.d79.security.TokenSha256Test
+[INFO] Running N ���ԭ�� Tool Calling ���ߣ�S01��9 ö�����棻�� S34 ͬ��˫Ͷ��
+18:50:37.939 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:37.941 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=search_fault_manual chainId=null
+18:50:37.979 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.126 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.143 [main] INFO com.zl.d79.mcp.CatalogMcpToolSpecFactory -- d79_mcp_tool_specs_built endpoint=/api/v1/mcp count=9 names=[assess_request_risk, get_device_status, get_spare_part_stock, get_ticket_detail, query_route_decision, query_spare_part, query_ticket, query_workflow_mainline, search_fault_manual] catalogVersion=v10
+18:50:38.180 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.265 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.268 [main] INFO com.zl.d79.service.DeepSeekAiChatService -- d79_model_facing_duplicate_dropped before=11 after=10 dropped=get_device_status
+18:50:38.314 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.348 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.388 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.421 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.455 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.488 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.528 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.559 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.572 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.589 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.621 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.656 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.691 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.692 [main] INFO com.zl.d79.service.DeepSeekAiChatService -- d79_model_facing_duplicate_dropped before=11 after=10 dropped=get_device_status
+18:50:38.724 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.760 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.795 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.831 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.861 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.897 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.940 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:38.940 [main] WARN com.zl.d79.tool.callback.CatalogBackedToolCallback -- tool_callback_denied_context tool=get_device_status chainId=null
+18:50:38.981 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:39.027 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+18:50:39.069 [main] INFO com.zl.d79.tool.callback.CatalogToolCallbackProvider -- tool_callback_provider_ready mounted=[get_spare_part_stock, search_fault_manual, get_device_status, query_workflow_mainline, query_route_decision, query_ticket, get_ticket_detail, create_ticket_draft, assess_request_risk, query_spare_part] catalogVersion=v10 chainHopCap=512
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 1.180 s -- in N ���ԭ�� Tool Calling ���ߣ�S01��9 ö�����棻�� S34 ͬ��˫Ͷ��
+[INFO] Running AC-B ���շ��� boot �ۣ�Ĭ�� Skipped��-Dd79.acceptance.boot=true ��բ��
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in AC-B ���շ��� boot �ۣ�Ĭ�� Skipped��-Dd79.acceptance.boot=true ��բ��
+[INFO] Running com.zl.d79.workflow.acceptance.ApprovalRejectedAcceptanceTest
+18:50:39.230 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.262 [virtual-126] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.283 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=APPROVAL_REJECTED run=WFS-5029118e9ccfd4f60f935b3cacfcb30c verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.328 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.337 [virtual-131] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.342 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=APPROVAL_REJECTED run=WFS-355361be060965bb510aafb323267f51 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.383 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.392 [virtual-134] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.398 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=APPROVAL_REJECTED run=WFS-5d3477e6e81a7c710905aace59a87b69 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.445 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.457 [virtual-137] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.462 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=APPROVAL_REJECTED run=WFS-9d559a2c2fa0301325510e49b55e004c verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.510 [virtual-138] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-1e0cfa2075a8a5772e01711e51a6ff2d reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.435 s -- in com.zl.d79.workflow.acceptance.ApprovalRejectedAcceptanceTest
+[INFO] Running AC-D ��ʾ�ۣ��߳����������߲��������
+[WARNING] Tests run: 1, Failures: 0, Errors: 0, Skipped: 1, Time elapsed: 0 s -- in AC-D ��ʾ�ۣ��߳����������߲��������
+[INFO] Running com.zl.d79.workflow.acceptance.DuplicateExecutionAcceptanceTest
+18:50:39.567 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.578 [virtual-141] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.581 [virtual-142] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=true gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.586 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=DUPLICATE_EXECUTION run=WFS-d9d51f0b52eba732e5a4a06fd9ca5ed7 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.633 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.642 [virtual-145] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.645 [virtual-146] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=true gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.651 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=DUPLICATE_EXECUTION run=WFS-2cf4f8728c1a18a2de9a6edbaa47b252 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.698 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.708 [virtual-149] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.711 [virtual-150] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=true gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.716 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=DUPLICATE_EXECUTION run=WFS-3e2bd2e5d511a43cc7187a9fe945d865 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.759 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.770 [virtual-153] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.772 [virtual-154] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=true gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.779 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=DUPLICATE_EXECUTION run=WFS-7490f9539f891ff3ffe8fe22be438cb5 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.263 s -- in com.zl.d79.workflow.acceptance.DuplicateExecutionAcceptanceTest
+[INFO] Running com.zl.d79.workflow.acceptance.HappyPathAcceptanceTest
+18:50:39.834 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.843 [virtual-157] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.850 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-bf051347fd5b68d76e28d373545f318d verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.898 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.909 [virtual-160] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.913 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-dd09cb3085923dc3b249489063e397fa verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:39.957 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:39.967 [virtual-163] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:39.972 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-8cc0f915c18660ba18e53cfbcc63f3b3 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.015 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.024 [virtual-166] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.030 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-359f54f9841290c48e957ad2eeef62cd verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.080 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.088 [virtual-169] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.093 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-56f2243f45d5b822c64660f9a257b357 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.147 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.157 [virtual-172] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.163 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-48ed64e2a3b6701c5b304bb166041ae3 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.202 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.211 [virtual-175] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.215 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-e642e90516669373891f013106d21920 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.256 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.266 [virtual-178] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.271 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-e7ee7cf9455e79a6ba14b13d84db08ce verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.272 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.272 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.272 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.272 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.273 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.273 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.273 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.273 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.276 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex-runid-001 ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:40.286 [virtual-181] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=true gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.289 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-not-hex-runid-001 verdict=FAIL draftId=DR-c202294fd2f486464e1eaf797d389b3c
+18:50:40.335 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:40.344 [virtual-184] INFO com.zl.d79.tool.adapter.CreateTicketDraftToolAdapter -- ticket-draft �˿���� draftId=DR-c202294fd2f486464e1eaf797d389b3c reused=false gate=NONE status=PENDING_APPROVAL Ͱ=499521�����Ĳ�����־��
+18:50:40.351 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=HAPPY run=WFS-f0c29e249cfa533bd2a28261ab36d459 verdict=PASS draftId=DR-c202294fd2f486464e1eaf797d389b3c
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.571 s -- in com.zl.d79.workflow.acceptance.HappyPathAcceptanceTest
+[INFO] Running com.zl.d79.workflow.acceptance.NoEvidenceAcceptanceTest
+18:50:40.400 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=NO_EVIDENCE run=WFS-e2f9ce24155a66a8744df5627008ce87 verdict=BLOCKED draftId=-
+18:50:40.444 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=NO_EVIDENCE run=WFS-dea405a15a8bc5d525e07e64d5856318 verdict=BLOCKED draftId=-
+18:50:40.487 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=NO_EVIDENCE run=WFS-e42e3402c2123584910cc762d437a2b3 verdict=BLOCKED draftId=-
+18:50:40.533 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=NO_EVIDENCE run=WFS-b72128ee67b0537db9628a255f20217b verdict=BLOCKED draftId=-
+18:50:40.572 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=NO_EVIDENCE run=WFS-95e314539932f6bc4504c574b78c5dc7 verdict=BLOCKED draftId=-
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.220 s -- in com.zl.d79.workflow.acceptance.NoEvidenceAcceptanceTest
+[INFO] Running com.zl.d79.workflow.acceptance.StageAcceptanceContractTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in com.zl.d79.workflow.acceptance.StageAcceptanceContractTest
+[INFO] Running com.zl.d79.workflow.acceptance.TimeoutAcceptanceTest
+18:50:40.724 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:43.736 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TIMEOUT run=WFS-5219bab812ed4206eaeab96dc6f2fe67 verdict=BLOCKED draftId=-
+18:50:43.773 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:43.931 [virtual-185] WARN com.zl.d79.tool.ToolInvokeService -- tool_port_late_completion traceId=011d864da52648dd9d8aa7389cffc6a0 tool=get_device_status attempt=1 note=���÷��Ѱ���ʱ���أ��˿�����˺�����ɣ�������δ֪̬��I6��
+18:50:46.788 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TIMEOUT run=WFS-da59ffc1d3f827225548f372531a900c verdict=BLOCKED draftId=-
+18:50:46.827 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:46.984 [virtual-188] WARN com.zl.d79.tool.ToolInvokeService -- tool_port_late_completion traceId=42a32a696c6b45c2b6a8598f21213c6f tool=get_device_status attempt=1 note=���÷��Ѱ���ʱ���أ��˿�����˺�����ɣ�������δ֪̬��I6��
+18:50:49.838 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TIMEOUT run=WFS-ffec7da087cebffd66eb5c15d54999c0 verdict=BLOCKED draftId=-
+18:50:49.879 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:50.037 [virtual-190] WARN com.zl.d79.tool.ToolInvokeService -- tool_port_late_completion traceId=af2d065feee94ccb9b4af1cc4870e41d tool=get_device_status attempt=1 note=���÷��Ѱ���ʱ���أ��˿�����˺�����ɣ�������δ֪̬��I6��
+18:50:52.894 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TIMEOUT run=WFS-57e3053e4661aef75a456628b9a9ec5b verdict=BLOCKED draftId=-
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 12.21 s -- in com.zl.d79.workflow.acceptance.TimeoutAcceptanceTest
+[INFO] Running com.zl.d79.workflow.acceptance.ToolFailureAcceptanceTest
+18:50:52.951 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:52.962 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-afefe364b4d0a593acb2eb0fea6603bc verdict=BLOCKED draftId=-
+18:50:53.005 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:53.014 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-4c998bd551fb5ae667305470737b9ff7 verdict=BLOCKED draftId=-
+18:50:53.050 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:53.057 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-ea6d961c60e3b11dea1cdfeca3d49049 verdict=BLOCKED draftId=-
+18:50:53.092 [virtual-192] WARN com.zl.d79.tool.ToolInvokeService -- tool_port_late_completion traceId=5cdfb9db465745c6a65dc18b9df1ec81 tool=get_device_status attempt=1 note=���÷��Ѱ���ʱ���أ��˿�����˺�����ɣ�������δ֪̬��I6��
+18:50:53.094 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:53.102 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-ccf0dcb27ad19bc320982aba346c50f7 verdict=BLOCKED draftId=-
+18:50:53.140 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:53.148 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-6e54f948d5e6d7b271fd8c5cbb9a1823 verdict=BLOCKED draftId=-
+18:50:53.187 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=stub-model��answerChars=25�����ñ��=[S1]������δ֪���=0
+18:50:53.195 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=TOOL_FAILURE run=WFS-45fe0a3545a24ad84ca5ff7e282dd187 verdict=BLOCKED draftId=-
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.300 s -- in com.zl.d79.workflow.acceptance.ToolFailureAcceptanceTest
+[INFO] Running com.zl.d79.workflow.acceptance.UnauthorizedAcceptanceTest
+18:50:53.245 [main] INFO com.zl.d79.tool.approval.TicketApprovalService -- ticket-approval �ݸ岻�ɼ� draftId=DR-00000000000000000000000000000000 tenant��ƥ��=false trace=trace-d79acc-un-4-s5
+18:50:53.245 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=UNAUTHORIZED run=WFS-2c93b055a5ccb103cf8579c9153e690c verdict=PASS draftId=-
+18:50:53.295 [main] INFO com.zl.d79.tool.approval.TicketApprovalService -- ticket-approval �ݸ岻�ɼ� draftId=DR-00000000000000000000000000000000 tenant��ƥ��=false trace=trace-d79acc-un-1-s5
+18:50:53.295 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=UNAUTHORIZED run=WFS-c9e1f6ef9e9f7a5711fbd49c5a3c6ad4 verdict=PASS draftId=-
+18:50:53.345 [main] INFO com.zl.d79.tool.approval.TicketApprovalService -- ticket-approval �ݸ岻�ɼ� draftId=DR-00000000000000000000000000000000 tenant��ƥ��=false trace=trace-d79acc-un-3-s5
+18:50:53.346 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=UNAUTHORIZED run=WFS-f47e3c5d24eecbc31a637251807b0ffc verdict=PASS draftId=-
+18:50:53.391 [main] INFO com.zl.d79.tool.approval.TicketApprovalService -- ticket-approval �ݸ岻�ɼ� draftId=DR-00000000000000000000000000000000 tenant��ƥ��=false trace=trace-d79acc-un-2-s5
+18:50:53.391 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=UNAUTHORIZED run=WFS-22f727e94c2890c5186b40a45689860b verdict=PASS draftId=-
+18:50:53.436 [main] INFO com.zl.d79.tool.approval.TicketApprovalService -- ticket-approval �ݸ岻�ɼ� draftId=DR-00000000000000000000000000000000 tenant��ƥ��=false trace=trace-d79acc-un-5-s5
+18:50:53.436 [main] INFO com.zl.d79.workflow.acceptance.WorkflowStageAcceptanceService -- D79ACC_RUN: scenario=UNAUTHORIZED run=WFS-431dfa2b293f9d9e0eaf3f9c7e575648 verdict=PASS draftId=-
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.241 s -- in com.zl.d79.workflow.acceptance.UnauthorizedAcceptanceTest
+[INFO] Running E2E �����������ͣ�ָ����˵��ˣ���׼�����ء��ظ���ԽȨ���������ۡ���̬������дǰ�ܾ�
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 6, Time elapsed: 0 s -- in E2E �����������ͣ�ָ����˵��ˣ���׼�����ء��ظ���ԽȨ���������ۡ���̬������дǰ�ܾ�
+[INFO] Running DL ������������㣺����״̬��ͼ��������ƾ��󡢶˵����оݼ�
+18:50:53.540 [main] WARN com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����װ��������δ�ɣ�code=AP_FLOW_RESUME_NOT_CONTINUED��kind=BLANK_CONTINUATION��writes=2�������޻ָ���������ԣ����������װ�����������
+18:50:53.542 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_ROLE_DENIED��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.120 s -- in DL ������������㣺����״̬��ͼ��������ƾ��󡢶˵����оݼ�
+[INFO] Running AF ��������¼�����������״̬����
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in AF ��������¼�����������״̬����
+[INFO] Running AB �������Ȩ�޵�Դ���ı��㸱���ü���
+18:50:53.572 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_NO_PAUSED_ROW��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.576 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_DRAFT_MISMATCH��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.618 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_STATE_NOT_PAUSED��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.619 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_STATE_NOT_PAUSED��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.637 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_TENANT_MISMATCH��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.639 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_ROLE_DENIED��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in AB �������Ȩ�޵�Դ���ı��㸱���ü���
+[INFO] Running AP ��������ж���բ��������Ӳ����
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in AP ��������ж���բ��������Ӳ����
+[INFO] Running FS �����������״̬�᣺��̬���¼�������բ�̳�������ö
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in FS �����������״̬�᣺��̬���¼�������բ�̳�������ö
+[INFO] Running DR ���R2 ���������㣺ǰ��ʱ�򡢻ָ��ɿ��ԡ������ˡ��˵����оݡ�����̨��
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in DR ���R2 ���������㣺ǰ��ʱ�򡢻ָ��ɿ��ԡ������ˡ��˵����оݡ�����̨��
+[INFO] Running R3 ����������������Ե������ٵ� CAS����̬�ų���˫�⻧�������޸��Ρ�̨�˶��ˡ����ȱ߽�
+[WARNING] Tests run: 7, Failures: 0, Errors: 0, Skipped: 7, Time elapsed: 0 s -- in R3 ����������������Ե������ٵ� CAS����̬�ų���˫�⻧�������޸��Ρ�̨�˶��ˡ����ȱ߽�
+[INFO] Running R2 ���ͬ�������̡�Ψһ������������ CAS����Լ���ղ��ա����������쳣�տ�����дǰ��
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0.001 s -- in R2 ���ͬ�������̡�Ψһ������������ CAS����Լ���ղ��ա����������쳣�տ�����дǰ��
+[INFO] Running AR ����ָ�����ͬ�������̡����졢��������ֹ
+18:50:53.804 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.805 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���������ҵ�᲻�������ɷ���code=RS_REJECT_TENANT_MISMATCH��taskKey=ART-b5a91bbb2ccb0f354c9cee3142715c42
+18:50:53.808 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.813 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.815 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.815 [main] INFO com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ�����������=1 �տڳɹ�=1������Ϊ��λ����ʧ�ܣ�ת�˹���
+18:50:53.820 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.821 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.823 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.824 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=FAILED������=RUNTIME_FAILURE������=1/3��ԭ����=RS_EX_RUNTIMEEXCEPTION��������ʵ���ع���
+18:50:53.826 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.826 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ�������ȱʧ����ƾ���ƽ���code=RS_TASK_MISSING��taskKey=ART-4ef42e9ecb80e4fdcd85217a68e719f7
+18:50:53.828 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.828 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=FAILED������=BLANK_CONTINUATION������=1/3��ԭ����=AP_FLOW_RESUME_NOT_CONTINUED��������ʵ���ع���
+18:50:53.835 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.841 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.842 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.844 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_IDEMPOTENT_REPLAY��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=SUCCESS
+18:50:53.845 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.848 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.848 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=FAILED������=RUNTIME_FAILURE������=1/2��ԭ����=RS_EX_RUNTIMEEXCEPTION��������ʵ���ع���
+18:50:53.848 [main] INFO com.zl.d79.workflow.resume.AssociationAxisExecutor -- ������������̬�����ݵ��ط��տڣ�δ�����ڶ����ƽ���resume=WFS-80f2daa0e988d84ecd600c6f68eeeafd��state=SUCCEEDED��
+18:50:53.848 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=TERMINAL������=RUNTIME_FAILURE������=2/2��ԭ����=RS_EX_RUNTIMEEXCEPTION��������ʵ���ع���
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in AR ����ָ�����ͬ�������̡����졢��������ֹ
+[INFO] Running AS ���������飨��д������׼�����ػָ���������������������
+18:50:53.858 [main] INFO com.zl.d79.workflow.resume.AssociationAxisExecutor -- ������������̬�����ݵ��ط��տڣ�δ�����ڶ����ƽ���resume=WFS-6c732905228c31be9376f880d2b95f99��state=SUCCEEDED��
+18:50:53.868 [main] WARN com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����װ��������δ�ɣ�code=AP_FLOW_RESUME_NOT_CONTINUED��kind=BLANK_CONTINUATION��writes=2�������޻ָ���������ԣ����������װ�����������
+18:50:53.869 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- �������δ���ڲ�բ��ǰ�þܾ���������д����decision �Ƿ��������� APPROVED/REJECTED��ʵ��=ͬ�⣩
+18:50:53.869 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ����ǰ��У�����أ�������д��code=AP_FLOW_PREFLIGHT_ARGS��paused=WFS-cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd, viewCode=δ�������բ�ȣ�
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in AS ���������飨��д������׼�����ػָ���������������������
+[INFO] Running RF ���ͬ������ UnexpectedRollbackException �տڣ��طţ��ڲ�λ�ƣ��������ޣ�
+18:50:53.885 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ͬ������ײ uk �տ�Ϊ�ݵ��طţ���������д����winnerApproval=AP-a3a3a3a3a3a3a3a3a3a3a3a3��ע���쳣=UnexpectedRollbackException
+18:50:53.887 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ͬ������ײ uk �տ�Ϊ�ݵ��طţ���������д����winnerApproval=AP-a3a3a3a3a3a3a3a3a3a3a3a3��ע���쳣=UnexpectedRollbackException
+18:50:53.888 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ͬ������ײ uk �տ�Ϊ�ڲ�λ���ж�����������д����code=AP_FLOW_NOT_EFFECTIVE
+18:50:53.890 [main] WARN com.zl.d79.workflow.resume.ApprovalResumeOutbox -- �ָ����� outbox ��ֱͨģʽװ�䣨������ڣ�������������д��ԭ�ӣ��������ڵ�Ԫ�ۻ򽵼�װ�䣬����������
+18:50:53.893 [main] INFO com.zl.d79.workflow.approval.ApprovalSuspensionService -- ͬ������ײ uk �տ�Ϊ����λ�ƣ���������д����draft ��λ=APPROVED�������Ѷ��壩
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in RF ���ͬ������ UnexpectedRollbackException �տڣ��طţ��ڲ�λ�ƣ��������ޣ�
+[INFO] Running WF-2���ڵ���Լ����Ҫ����Ȩ�����㣨S84�CS92��9 ����
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in WF-2���ڵ���Լ����Ҫ����Ȩ�����㣨S84�CS92��9 ����
+[INFO] Running EV ���װ�ص�Դ��strict ��������У��������
+18:50:53.962 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:53.978 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:53.992 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.014 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.031 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.043 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.056 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.067 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.078 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.090 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.115 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.123 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.215 s -- in EV ���װ�ص�Դ��strict ��������У��������
+[INFO] Running ED ������ݼ��������ֽ�������㡢�ض������ζ���
+18:50:54.133 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.091 s -- in ED ������ݼ��������ֽ�������㡢�ض������ζ���
+[INFO] Running EB ��������������������̬������CAS ��д�����±�
+[WARNING] Tests run: 9, Failures: 0, Errors: 0, Skipped: 9, Time elapsed: 0 s -- in EB ��������������������̬������CAS ��д�����±�
+[INFO] Running EP ����������ܡ�����ֱ���������֤
+18:50:54.232 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.248 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.258 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.265 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.273 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.281 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.290 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.298 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.307 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.318 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.327 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.336 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.346 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.356 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.367 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.376 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.383 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.391 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.402 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.411 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.418 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.423 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.431 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.441 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.450 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.458 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+18:50:54.466 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[INFO] Tests run: 20, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.245 s -- in EP ����������ܡ�����ֱ���������֤
+[INFO] Running ES �����ڶ�Ȩ�����㸴���ж���Խ��Ķ�բ
+18:50:54.561 [main] INFO com.zl.d79.knowledge.KnowledgeCorpus -- �豸����֪ʶ���ϼ�����ɣ��ĵ���=3��Ƭ����=8
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.630 s -- in ES �����ڶ�Ȩ�����㸴���ж���Խ��Ķ�բ
+[INFO] Running EX ����������ս�����������������У
+EX ���������̣�workflow-record-structure.md bytes=9177 lines=103
+EX ���������̣�recovery-demonstration.md bytes=5590 lines=60
+EX ���������̣�migration-config.md bytes=5684 lines=50
+EX-04 workflow-record-structure.md �ֽ�=9177 ����=104
+EX-04 recovery-demonstration.md �ֽ�=5590 ����=61
+EX-04 migration-config.md �ֽ�=5684 ����=51
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in EX ����������ս�����������������У
+[INFO] Running ER ���ִ�м�¼����ۺϡ���ֵ�ж����븺��բ
+[INFO] Tests run: 26, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in ER ���ִ�м�¼����ۺϡ���ֵ�ж����븺��բ
+[INFO] Running EB �����������⣺������ɨ��������д���ظ�������仯
+[WARNING] Tests run: 11, Failures: 0, Errors: 0, Skipped: 11, Time elapsed: 0.001 s -- in EB �����������⣺������ɨ��������д���ظ�������仯
+[INFO] Running ES ������������֡��ǳ¾���д��ȱ�ݲ�����
+18:50:55.218 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=0���ط�=0����λ=1������=0
+18:50:55.219 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=0���ط�=1����λ=0������=0
+18:50:55.223 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=0���ط�=0����λ=1������=0
+18:50:55.230 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=0���տ�=0���ط�=0����λ=0������=0
+18:50:55.231 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=0���ط�=0����λ=1������=0
+18:50:55.233 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=0���ط�=0����λ=0������=1
+18:50:55.235 [main] INFO com.zl.d79.workflow.execution.ExecutionRecoveryService -- ִ�м�¼�ָ���ɣ��⻧��������=1���¾�Ͱ=1���տ�=1���ط�=0����λ=0������=0
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.021 s -- in ES ������������֡��ǳ¾���д��ȱ�ݲ�����
+[INFO] Running EG ������±�����ڶ��ס��Ҷ�ȱ����������ֵ��Դ
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.090 s -- in EG ������±�����ڶ��ס��Ҷ�ȱ����������ֵ��Դ
+[INFO] Running CL ���������̨�˵�����բ���ݵ���˫��ͬ�о�
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.042 s -- in CL ���������̨�˵�����բ���ݵ���˫��ͬ�о�
+[INFO] Running FS ���FailureSource ��Դ�����պϣ�18 ö�����ص�ȫ���ǣ�
+[INFO] Tests run: 27, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.025 s -- in FS ���FailureSource ��Դ�����պϣ�18 ö�����ص�ȫ���ǣ�
+[INFO] Running FI �������ע���µ�����������������������ֹ����
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in FI �������ע���µ�����������������������ֹ����
+[INFO] Running LG ���LoopGuard ���Ͻ硢����բ���ʶ��̬
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.016 s -- in LG ���LoopGuard ���Ͻ硢����բ���ʶ��̬
+[INFO] Running RB ���two_workflow_recovery ��������װ�䡢������ˡ�Ψһ���ݵ���о�����
+[WARNING] Tests run: 6, Failures: 0, Errors: 0, Skipped: 6, Time elapsed: 0 s -- in RB ���two_workflow_recovery ��������װ�䡢������ˡ�Ψһ���ݵ���о�����
+[INFO] Running DL ������Ϸ�֧ͼ��ָ����Ա����ж������������
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in DL ������Ϸ�֧ͼ��ָ����Ա����ж������������
+[INFO] Running RP ���RecoveryPolicy �ж�����ȫ���պ�
+[INFO] Tests run: 32, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.030 s -- in RP ���RecoveryPolicy �ж�����ȫ���պ�
+[INFO] Running RS ����ָ���ṹ���������տڡ�����ö������ö��������Ӧ��й©
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.071 s -- in RS ����ָ���ṹ���������տڡ�����ö������ö��������Ӧ��й©
+[INFO] Running ML-B ���two_mainline_step ��⣺װ�䡢д��ͬ�Ρ�Ψһ�����п����Ĺ컥������������
+[WARNING] Tests run: 10, Failures: 0, Errors: 0, Skipped: 10, Time elapsed: 0 s -- in ML-B ���two_mainline_step ��⣺װ�䡢д��ͬ�Ρ�Ψһ�����п����Ĺ컥������������
+[INFO] Running ML-2/3/4/5 ��������������
+18:50:55.585 [main] WARN com.zl.d79.rag.service.GenerationService -- RAG ����ʧ�ܣ�type=java.lang.IllegalStateException,messageChars=24,messageDigest=sha256:bddfc6b6,secretHits=0
+18:50:55.645 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_AUTH_AUTHORITY_ABSENT: run=WFS-eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee δװ�� AccessGuard������� owner ������С������ͼ���������Ѽ�Ȩ��
+18:50:55.646 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:55.843 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:55.898 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:55.960 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.044 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.044 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.047 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_SKIP: run=WFS-not-hex ���� WFS ��̬��״̬�᱾��������̨���᲻��Ӱ�죩
+18:50:56.098 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.171 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+[INFO] Tests run: 19, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.622 s -- in ML-2/3/4/5 ��������������
+[INFO] Running ML-D ȷ���� �� ML-S ������
+18:50:56.200 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.204 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.234 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.237 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.262 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.287 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.291 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=1 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.291 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=2 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.291 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=3 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.292 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=4 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.292 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=5 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.292 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.292 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=6 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.293 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_LEDGER_BEST_EFFORT: run=WFS-e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5e5 seq=7 ����ʧ�ܣ�����=IllegalStateException����ҵ����۲���
+18:50:56.313 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.373 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.399 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.422 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.444 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=AUTHZ CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=CLASSIFY CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=CONTEXT_LOAD CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=RETRIEVE CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=RISK_GATE CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.446 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.446 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_CAS_LOST: run=WFS-29292929292929292929292929292929 node=EMIT CAS �и���D65 DEC-06 �����Կھ���
+18:50:56.448 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- ML_STATE_AXIS_BEST_EFFORT: run=WFS-29292929292929292929292929292929 node=AUDIT ����ʧ�ܣ�����=IllegalArgumentException����ҵ����۲���
+18:50:56.468 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.510 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=15�����ñ��=[S1]������δ֪���=0
+18:50:56.531 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=15�����ñ��=[S1]������δ֪���=0
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.356 s -- in ML-D ȷ���� �� ML-S ������
+[INFO] Running ML-10 ������ڸĽӱ���
+18:50:56.582 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-73b55c23b64946e2a52cbe8981258762��traceRunId=WFS-73b55c23b64946e2a52cbe8981258762��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+18:50:56.628 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-4fd47e4834c640788ecd3635f9577971��traceRunId=WFS-4fd47e4834c640788ecd3635f9577971��sessionId=two-fixture-session��scene=equipment_customer_service������=6�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=ANSWERED��mode=mock��mocked=true����ѡ״̬=CANDIDATE��ģ�͵���=1����������=0
+18:50:56.647 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.649 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-579db1640e3c4187810048f665d01c40��traceRunId=WFS-579db1640e3c4187810048f665d01c40��sessionId=two-fixture-session��scene=equipment_customer_service������=7�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=ANSWERED��mode=rag��mocked=false����ѡ״̬=CANDIDATE��ģ�͵���=1����������=1
+18:50:56.677 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.681 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-5ed4f854a14744869c38549df94b2700��traceRunId=WFS-5ed4f854a14744869c38549df94b2700��sessionId=two-fixture-session��scene=equipment_customer_service������=7�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=ANSWERED��mode=rag��mocked=false����ѡ״̬=CANDIDATE��ģ�͵���=1����������=1
+18:50:56.699 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.745 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.748 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-50390013b9f94a5e983c575c2fa4c4af��traceRunId=WFS-50390013b9f94a5e983c575c2fa4c4af��sessionId=two-fixture-session��scene=equipment_customer_service������=7�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=ANSWERED��mode=rag��mocked=false����ѡ״̬=CANDIDATE��ģ�͵���=1����������=1
+18:50:56.748 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.750 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-653b97319ffc49d8aa0ad5942ccb95a4��traceRunId=WFS-653b97319ffc49d8aa0ad5942ccb95a4��sessionId=two-fixture-session��scene=equipment_customer_service������=7�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=ANSWERED��mode=rag��mocked=false����ѡ״̬=CANDIDATE��ģ�͵���=1����������=1
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.215 s -- in ML-10 ������ڸĽӱ���
+[INFO] Running ML-7 �����ڶ������ˡ��㷴����ϡ�������ա�������������
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.151 s -- in ML-7 �����ڶ������ˡ��㷴����ϡ�������ա�������������
+[INFO] Running ML-9 ��������״��д��բ��
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.019 s -- in ML-9 ��������״��д��բ��
+[INFO] Running ML-12 ���������ȱϯʱ�Ľ������ƣ���װ�䡢���Ѽǡ��˲���
+18:50:56.948 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N5 ���յ����鲻���ã�������δ���ã�app.tool.enabled=false����������·�������ߵ���
+18:50:56.948 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.948 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N8 �ļ�̨��δװ�䣨app.tool.enabled=false�������ֽ��в�����״̬�����ۣ�run=WFS-a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1
+18:50:56.971 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.974 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N5 ���յ����鲻���ã�������δ���ã�app.tool.enabled=false����������·�������ߵ���
+18:50:56.974 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.974 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N8 �ļ�̨��δװ�䣨app.tool.enabled=false�������ֽ��в�����״̬�����ۣ�run=WFS-c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3
+18:50:56.993 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N5 ���յ����鲻���ã�������δ���ã�app.tool.enabled=false����������·�������ߵ���
+18:50:56.993 [main] INFO com.zl.d79.rag.service.GenerationService -- RAG ������ɣ�model=qwen-plus��answerChars=29�����ñ��=[S1]������δ֪���=0
+18:50:56.993 [main] WARN com.zl.d79.workflow.mainline.WorkflowMainline -- N8 �ļ�̨��δװ�䣨app.tool.enabled=false�������ֽ��в�����״̬�����ۣ�run=WFS-d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4d4
+[INFO] Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.070 s -- in ML-12 ���������ȱϯʱ�Ľ������ƣ���װ�䡢���Ѽǡ��˲���
+[INFO] Running ML-8 �������� 9 ֵ�ɴ��ԡ��þ������ɡ��뼯������������
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in ML-8 �������� 9 ֵ�ɴ��ԡ��þ������ɡ��뼯������������
+[INFO] Running ML-1 ������װ��ṹ
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in ML-1 ������װ��ṹ
+[INFO] Running ML-11 ����� 9 öֻ�����ߵ����������˿�����
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.044 s -- in ML-11 ����� 9 öֻ�����ߵ����������˿�����
+[INFO] Running WF-3b����ö״̬ö�ٵķ��ӳ����Ȩ��ͬԴ��S102�CS104��3 ����
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in WF-3b����ö״̬ö�ٵķ��ӳ����Ȩ��ͬԴ��S102�CS104��3 ����
+[INFO] Running OB ������ɹ۲��棺��������������ˡ��о������������� uk ����
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0 s -- in OB ������ɹ۲��棺��������������ˡ��о������������� uk ����
+[INFO] Running OA ��������᣺��̬�ж�������պ��뷴���Լ�
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.210 s -- in OA ��������᣺��̬�ж�������պ��뷴���Լ�
+[INFO] Running OT ������������������run �󶨡������Ͻ���ʮ���ж�
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in OT ������������������run �󶨡������Ͻ���ʮ���ж�
+[INFO] Running OD �켣���뵱���������ɹ۲��������¼�״̬�켣����ȫ�������
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in OD �켣���뵱���������ɹ۲��������¼�״̬�켣����ȫ�������
+[INFO] Running OH ��ʵ HTTP ���ڣ�����������־�������� TraceId ����
+18:50:57.732 [main] INFO org.hibernate.validator.internal.util.Version -- HV000001: Hibernate Validator 8.0.3.Final
+18:51:00.019 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.019 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.024 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 5 ms
+18:51:00.213 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"e591b5377db74c02b9c8f1180b330ec2","requestId":"e591b5377db74c02b9c8f1180b330ec2","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.214 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"e591b5377db74c02b9c8f1180b330ec2","requestId":"e591b5377db74c02b9c8f1180b330ec2","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":121,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.232 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.232 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.232 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.234 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"c8c83eaf809b4f3d9abd3ab7135e4232","requestId":"c8c83eaf809b4f3d9abd3ab7135e4232","method":"GET","uri":"/api/v1/oh/ping","query":"access_token=*****&userPasswd=*****&deviceId=DEV-1482","clientIp":"127.0.0.1","headers":{},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.235 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"c8c83eaf809b4f3d9abd3ab7135e4232","requestId":"c8c83eaf809b4f3d9abd3ab7135e4232","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":0,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.250 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.250 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.250 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.252 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","requestId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"a1b2c3d4e5f60718293a4b5c6d7e8f90"},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.252 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","requestId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":0,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.274 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","requestId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","X-Trace-Id":"a1b2c3d4e5f60718293a4b5c6d7e8f90","Content-Length":"17"},"requestBody":{"contentType":"application/json","size":17,"body":"{\"note\":\"second\"}","truncated":false}}
+18:51:00.274 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","requestId":"a1b2c3d4e5f60718293a4b5c6d7e8f90","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":20,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":7,"body":"<unparseable body, length=7>","truncated":false}}
+18:51:00.288 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.289 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.289 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.290 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for GET /error
+18:51:00.294 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint GET /error.
+18:51:00.296 [main] WARN org.springframework.web.servlet.PageNotFound -- No mapping for GET /favicon.ico
+18:51:00.296 [main] WARN org.springframework.web.servlet.PageNotFound -- No endpoint GET /favicon.ico.
+18:51:00.316 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.316 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.316 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.318 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"2c3f6714697644d2a0395d1c1b6f4c98","requestId":"2c3f6714697644d2a0395d1c1b6f4c98","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Obs-Note":"visible-note-value","Content-Type":"text/plain"},"requestBody":{"contentType":"text/plain","size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.318 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"2c3f6714697644d2a0395d1c1b6f4c98","requestId":"2c3f6714697644d2a0395d1c1b6f4c98","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":9,"body":"<unparseable body, length=9>","truncated":false}}
+18:51:00.335 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.335 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.335 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.338 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"add28a88c27341d7804b90fde2afa54c","requestId":"add28a88c27341d7804b90fde2afa54c","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","Cookie":"*****","apikey":"*****","api-key":"*****","password":"*****","token":"*****","access-token":"*****","Content-Length":"13"},"requestBody":{"contentType":"application/json","size":13,"body":"{\"note\":\"ok\"}","truncated":false}}
+18:51:00.338 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"add28a88c27341d7804b90fde2afa54c","requestId":"add28a88c27341d7804b90fde2afa54c","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":7,"body":"<unparseable body, length=7>","truncated":false}}
+18:51:00.356 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.357 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.357 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.359 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"a354e299eca64de68b9e3e013ef5de5f","requestId":"a354e299eca64de68b9e3e013ef5de5f","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Content-Length":"158"},"requestBody":{"contentType":"application/json","size":158,"body":"{\"api_key\":\"*****\",\"AccessToken\":\"*****\",\"user_password\":\"*****\",\"symptom\":\"leak-check\"}","truncated":false}}
+18:51:00.359 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"a354e299eca64de68b9e3e013ef5de5f","requestId":"a354e299eca64de68b9e3e013ef5de5f","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.375 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.375 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.375 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.376 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"dfdb940acda348a0a414744168db4afc","requestId":"dfdb940acda348a0a414744168db4afc","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"32-char-but-has space and\ttab"},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.377 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"dfdb940acda348a0a414744168db4afc","requestId":"dfdb940acda348a0a414744168db4afc","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.378 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"3c5590a6682c46628e90bda7e2ee72ad","requestId":"3c5590a6682c46628e90bda7e2ee72ad","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.378 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"3c5590a6682c46628e90bda7e2ee72ad","requestId":"3c5590a6682c46628e90bda7e2ee72ad","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":0,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.380 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"f0b88345810a491fbc7e1ccf71bc172e","requestId":"f0b88345810a491fbc7e1ccf71bc172e","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"  "},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.381 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"f0b88345810a491fbc7e1ccf71bc172e","requestId":"f0b88345810a491fbc7e1ccf71bc172e","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.382 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"3cbcfbf2eb3943d0ae2e74ea9c07d7ee","requestId":"3cbcfbf2eb3943d0ae2e74ea9c07d7ee","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"<script>alert(1)</script>"},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.382 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"3cbcfbf2eb3943d0ae2e74ea9c07d7ee","requestId":"3cbcfbf2eb3943d0ae2e74ea9c07d7ee","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":0,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.383 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"2b72e73b36db4318b0df804ddc935cc3","requestId":"2b72e73b36db4318b0df804ddc935cc3","method":"GET","uri":"/api/v1/oh/ping","query":null,"clientIp":"127.0.0.1","headers":{"X-Request-Id":"���Ĺ�����"},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.384 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"2b72e73b36db4318b0df804ddc935cc3","requestId":"2b72e73b36db4318b0df804ddc935cc3","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":0,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.401 [main] INFO org.springframework.mock.web.MockServletContext -- Initializing Spring TestDispatcherServlet ''
+18:51:00.402 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Initializing Servlet ''
+18:51:00.402 [main] INFO org.springframework.test.web.servlet.TestDispatcherServlet -- Completed initialization in 0 ms
+18:51:00.404 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"65340b7d5c894a5b942d44df6bc95d86","requestId":"65340b7d5c894a5b942d44df6bc95d86","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Authorization":"*****","X-Api-Key":"*****","cookie":"*****","password":"*****","Content-Length":"180"},"requestBody":{"contentType":"application/json","size":180,"body":"{\"password\":\"*****\",\"access_token\":\"*****\",\"message\":\"*****\",\"deviceId\":\"DEV-R1-07\",\"tenantId\":\"T-R1-visible\"}","truncated":false}}
+18:51:00.404 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"65340b7d5c894a5b942d44df6bc95d86","requestId":"65340b7d5c894a5b942d44df6bc95d86","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":8,"body":"<unparseable body, length=8>","truncated":false}}
+18:51:00.406 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"b9e374a5d5d1417fbfd0468195b4e985","requestId":"b9e374a5d5d1417fbfd0468195b4e985","method":"POST","uri":"/api/v1/oh/echo","query":null,"clientIp":"127.0.0.1","headers":{"Content-Type":"application/json","Content-Length":"2459"},"requestBody":{"contentType":"application/json","size":2459,"body":"{\"blob\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz...<truncated,originLength=2459>","truncated":true}}
+18:51:00.406 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"b9e374a5d5d1417fbfd0468195b4e985","requestId":"b9e374a5d5d1417fbfd0468195b4e985","method":"POST","uri":"/api/v1/oh/echo","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":9,"body":"<unparseable body, length=9>","truncated":false}}
+18:51:00.408 [main] INFO ACCESS_LOG -- {"event":"HTTP_REQUEST","traceId":"39300db4e7794c0fb1d3a6f4d66f109e","requestId":"39300db4e7794c0fb1d3a6f4d66f109e","method":"GET","uri":"/api/v1/oh/ping","query":"tenantId=T-R1-visible&deviceId=DEV-R1-07","clientIp":"127.0.0.1","headers":{},"requestBody":{"contentType":null,"size":0,"body":null,"skipReason":"empty body or input stream never read by framework"}}
+18:51:00.408 [main] INFO ACCESS_LOG -- {"event":"HTTP_RESPONSE","traceId":"39300db4e7794c0fb1d3a6f4d66f109e","requestId":"39300db4e7794c0fb1d3a6f4d66f109e","method":"GET","uri":"/api/v1/oh/ping","httpStatus":200,"elapsedMs":1,"responseBody":{"contentType":"text/plain;charset=ISO-8859-1","size":9,"body":"<unparseable body, length=9>","truncated":false}}
+[OH-09] log-masking-report.md bytes=7525 lines=80 ֡A��=2 �����=7 sensitiveHeaders=11
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 3.004 s -- in OH ��ʵ HTTP ���ڣ�����������־�������� TraceId ����
+[INFO] Running OM ��־������ͷ��Query�����ģ��ضϣ����л����ڲ���Ϊ
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in OM ��־������ͷ��Query�����ģ��ضϣ����л����ڲ���Ϊ
+[INFO] Running RI �����ʵ���н��롢���⻧������۲�˵��� HTTP ��
+[WARNING] Tests run: 13, Failures: 0, Errors: 0, Skipped: 13, Time elapsed: 0 s -- in RI �����ʵ���н��롢���⻧������۲�˵��� HTTP ��
+[INFO] Running OS ����ɹ۲��밲ȫ��ṹբ
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.041 s -- in OS ����ɹ۲��밲ȫ��ṹբ
+[INFO] Running FR ����ع�ط������ֵȼ�
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.083 s -- in FR ����ع�ط������ֵȼ�
+[INFO] Running IK ����ݵȼ�������
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.068 s -- in IK ����ݵȼ�������
+[INFO] Running RC ����ɻָ��ڵ�Ŀ¼����
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in RC ����ɻָ��ڵ�Ŀ¼����
+[INFO] Running RB �������ݵȻع飺uk ���ء��طŷ��㡢��ʵ����ͬ��
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0.001 s -- in RB �������ݵȻع飺uk ���ء��طŷ��㡢��ʵ����ͬ��
+[INFO] Running RD ���������������������
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.132 s -- in RD ���������������������
+[INFO] Running RS ����ع��ṹբ
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.113 s -- in RS ����ع��ṹբ
+[INFO] Running RR ��������ָ����ظ��¼����ⳬʱ��������д�������ظ���Ӧ���⻧��ɨ��
+18:51:00.909 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=FAILED������=RUNTIME_FAILURE������=1/3��ԭ����=RS_DB_TIMEOUT��������ʵ���ع���
+18:51:00.910 [main] INFO com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ�����������=1 �տڳɹ�=1������Ϊ��λ����ʧ�ܣ�ת�˹���
+18:51:00.913 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- ��������ɨ�谴�⻧�����������⻧=two-fixture-d79-r1-rr-a �������⻧��=1��δ���졢δ��̬��
+18:51:00.913 [main] INFO com.zl.d79.workflow.resume.ResumeDispatcher -- �⻧�ڻָ��ɷ�����ѡ=2 �տڳɹ�=1 ���⻧����=1
+18:51:00.913 [main] INFO com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ�����������=1 �տڳɹ�=1������Ϊ��λ����ʧ�ܣ�ת�˹���
+18:51:00.915 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=FAILED������=RUNTIME_FAILURE������=1/2��ԭ����=RS_ATTEMPT_ONE��������ʵ���ع���
+18:51:00.915 [main] WARN com.zl.d79.workflow.resume.ResumeDispatcher -- �ָ���ҵ�տڣ�̬=TERMINAL������=RUNTIME_FAILURE������=2/2��ԭ����=RS_ATTEMPT_CAP��������ʵ���ع���
+18:51:00.916 [main] INFO com.zl.d79.workflow.resume.ResumeDispatcher -- �⻧�ڻָ��ɷ�����ѡ=1 �տڳɹ�=1 ���⻧����=0
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in RR ��������ָ����ظ��¼����ⳬʱ��������д�������ظ���Ӧ���⻧��ɨ��
+[INFO] Running RE-B ��������⣺�ɷ���װ�䡢��ڳ��С��ж����������������
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0 s -- in RE-B ��������⣺�ɷ���װ�䡢��ڳ��С��ж����������������
+[INFO] Running RE-1..6 ����ɷ�����
+18:51:00.937 [main] ERROR com.zl.d79.workflow.route.entry.RouteEntryDispatcher -- ·���ж�̨��д��ʧ�ܣ����۲��䡢�����Ӧ�𣩣�traceId=two-fixture-trace-S03���쳣����=java.lang.IllegalStateException
+18:51:00.961 [main] WARN com.zl.d79.workflow.route.entry.RouteEntryDispatcher -- ·���ѷ��е���֧�޵Ǽ�ִ����ڣ�������÷���·��branch=KNOWLEDGE_QA��traceId=two-fixture-trace-absent
+18:51:00.964 [main] ERROR com.zl.d79.workflow.route.entry.RouteEntryDispatcher -- ��ִ֧������쳣�����ܿس����տڣ�branch=KNOWLEDGE_QA��traceId=two-fixture-trace-S03���쳣����=java.lang.IllegalStateException
+[INFO] Tests run: 31, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.051 s -- in RE-1..6 ����ɷ�����
+[INFO] Running RE-I ����������Դ
+18:51:00.981 [main] WARN com.zl.d79.workflow.route.entry.RouteEntryDispatcher -- ·���ѷ��е���֧�޵Ǽ�ִ����ڣ�������÷���·��branch=KNOWLEDGE_QA��traceId=two-fixture-trace-w1
+18:51:00.981 [main] WARN com.zl.d79.workflow.route.entry.RouteEntryDispatcher -- ·���ѷ��е���֧�޵Ǽ�ִ����ڣ�������÷���·��branch=KNOWLEDGE_QA��traceId=two-fixture-trace-w2
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.010 s -- in RE-I ����������Դ
+[INFO] Running RE-E ��ʵ��ڼ���
+18:51:01.036 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-af4487a260224cf28df0a2b95acd2b06��traceRunId=WFS-af4487a260224cf28df0a2b95acd2b06��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+18:51:01.095 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-6d6c43a9fb26454b9fd575ded5278330��sessionId=two-fixture-e2��branch=KNOWLEDGE_QA��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.119 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-c6440a78b2324b86a2d707ed0d27c487��traceRunId=WFS-c6440a78b2324b86a2d707ed0d27c487��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+18:51:01.144 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-1a8084c52d3d434eb5b2b336d53099ba��sessionId=two-fixture-e3a��branch=TICKET_QUERY��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.144 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-cff61dbbc86243aaa3c0791171489432��sessionId=two-fixture-e3b��branch=TICKET_DRAFT��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.167 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-7f5d41449fe3417d9500c1f1181f56d0��sessionId=two-fixture-e14b��branch=KNOWLEDGE_QA��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.224 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-63b5821442894401916f2766eede3063��sessionId=two-fixture-e13c��branch=KNOWLEDGE_QA��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.245 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸��ڰ�·�ɽ����ɷ���traceId=WFS-29e34285d6dd4f9f8ae79de0427b28cc��sessionId=two-fixture-e12��branch=KNOWLEDGE_QA��confidence=HIGH��ִ������ô���=1��ͶӰ�ַ���=20
+18:51:01.249 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-390287ab53d041bc91e8f0f771defe11��traceRunId=WFS-390287ab53d041bc91e8f0f771defe11��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+18:51:01.278 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-9e08be94e89c4d3e9d5ec46b9453891f��traceRunId=WFS-9e08be94e89c4d3e9d5ec46b9453891f��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+18:51:01.301 [main] INFO com.zl.d79.equipment.EquipmentChatService -- �豸�Ի���ɣ�runId=WFS-de9f2e237f96473bb8ff50ab55ff25b5��traceRunId=WFS-de9f2e237f96473bb8ff50ab55ff25b5��sessionId=two-fixture-session��scene=equipment_customer_service������=5�����=[INPUT_VALIDATE, INTENT_CLASSIFY, EVIDENCE_RETRIEVAL, ANSWER_GENERATION, GOVERNANCE]��outcome=CLARIFICATION_REQUIRED��mode=rules��mocked=true����ѡ״̬=NEEDS_CLARIFICATION��ģ�͵���=0����������=0
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.317 s -- in RE-E ��ʵ��ڼ���
+[INFO] Running RE-S R2 ����բ
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in RE-S R2 ����բ
+[INFO] Running RT-2 �����ͼ����·�ɣ���֧���þ����ɷ���Ԫ����������
+[INFO] Tests run: 25, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in RT-2 �����ͼ����·�ɣ���֧���þ����ɷ���Ԫ����������
+[INFO] Running RT-B ���two_route_decision ��������װ�䡢ֻ���ձ����� 10 ö��������·����д����֤
+[WARNING] Tests run: 10, Failures: 0, Errors: 0, Skipped: 10, Time elapsed: 0 s -- in RT-B ���two_route_decision ��������װ�䡢ֻ���ձ����� 10 ö��������·����д����֤
+[INFO] Running RT-5 ����з�ȷ���ԣ��ظ�ȫ�ȡ��������ݡ�������ʱ�Ӳ������з�
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.028 s -- in RT-5 ����з�ȷ���ԣ��ظ�ȫ�ȡ��������ݡ�������ʱ�Ӳ������з�
+[INFO] Running RT-7 ��������������������桢DDL д����״����������һ��
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.039 s -- in RT-7 ��������������������桢DDL д����״����������һ��
+[INFO] Running RT-3 ��������ţ����ɷ��������ڲᡢ��Ȩ��������
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in RT-3 ��������ţ����ɷ��������ڲᡢ��Ȩ��������
+[INFO] Running RT-M �����Ŀ¼��������̨�ˣ�״̬������ͬ����ˣ���ڶ���˵��
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.037 s -- in RT-M �����Ŀ¼��������̨�ˣ�״̬������ͬ����ˣ���ڶ���˵��
+[INFO] Running RT-6 ���������嵥���������㡢�����ڲᡢ���岻������ȡһ
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.024 s -- in RT-6 ���������嵥���������㡢�����ڲᡢ���岻������ȡһ
+[INFO] Running RT-1 ���·�ɲ�ṹ����֧��ա���ֵ��ê����Դ���󶨶�������߲�����
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.054 s -- in RT-1 ���·�ɲ�ṹ����֧��ա���ֵ��ê����Դ���󶨶�������߲�����
+[INFO] Running RT-4 ���δ��Ȩ���أ��嵵բ���Թ���ִ�����㴥�������������Ⱥ�̶�
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in RT-4 ���δ��Ȩ���أ��嵵բ���Թ���ִ�����㴥�������������Ⱥ�̶�
+[INFO] Running WF-B ���two_workflow_run ��⣺װ�䡢д�롢ҵ����ض���Ψһ������������
+[WARNING] Tests run: 5, Failures: 0, Errors: 0, Skipped: 5, Time elapsed: 0 s -- in WF-B ���two_workflow_run ��⣺װ�䡢д�롢ҵ����ض���Ψһ������������
+[INFO] Running WF-4���켣ӳ�����ֻ׷�Ӽ����뱾���������Լ죨S105�CS110��6 ����
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in WF-4���켣ӳ�����ֻ׷�Ӽ����뱾���������Լ죨S105�CS110��6 ����
+[INFO] Running SM-B ���two_workflow_state ��⣺װ�䡢CAS �沢�����ظ��¼����п�����������
+[WARNING] Tests run: 8, Failures: 0, Errors: 0, Skipped: 8, Time elapsed: 0 s -- in SM-B ���two_workflow_state ��⣺װ�䡢CAS �沢�����ظ��¼����п�����������
+[INFO] Running SM-4 ���WS- �¼�����̬����У�����ڴ���ظ��¼�����
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in SM-4 ���WS- �¼�����̬����У�����ڴ���ظ��¼�����
+[INFO] Running SM-6 ���������������ժҪ����բ�뱾��������
+[INFO] Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in SM-6 ���������������ժҪ����բ�뱾��������
+[INFO] Running SM-5 ���ͬ�汾�������и����䡢�ض��������޶�ʧ����
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.015 s -- in SM-5 ���ͬ�汾�������и����䡢�ض��������޶�ʧ����
+[INFO] Running SM-3 ����Ƿ�Ǩ�ơ���̬���ƽ������������ڵ�����ڵľܾ�����
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.020 s -- in SM-3 ����Ƿ�Ǩ�ơ���̬���ƽ������������ڵ�����ڵľܾ�����
+[INFO] Running SM-2 ���20 ���Ϸ��ߵ������ƽ���˫�л���
+[INFO] Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.008 s -- in SM-2 ���20 ���Ϸ��ߵ������ƽ���˫�л���
+[INFO] Running SM-7 ���WorkflowStatePO 16 �ֶ� ? two_workflow_state 16 �����ж���
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in SM-7 ���WorkflowStatePO 16 �ֶ� ? two_workflow_state 16 �����ж���
+[INFO] Running SM-1 ���8��8 Ǩ�ƾ���20 ���Ϸ�����ͼ?��˫�컥��
+[INFO] Tests run: 12, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.011 s -- in SM-1 ���8��8 Ǩ�ƾ���20 ���Ϸ�����ͼ?��˫�컥��
+[INFO] Running WF-1�����������˱պ���ͼ?ת�Ʊ�˫�죨S60�CS83��24 ����
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in WF-1�����������˱պ���ͼ?ת�Ʊ�˫�죨S60�CS83��24 ����
+[INFO] Running WF-3a��������·������ I1�CI4��S93�CS101��9 ����
+[INFO] Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.023 s -- in WF-3a��������·������ I1�CI4��S93�CS101��9 ����
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 1349, Failures: 0, Errors: 0, Skipped: 162
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  01:00 min
+[INFO] Finished at: 2027-01-01T18:51:01+08:00
+[INFO] ------------------------------------------------------------------------

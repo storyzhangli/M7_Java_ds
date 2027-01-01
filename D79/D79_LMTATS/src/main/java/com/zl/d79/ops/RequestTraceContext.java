@@ -17,9 +17,10 @@ import java.util.Map;
  * "请求线程预捕获 → 异步生命周期携带"的做法（其 Call 持有 traceId 字段）；本类把该
  * 做法泛化为通用原语，供工具执行、Workflow 步骤、降级臂等异步挂点复用。</p>
  *
- * <p><b>如实边界</b>：MCP stdio 独立进程与 HTTP 入口不同线程树，跨进程段无法用本原语
- * 传递（协议帧不携带本系统 requestId）——该段按 ObservTraceAxis.BRIDGE 桥接轴申报，
- * 经台账 traceId 关联，绝不伪造"全链同 requestId"。</p>
+ * <p><b>如实边界（R2 整改③更新）</b>：MCP-over-HTTP 形态的业务 TraceId 已经由请求头
+ * 入站（服务端 TraceIdFilter 复用）+ transportContext 桥接（{@code McpAuthContextBridge}），
+ * handler 线程用本类恢复即与业务请求同 TraceId；<b>stdio 独立进程</b>形态协议帧不携带
+ * 本系统 requestId，该段仍按 ObservTraceAxis.BRIDGE 桥接轴如实申报，绝不伪造。</p>
  *
  * @author 项目迭代（D79-R1：日志、指标、Trace 与 Token 统计）
  */
@@ -54,6 +55,16 @@ public final class RequestTraceContext {
                 MDC.clear();
             }
         }
+    }
+
+    /**
+     * 带返回值的快照执行（R2 整改③新增；语义与 {@link #runWith} 完全一致，
+     * 供 handler 这类必须回传结果的收口点复用，不复制逻辑）。
+     */
+    public static <T> T callWith(Map<String, String> snapshot, java.util.function.Supplier<T> body) {
+        java.util.concurrent.atomic.AtomicReference<T> out = new java.util.concurrent.atomic.AtomicReference<>();
+        runWith(snapshot, () -> out.set(body.get()));
+        return out.get();
     }
 
     /** 包装为可提交执行器的任务（提交线程此刻的 MDC 随任务迁移）。 */

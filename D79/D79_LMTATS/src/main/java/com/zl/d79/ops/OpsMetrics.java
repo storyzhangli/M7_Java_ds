@@ -69,6 +69,12 @@ public final class OpsMetrics {
     public static final String M_DEGRADATIONS = "d79.degradations";
     /** Workflow 引擎终局计数（verdict 细分）。 */
     public static final String M_WORKFLOW_RUNS = "d79.workflow.runs";
+    /**
+     * 低基数治理拒收计数（D79-R2 整改④）：tag 值越出封闭词表或机读形状时归
+     * {@link #OTHER_BUCKET} 并在此计数——<b>越界事件本身可观测</b>，自由文本
+     * （用户输入/动态错误消息）绝不成为标签。
+     */
+    public static final String M_TAG_REJECTED = "d79.metrics.tag_rejected";
 
     /** 指标定义（指标定义表的机器可读权威源，快照端点原样输出）。 */
     public record MetricDef(String name, String kind, String axes, String meaning) {
@@ -104,15 +110,71 @@ public final class OpsMetrics {
                     "工具调用计数；status=台账终态（与权威 21 列台账同一收口点）"),
             new MetricDef(M_TOOL_DURATION, "timer", "tool,status",
                     "工具执行耗时（预算/重试之后的净执行口径以台账 elapsed 为准）"),
-            new MetricDef(M_MCP_CALLS, "counter", "tool,status",
-                    "MCP 工具 handler 入口计数；MCP transport 线程无 HTTP requestId，"
-                            + "trace 关联走台账 traceId 桥接轴（ObservTraceAxis.BRIDGE 同形制），不伪造传递"),
+            new MetricDef(M_MCP_CALLS, "counter", "tool,status,traceBridged",
+                    "MCP 工具 handler 入口计数；traceBridged=yes|no（R2 整改③：业务 TraceId "
+                            + "经 HTTP 请求头进 transportContext 并在 handler 线程恢复 MDC，"
+                            + "no=桥接键缺失的如实申报，不伪造传递）"),
             new MetricDef(M_DEGRADATIONS, "counter", "arm",
                     "降级/回退计数；arm=触发臂（KEYWORD_SEARCH_FAILED/VECTOR_INDEX_FAILED/"
                             + "RERANK_FALLBACK_LOCAL 等机读键，与 DegradationCatalog 词汇对齐）"),
             new MetricDef(M_WORKFLOW_RUNS, "counter", "verdict",
                     "Workflow 引擎终局计数（九态 verdict；引擎不变量违例以异常上抛，"
-                            + "在 API 层 outcome=error 兜底可见）"));
+                            + "在 API 层 outcome=error 兜底可见）"),
+            new MetricDef(M_TAG_REJECTED, "counter", "metric,axis",
+                    "低基数治理拒收计数（R2 整改④）：tag 值越出封闭词表或机读形状时被归入 "
+                            + "__other__ ——越界事件可观测，自由文本绝不入标签基数"));
+
+    // ==== 低基数治理（D79-R2 整改④）====
+
+    /**
+     * 轴封闭词表：轴名 → 合法值集。装配期经 {@link #registerVocabulary} 登记
+     * （tool 轴=在册工具名+兜底桶）；命中直放，越界归 {@link #OTHER_BUCKET}
+     * 并计 {@link #M_TAG_REJECTED}。无词表的轴走机读形状判定（{@link #MACHINE_READABLE}）。
+     */
+    private static final Map<String, java.util.Set<String>> AXIS_VOCABULARIES =
+            new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** 越界值统一兜底桶（单值低基数，可告警聚合）。 */
+    public static final String OTHER_BUCKET = "__other__";
+
+    /**
+     * 机读形状（无词表轴的合格线）：字母数字下划线点井号连字符，1~64，
+     * 无空白/换行/控制字符——用户输入与自然语言错误文本必然越界。
+     */
+    private static final java.util.regex.Pattern MACHINE_READABLE =
+            java.util.regex.Pattern.compile("[A-Za-z0-9_#.\\-]{1,64}");
+
+    /** 登记轴封闭词表（重复登记取并集；装配方调用，运行期只读判定）。 */
+    public static void registerVocabulary(String axis, java.util.Collection<String> values) {
+        if (axis == null || axis.isBlank() || values == null || values.isEmpty()) {
+            return;
+        }
+        AXIS_VOCABULARIES.computeIfAbsent(axis,
+                k -> java.util.concurrent.ConcurrentHashMap.newKeySet()).addAll(values);
+    }
+
+    /** 只读：已登记词表的轴名集（守卫/测试用）。 */
+    public static java.util.Set<String> vocabularyAxes() {
+        return java.util.Set.copyOf(AXIS_VOCABULARIES.keySet());
+    }
+
+    /**
+     * 轴值治理（写路径唯一闸口，toTags 调用）：封闭词表优先，未登记轴走机读形状；
+     * 越界归兜底桶并计数——拒绝不静默，原事件计数不丢（同指标以桶值落账）。
+     */
+    private static String resolveAxisValue(String axis, String rawValue, String metricName) {
+        String value = sanitizeTagValue(rawValue);
+        java.util.Set<String> vocabulary = AXIS_VOCABULARIES.get(axis);
+        boolean accepted = vocabulary != null
+                ? vocabulary.contains(value)
+                : MACHINE_READABLE.matcher(value).matches();
+        if (accepted) {
+            return value;
+        }
+        REGISTRY.counter(M_TAG_REJECTED, Tags.of(Tag.of("metric", sanitizeTagValue(metricName)),
+                Tag.of("axis", sanitizeTagValue(axis)))).increment();
+        return OTHER_BUCKET;
+    }
 
     private static final SimpleMeterRegistry REGISTRY = new SimpleMeterRegistry();
 
@@ -127,9 +189,9 @@ public final class OpsMetrics {
         return REGISTRY;
     }
 
-    /** 计数 +1。tags 必须是 key,value 成对的机读值。 */
+    /** 计数 +1。tags 必须是 key,value 成对的机读值（越界值经轴治理归 __other__）。 */
     public static void count(String name, String... tags) {
-        REGISTRY.counter(name, toTags(tags)).increment();
+        REGISTRY.counter(name, toTags(name, tags)).increment();
     }
 
     /** 计数 +n（token 累计用；负值静默拒绝，绝不制造假量）。 */
@@ -137,12 +199,12 @@ public final class OpsMetrics {
         if (n < 0) {
             return;
         }
-        REGISTRY.counter(name, toTags(tags)).increment(n);
+        REGISTRY.counter(name, toTags(name, tags)).increment(n);
     }
 
     /** 记录耗时（毫秒；负值钳 0）。 */
     public static void time(String name, long millis, String... tags) {
-        REGISTRY.timer(name, toTags(tags)).record(Duration.ofMillis(Math.max(0, millis)));
+        REGISTRY.timer(name, toTags(name, tags)).record(Duration.ofMillis(Math.max(0, millis)));
     }
 
     /**
@@ -190,7 +252,7 @@ public final class OpsMetrics {
         return sb.isEmpty() ? "NONE" : sb.toString();
     }
 
-    private static Tags toTags(String... tags) {
+    private static Tags toTags(String metricName, String... tags) {
         if (tags == null || tags.length == 0) {
             return Tags.empty();
         }
@@ -200,7 +262,8 @@ public final class OpsMetrics {
         }
         List<Tag> list = new ArrayList<>(tags.length / 2);
         for (int i = 0; i < tags.length; i += 2) {
-            list.add(Tag.of(sanitizeTagValue(tags[i]), sanitizeTagValue(tags[i + 1])));
+            String axis = sanitizeTagValue(tags[i]);
+            list.add(Tag.of(axis, resolveAxisValue(axis, tags[i + 1], metricName)));
         }
         return Tags.of(list);
     }

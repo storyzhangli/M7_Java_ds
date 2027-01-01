@@ -10,22 +10,22 @@
 
 | 编号 | 判据（必须逐条在真库成立） | 单元面已覆盖 | boot 证据回读 |
 |---|---|---|---|
-| E2E-01 | 批准：草稿 APPROVED ＋ 关联行 SUCCEEDED@AUDIT 且 draft_id＝真实 DR- ＋ 双载体各＋1 ＋ 挂起行不动 | AS-03 | 待跑 |
-| E2E-02 | 驳回：REJECTED ＋ 关联行 CANCELLED ＋ 理由原文只在 comment ＋ 台账只留摘要 | AS-04/FS-07 | 待跑 |
-| E2E-03 | 重复批准：201 回显 ＋ 审批行数仍 1 ＋ 关联行版本不涨 ＋ effective 行仍 1 | AS-05/AB-04 | 待跑 |
-| E2E-04 | 无权限：在册 AccessGuard 先拒 ＋ 三表零行增 ＋ 挂起行不动 | AB-03 | 待跑 |
-| E2E-05 | 审批过期：WINDOW_LAPSED ＋ 库内仍 PENDING_APPROVAL ＋ 无关联行 | AB-05/AP-09 | 待跑 |
-| E2E-06 | 挂起行已终态：RESUME_FAILED＋STATE_NOT_PAUSED＋审批行 0＋草稿态不动＋终态行未改写（R2 收紧，R1 期望审批行 1） | AB-06/FS-05 | 待跑 |
+| E2E-01 | 批准：草稿 APPROVED ＋ 关联行 SUCCEEDED@AUDIT 且 draft_id＝真实 DR- ＋ 双载体各＋1 ＋ 挂起行不动 | AS-03 | 已留痕 |
+| E2E-02 | 驳回：REJECTED ＋ 关联行 CANCELLED ＋ 理由原文只在 comment ＋ 台账只留摘要 | AS-04/FS-07 | 已留痕 |
+| E2E-03 | 重复批准：201 回显 ＋ 审批行数仍 1 ＋ 关联行版本不涨 ＋ effective 行仍 1 | AS-05/AB-04 | 已留痕 |
+| E2E-04 | 无权限：在册 AccessGuard 先拒 ＋ 三表零行增 ＋ 挂起行不动 | AB-03 | 已留痕 |
+| E2E-05 | 审批过期：WINDOW_LAPSED ＋ 库内仍 PENDING_APPROVAL ＋ 无关联行 | AB-05/AP-09 | 已留痕 |
+| E2E-06 | 挂起行已终态：RESUME_FAILED＋STATE_NOT_PAUSED＋审批行 0＋草稿态不动＋终态行未改写（R2 收紧，R1 期望审批行 1） | AB-06/FS-05 | 已留痕 |
 
 ## 二、本次运行判定
 
-- 状态：<b>NOT RUN（本轮门 `D79_BOOT_RUN` 未开，boot 族未执行；证据件缺失，不得作为本轮通过依据）</b>
+- 状态：<b>NOT RUN（本轮门 `D79_BOOT_RUN` 未开，boot 族未执行；证据件存在但批次归属 UNKNOWN（未注入 D79_BATCH_ID），不得作为本轮通过依据）</b>
 - 门控 `D79_BOOT_RUN` 当前值 = null
 - 本轮批次 `D79_BATCH_ID` = null（未注入 → 不可归属）
-- 证据件内批次 ID = 无标识 → UNKNOWN（R1 遗留件形制，不回填历史件冒充本轮）
+- 证据件内批次 ID = UNKNOWN（未注入 D79_BATCH_ID）
 - 批次可归属（本轮批次 == 证据件批次） = false
-- boot 证据件存在 = false（路径 `docs/evidence/D79/db/boot-approval-flow.md`）
-- 证据件 E2E 留痕条数 = 0/6
+- boot 证据件存在 = true（路径 `docs/evidence/D79/db/boot-approval-flow.md`）
+- 证据件 E2E 留痕条数 = 6/6
 - 其余 two_ 表行数漂移集 = []（非空即 FAIL）
 - 判据口径（R2 修正）：门未开 ⇒ 一律 NOT RUN；门已开但批次不可归属 ⇒ 仍 NOT RUN；<b>不存在「证据文件在＝通过」的路径</b>（R1 形制缺陷，本件已封）。
 - 复现命令（PowerShell）：

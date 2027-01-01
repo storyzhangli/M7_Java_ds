@@ -1,0 +1,5 @@
+{
+  "residualAuthRows" : 0,
+  "residualStepRows" : 0,
+  "evidenceFiles" : [ "00-index.json", "11-mcp-initialize.json", "12-mcp-tools-call.json", "13-ledger-line.json", "14-nohdr-consistency.json", "21-chat-response.json", "22-mainline-steps.json" ]
+}

@@ -59,10 +59,20 @@ public class McpClientBridgeConfiguration {
      */
     public static final String CTX_KEY_BEARER = "d79.mcp.client.bearer";
 
+    /**
+     * R2 整改③新增：出帧侧业务 TraceId 键。{@code transportContextProvider} 在<b>调用线程</b>
+     * 求值（与 bearer 同通道同线程语义），此刻 MDC 的 requestId 即业务请求关联号；
+     * customizer 逐帧读并以 {@code X-Request-Id} 头注出——服务端 TraceIdFilter 复用
+     * 入站同值，桥接闭环。
+     */
+    public static final String CTX_KEY_TRACE = "d79.mcp.client.trace";
+
     /** 出帧来源计数（进程内累计，仅供守卫/断言读取；跨请求不复位即不可用于并发归因）。 */
     private static final AtomicLong USER_ASSERTED = new AtomicLong();
     private static final AtomicLong SERVICE_ACCOUNT = new AtomicLong();
     private static final AtomicLong NO_HEADER = new AtomicLong();
+    /** R2 整改③：注出业务 TraceId 头的帧数（真链断言读此增量，证明确有注头发生）。 */
+    private static final AtomicLong TRACE_FRAMES = new AtomicLong();
     private static volatile String lastSource = "none";
 
     /**
@@ -72,10 +82,52 @@ public class McpClientBridgeConfiguration {
      */
     static McpTransportContext currentRequestContext() {
         String bearer = McpBearerContext.get();
-        if (bearer.isEmpty()) {
+        // R2 整改③：调用线程 MDC 的 requestId 随同一通道下传（customizer 注头用）。
+        String trace = com.zl.d79.logging.TraceIdFilter.currentTraceId();
+        boolean hasBearer = !bearer.isEmpty();
+        boolean hasTrace = trace != null && !trace.isBlank();
+        if (!hasBearer && !hasTrace) {
             return McpTransportContext.EMPTY;
         }
-        return McpTransportContext.create(Map.of(CTX_KEY_BEARER, bearer));
+        Map<String, Object> entries = hasBearer
+                ? (hasTrace
+                        ? Map.of(CTX_KEY_BEARER, bearer, CTX_KEY_TRACE, trace)
+                        : Map.of(CTX_KEY_BEARER, bearer))
+                : Map.of(CTX_KEY_TRACE, trace);
+        return McpTransportContext.create(entries);
+    }
+
+    /** customizer 侧读取桥接 TraceId（缺失/空白返回 null=该帧无业务关联，不注头）。 */
+    static String traceFrom(McpTransportContext context) {
+        if (context == null) {
+            return null;
+        }
+        Object value = context.get(CTX_KEY_TRACE);
+        return value instanceof String s && !s.isBlank() ? s : null;
+    }
+
+    /**
+     * 出帧头决策纯函数（R2 整改③抽出，单测直证注头决策表；transport 侧只执行不改判）：
+     * 身份按「请求态 bearer → 静态服务账号 → 无头」三级；trace 独立于身份分支恒评估
+     * （旧实现身份分支 return 会吞掉注头，本形制根治）。
+     */
+    static FrameHeaders frameHeaders(McpTransportContext context, String staticToken) {
+        String bearer = bearerFrom(context);
+        String source;
+        if (!bearer.isEmpty()) {
+            source = "user";
+        } else if (staticToken != null && !staticToken.isEmpty()) {
+            bearer = staticToken;
+            source = "service-account";
+        } else {
+            bearer = "";
+            source = "no-header";
+        }
+        return new FrameHeaders(bearer, source, traceFrom(context));
+    }
+
+    /** 出帧头决策产物（bearer=空串不注 Authorization 头；traceId=null 不注 trace 头）。 */
+    record FrameHeaders(String bearer, String source, String traceId) {
     }
 
     /** customizer 侧读取：上下文缺失或类型不符一律回落空串（fail-safe，不提权）。 */
@@ -104,10 +156,16 @@ public class McpClientBridgeConfiguration {
         return lastSource;
     }
 
+    /** R2 整改③：已注出 TraceId 头的出帧数（只读断言口）。 */
+    public static long traceFrames() {
+        return TRACE_FRAMES.get();
+    }
+
     public static void resetFrameCounters() {
         USER_ASSERTED.set(0);
         SERVICE_ACCOUNT.set(0);
         NO_HEADER.set(0);
+        TRACE_FRAMES.set(0);
         lastSource = "none";
     }
 
@@ -127,34 +185,45 @@ public class McpClientBridgeConfiguration {
             @Value("${spring.ai.mcp.client.name:d79-local-status-client}") String clientName,
             @Value("${spring.ai.mcp.client.connect-timeout:3s}") Duration connectTimeout,
             @Value("${spring.ai.mcp.client.initialization-timeout:8s}") Duration initializationTimeout,
-            @Value("${spring.ai.mcp.client.open-connection-on-startup:false}") boolean openConnectionOnStartup) {
+            @Value("${spring.ai.mcp.client.open-connection-on-startup:false}") boolean openConnectionOnStartup,
+            @Value("${app.access-log.request-id-header:X-Request-Id}") String requestIdHeader) {
         final String staticToken = clientToken == null ? "" : clientToken.strip();
+        final String traceHeader = requestIdHeader == null || requestIdHeader.isBlank()
+                ? "X-Request-Id" : requestIdHeader.strip();
         // R1-a 修复（前代在册）：出帧身份优先取「请求态」断言（ctx 第 5 参），
         // 静态服务账号位退为回落臂——它代表机器身份，不再是全体终端用户的共用身份。
         // R1-a 补齐：三把尺分立显式化——connectTimeout（TCP 建连）此前未设，
         // 走 JDK 默认（无上限），无服务端监听时只能等操作系统拒连；显式给定后建连失败
         // 可预期时限。initializationTimeout 显式写为 SDK 实测默认 8s（零行为漂移，只为让
         // 该值可配、可在故障报告里成文）。openConnectionOnStartup 保持 SDK 默认 false
+        // R2 整改③：同一 customizer 追加注出业务 TraceId 请求头（身份臂的早退结构已重构
+        // 为分支收口，杜绝身份分支 return 吞掉 trace 注头）。
         HttpClientStreamableHttpTransport transport = HttpClientStreamableHttpTransport.builder(baseUrl)
                 .endpoint(endpoint)
                 .connectTimeout(connectTimeout)
                 .openConnectionOnStartup(openConnectionOnStartup)
                 .httpRequestCustomizer((builder, method, uri, body, context) -> {
-                    String bearer = bearerFrom(context);
-                    if (!bearer.isEmpty()) {
-                        builder.setHeader("Authorization", "Bearer " + bearer);
-                        USER_ASSERTED.incrementAndGet();
-                        lastSource = "user";
-                        return;
+                    FrameHeaders h = frameHeaders(context, staticToken);
+                    if (!h.bearer().isEmpty()) {
+                        builder.setHeader("Authorization", "Bearer " + h.bearer());
+                        switch (h.source()) {
+                            case "user" -> {
+                                USER_ASSERTED.incrementAndGet();
+                                lastSource = "user";
+                            }
+                            default -> {
+                                SERVICE_ACCOUNT.incrementAndGet();
+                                lastSource = "service-account";
+                            }
+                        }
+                    } else {
+                        NO_HEADER.incrementAndGet();
+                        lastSource = "no-header";
                     }
-                    if (!staticToken.isEmpty()) {
-                        builder.setHeader("Authorization", "Bearer " + staticToken);
-                        SERVICE_ACCOUNT.incrementAndGet();
-                        lastSource = "service-account";
-                        return;
+                    if (h.traceId() != null) {
+                        builder.setHeader(traceHeader, h.traceId());
+                        TRACE_FRAMES.incrementAndGet();
                     }
-                    NO_HEADER.incrementAndGet();
-                    lastSource = "no-header";
                 })
                 .build();
         return McpClient.sync(transport)

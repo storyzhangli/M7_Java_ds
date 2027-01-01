@@ -1,0 +1,5 @@
+{
+  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"0c1d612eb54341908e5cea9b2afb9b2e\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)",
+  "traceSent" : "d79-r2-ml-1dc22c4884b8",
+  "echoed" : "d79-r2-ml-1dc22c4884b8"
+}

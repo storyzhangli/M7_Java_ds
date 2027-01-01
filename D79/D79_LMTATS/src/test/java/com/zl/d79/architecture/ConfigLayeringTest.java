@@ -344,7 +344,7 @@ class ConfigLayeringTest {
         assertTrue(ACTIVE_PROFILES_ALLOWED.containsAll(used),
                 "统计口径：@ActiveProfiles 实际使用档名，在册＝" + ACTIVE_PROFILES_ALLOWED
                         + "，实测＝" + used + "（新增档名须同时说明为何不用命令行激活）");
-        assertEquals(17, usage.getOrDefault("tool", 0),
+        assertEquals(19, usage.getOrDefault("tool", 0),
                 "统计口径：@ActiveProfiles(\"tool\") 出现次数（容器面主力档），实测＝" + usage);
         assertTrue(usage.size() >= 1, "扫描面为空说明解析失效（假绿信号）");
     }

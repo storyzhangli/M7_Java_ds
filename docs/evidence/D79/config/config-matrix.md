@@ -25,7 +25,7 @@
 | experiment | `application-experiment.yml` | 命令行 {@code -Dsurefire.spring.profile=experiment} | 0 处 | 无注解引用，默认回归轮<b>不会</b>激活（见 §四） |
 | mcpclient | `application-mcpclient.yml` | 命令行 {@code -Dsurefire.spring.profile=mcpclient} | 0 处 | 无注解引用，默认回归轮<b>不会</b>激活（见 §四） |
 | test | `application-test.yml` | 命令行 {@code -Dsurefire.spring.profile=test} | 0 处 | 无注解引用，默认回归轮<b>不会</b>激活（见 §四） |
-| tool | `application-tool.yml` | `@ActiveProfiles("tool")` | 17 处 | 注解驱动，容器面主力 |
+| tool | `application-tool.yml` | `@ActiveProfiles("tool")` | 19 处 | 注解驱动，容器面主力 |
 
 ## 三、开关默认值清单（主 yml，现算）
 
@@ -93,7 +93,7 @@ Maven 3.9.16       未定义属性 → 替换为空串
 
 - 影响 1：默认回归轮<b>零 profile 激活</b>，`application-test.yml` 与 `application-draft.yml` 等 4 份档名在无 `@ActiveProfiles` 时永不生效。
 - 影响 2：`application-test.yml` 首行注释与实测矛盾（它自称由 surefire 激活）；`application-tool.yml` 注释与实测一致（写明需 `-Dsurefire.spring.profile=tool`）。
-- 影响 3：需要 profile 的测试只能靠 `@ActiveProfiles`（实测 tool 17 处）。mcpclient 档的容器面须靠命令行或 yml 内嵌属性，属<b>待实测</b>项。
+- 影响 3：需要 profile 的测试只能靠 `@ActiveProfiles`（实测 tool 19 处）。mcpclient 档的容器面须靠命令行或 yml 内嵌属性，属<b>待实测</b>项。
 - 建议 diff（需授权，未执行）：`<properties><surefire.spring.profile></surefire.spring.profile></properties>` 给空默认值显式化，或改注释纠偏；两者都会改变装配前提，需全量回归。
 
 ## 五、配置分层判定（本轮结论）

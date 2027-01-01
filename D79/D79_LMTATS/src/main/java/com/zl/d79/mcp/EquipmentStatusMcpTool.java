@@ -118,24 +118,34 @@ public final class EquipmentStatusMcpTool {
      * 唯一 handler（BiFunction 目标）。序列 = 裁决二/三 + §6.3 冻结形态：
      * restore → invoke（catalogVersion 实读）→ 映射 → finally clear。
      *
-     * <p>D79-R1 观测挂点：MCP 入口面计数。MCP transport 线程与 HTTP 请求线程不同树，
-     * MDC 无 requestId（台账 traceId/requestId 列如实为空 = ObservTraceAxis.UNTRACKED
-     * 桥接轴形态，经台账 toolName+时间窗关联，不伪造跨进程传递）。</p>
+     * <p><b>D79-R2 整改③（取代 R1 的 UNTRACKED 申报）</b>：业务 TraceId 经
+     * MCP-over-HTTP 请求头（X-Request-Id）跨进程传入，{@code McpAuthContextBridge.extract}
+     * 在 servlet 线程把它装进 transportContext，本方法读回并以
+     * {@code RequestTraceContext.runWith} 恢复到 handler 线程 MDC——
+     * 台账 traceId 列与业务请求同一 TraceId（ToolInvokeService 读 MDC 的既有机制
+     * 自动接通，零改动）。桥接键缺失（stdio 形态/旧客户端）时如实回落
+     * UNTRACKED 形制，不伪造传递。</p>
      */
     public McpSchema.CallToolResult handle(McpSyncServerExchange exchange,
                                            Map<String, Object> arguments) {
         McpAuthContextBridge.restoreFrom(exchange);
-        try {
-            Map<String, Object> args = arguments == null
-                    ? Map.of() : new LinkedHashMap<>(arguments);
-            ToolExecutionResult r = service.invoke(new ToolInvocationRequest(
-                    TOOL_NAME, catalog.catalogVersion(), args, false));
-            com.zl.d79.ops.OpsMetrics.count(com.zl.d79.ops.OpsMetrics.M_MCP_CALLS,
-                    "tool", TOOL_NAME, "status", String.valueOf(r.status()));
-            return McpToolResultMapper.toCallToolResult(r);
-        } finally {
-            AuthContextHolder.clear();
-        }
+        String bridgedTrace = McpAuthContextBridge.readTraceId(exchange);
+        Map<String, String> mdcSnapshot = bridgedTrace == null ? null
+                : Map.of(com.zl.d79.logging.TraceIdFilter.MDC_REQUEST_ID, bridgedTrace);
+        return com.zl.d79.ops.RequestTraceContext.callWith(mdcSnapshot, () -> {
+            try {
+                Map<String, Object> args = arguments == null
+                        ? Map.of() : new LinkedHashMap<>(arguments);
+                ToolExecutionResult r = service.invoke(new ToolInvocationRequest(
+                        TOOL_NAME, catalog.catalogVersion(), args, false));
+                com.zl.d79.ops.OpsMetrics.count(com.zl.d79.ops.OpsMetrics.M_MCP_CALLS,
+                        "tool", TOOL_NAME, "status", String.valueOf(r.status()),
+                        "traceBridged", bridgedTrace == null ? "no" : "yes");
+                return McpToolResultMapper.toCallToolResult(r);
+            } finally {
+                AuthContextHolder.clear();
+            }
+        });
     }
 
     /** schema 原文读取+摘要对账（同 CatalogBackedToolCallback.java:127-155 手法）。 */

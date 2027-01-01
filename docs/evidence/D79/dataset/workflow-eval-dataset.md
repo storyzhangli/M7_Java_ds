@@ -1,7 +1,7 @@
 # D79 当日交付物一｜workflow-eval 评测数据集（含路由表与判据册）
 
 > 本件由 `EvalDeliverablesTest` 现算生成，禁止手改数字。
-> 生成时刻：2027-01-01 12:40:22；批次标识：`UNSET`。
+> 生成时刻：2027-01-01 18:50:54；批次标识：`UNSET`。
 > 数据源单件：`src/main/resources/workflow-eval/workflow-eval.jsonl`（副本数 1，由 ES-3a 现扫）。
 
 ## 0. 规模口径
@@ -34,7 +34,7 @@
 
 置信闸（`RouteConfidence.of` 在册口径，本件只登记不重算）：top≥4 且 margin≥2 ⇒ `HIGH`；top≥2 且 margin≥1 ⇒ `MEDIUM`；余 ⇒ `LOW`，`LOW` 恒落澄清轨且零派发。
 
-依据码全集（`RouteDecision` 三工厂产出，禁自由文案）：`NO_ANCHOR_HIT／ANCHOR_TIE／LOW_MARGIN／GATE_CLOSED／ANCHOR_HIT／TOOL_LAYER_RECHECK_KEPT／GATE_OPEN`。
+依据码全集（`RouteDecision` 三工厂产出，禁自由文案）：`ANCHOR_TIE／LOW_MARGIN／GATE_CLOSED／ANCHOR_HIT／TOOL_LAYER_RECHECK_KEPT／GATE_OPEN／NO_ANCHOR_HIT`。
 
 ## 2. 样例册（24 例）
 

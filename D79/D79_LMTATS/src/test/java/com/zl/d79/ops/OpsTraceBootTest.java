@@ -106,8 +106,8 @@ class OpsTraceBootTest {
         JsonNode data = root.path("data");
         assertEquals(OpsMetricsController.CHANNEL_ACTUATOR, data.path("channel").asText(),
                 "若为空白说明请求未达控制器（实=" + trim(resp.getBody()) + "）");
-        assertEquals(15, data.path("definitions").size(),
-                "口径：METRIC_DEFINITIONS 枚数经 HTTP 层原样输出");
+        assertEquals(16, data.path("definitions").size(),
+                "口径：METRIC_DEFINITIONS 枚数经 HTTP 层原样输出（R2 增 tag_rejected=16）");
         assertTrue(data.path("meters").isArray());
         String body = resp.getBody();
         assertFalse(body.contains("jdbc:"), "快照不得含连接串");

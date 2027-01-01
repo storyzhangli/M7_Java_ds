@@ -15,11 +15,11 @@
     },
     {
       "file": "EquipmentStatusMcpTool.java",
-      "bytes": 9319,
-      "lines": 168,
+      "bytes": 10062,
+      "lines": 178,
       "cr": 0,
       "bom": false,
-      "sha256": "443fe7bfd12c6c68d9b3c537d1f961c7934f11e52b70abe8e652b14e0d49960b"
+      "sha256": "a57e74257f760961907aa72f3ff98d0381f253a4cc1b6b5124bdf3f804aef89b"
     },
     {
       "file": "LocalStatusTool.java",
@@ -31,19 +31,19 @@
     },
     {
       "file": "McpAuthContextBridge.java",
-      "bytes": 4606,
-      "lines": 89,
+      "bytes": 6067,
+      "lines": 115,
       "cr": 0,
       "bom": false,
-      "sha256": "886cbe9a53a88c04a2fd545929fa12b4b1c91b1a28c67da247baed34d83210be"
+      "sha256": "b307f082a99038542463533dae315ab1031ead299c00102eb43e7d7535ad630b"
     },
     {
       "file": "McpClientBridgeConfiguration.java",
-      "bytes": 9864,
-      "lines": 173,
+      "bytes": 13372,
+      "lines": 242,
       "cr": 0,
       "bom": false,
-      "sha256": "e2ba217389bca7b0943cfb2b3859fffcbdb757801d96cdfd683f3f50523fe9e1"
+      "sha256": "37fa49342788933882cb42e80e1f68e2f5cc5e029a956c343e03dd4e7118435d"
     },
     {
       "file": "McpClientHealthProbe.java",
