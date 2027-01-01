@@ -2,6 +2,7 @@ package com.zl.d79.observability;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.zl.d79.logging.TraceIdFilter;
+import com.zl.d79.ops.OpsMetrics;
 import com.zl.d79.observability.ModelTokenUsage;
 import com.zl.d79.observability.TokenUsageExtractor;
 import org.slf4j.Logger;
@@ -166,6 +167,22 @@ public final class ModelCallRecorder {
                 event.put("totalTokensDerived", true);
             }
 
+            // D79-R1 观测挂点：模型环指标与 MODEL_CALL 日志行同源同终态。
+            // token 计数仅 usage AVAILABLE/PARTIAL 且字段真实存在时进入；
+            // NOT_RETURNED/NOT_SUPPORTED 走 usage.absent 声明位，绝不伪造 0 值 token。
+            OpsMetrics.count(OpsMetrics.M_MODEL_CALLS,
+                    "status", status.name(), "mode", callMode.name());
+            OpsMetrics.time(OpsMetrics.M_MODEL_DURATION, elapsedMs, "status", status.name());
+            if (observedUsage.status() == ModelTokenUsage.UsageStatus.AVAILABLE
+                    || observedUsage.status() == ModelTokenUsage.UsageStatus.PARTIAL) {
+                addTokenMetric("prompt", observedUsage.promptTokens(), observedUsage.status().name());
+                addTokenMetric("completion", observedUsage.completionTokens(), observedUsage.status().name());
+                addTokenMetric("total", observedUsage.totalTokens(), observedUsage.status().name());
+            } else {
+                OpsMetrics.count(OpsMetrics.M_MODEL_USAGE_ABSENT,
+                        "usageStatus", observedUsage.status().name());
+            }
+
             String previousTraceId = MDC.get(TraceIdFilter.MDC_REQUEST_ID);
             boolean hadPreviousTraceId = previousTraceId != null;
             try {
@@ -212,6 +229,13 @@ public final class ModelCallRecorder {
             if (value != null) {
                 event.put(key, value);
             }
+        }
+    }
+
+    /** token 累计（D79-R1）：仅当 Provider 真实返回该字段才计数；null/负值静默跳过，不造假数。 */
+    private static void addTokenMetric(String type, Integer value, String usageStatus) {
+        if (value != null && value >= 0) {
+            OpsMetrics.add(OpsMetrics.M_MODEL_TOKENS, value, "type", type, "usageStatus", usageStatus);
         }
     }
 }

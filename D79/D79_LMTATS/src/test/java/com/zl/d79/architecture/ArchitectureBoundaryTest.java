@@ -68,10 +68,10 @@ class ArchitectureBoundaryTest {
  * <p>D79 注入防护：622 → 626，新增 {@code rag/guard} 四件（T-01..T-03 检测/中和/阻断/装配位）。
      * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
      */
-    private static final int MAIN_FILE_BASELINE = 629;
+    private static final int MAIN_FILE_BASELINE = 632;
 
-    /** 在册：已登记顶层包数（不含包根）。 */
-    private static final int MAPPED_TOP_PACKAGES = 23;
+    /** 在册：已登记顶层包数（不含包根）。R1：23 → 24，新增 {@code ops}（观测指标面）。 */
+    private static final int MAPPED_TOP_PACKAGES = 24;
 
     /**
      * 在册：包级依赖边数（源顶层包 ≠ 目标顶层包）。
@@ -81,8 +81,14 @@ class ArchitectureBoundaryTest {
      * 的同一归因代数）与 {@code history->access}（会话面取服务端可信租户上下文）。
      * 注：R1 在册常量写作 93 而 R1 证据件实测 94，属上一代的<b>陈旧常量</b>（该常量当时
      * 未被任何断言消费）；本代起由 AB-11 显式判定，故按实测写 96。</p>
+     *
+     * <p>D79-R1 观测面：99 → 105（+6）。新增边全部来自 {@code ops} 包挂点收口：
+     * {@code ops->logging}、{@code ops->common}（门面消费侧）＋
+     * {@code logging->ops}、{@code rag->ops}、{@code hybrid->ops}、
+     * {@code observability->ops}（四挂点 import）。tool/mcp/workflow 挂点用内联全限定
+     * （不计 import 口径），刻意避免给权威件增加包级依赖边。</p>
      */
-    private static final int PACKAGE_EDGE_BASELINE = 99;
+    private static final int PACKAGE_EDGE_BASELINE = 105;
 
     /**
      * 在册：层间非零边键数（{@code 源层=>目标层}）。
@@ -99,18 +105,23 @@ class ArchitectureBoundaryTest {
      * 归因端口的权威实现与模型都在 {@code tool.port}，另建一份归因逻辑会形成第二套判定
      * （用户明令禁止）。反向的 {@code tool->knowledge} 本已存在（x19），因此本对不是新环的
      * 引入，而是既有环上多出一条来边。已登记为架构债，见 R2 技术指南「边界」节。</p>
+     *
+     * <p>D79-R1：8 → 9，新增 {@code logging<->ops}——观测门面读 TraceIdFilter（MDC 键
+     * 单一权威），访问切面写指标（同请求生命周期两侧各取一段）。登记为有意代价：
+     * 让 logging 复制一份指标 or ops 自造 requestId 都会形成第二真相。</p>
      */
-    private static final int MUTUAL_PAIR_BASELINE = 8;
+    private static final int MUTUAL_PAIR_BASELINE = 9;
 
     /** 在册：反向层边数（冻结基线 B3）。 */
     private static final int REVERSE_EDGE_BASELINE = 16;
 
     /** 在册：第三方根包数（冻结基线 B4，已剔除 JDK 自带扩展命名空间）。 */
-    private static final int EXTERNAL_ROOT_BASELINE = 58;
+    private static final int EXTERNAL_ROOT_BASELINE = 59;
 
-    /** 在册：控制器角色类数与所属包数（双坐标事实，不搬迁）。 */
-    private static final int CONTROLLER_FILE_BASELINE = 24;
-    private static final int CONTROLLER_PACKAGE_BASELINE = 12;
+    /** 在册：控制器角色类数与所属包数（双坐标事实，不搬迁）。
+     *  D79-R1：24→25、12→13，新增 {@code ops/OpsMetricsController}（只读快照端点）。 */
+    private static final int CONTROLLER_FILE_BASELINE = 25;
+    private static final int CONTROLLER_PACKAGE_BASELINE = 13;
 
     /** 在册：非演练包对 {@code experiment} 的入边（混置事实，新增即红）。
      *  口径＝本族 Java 侧「文件×目标包去重」边数（与 PowerShell 的 import 语句计数不同，见证据件说明）。 */
@@ -119,7 +130,8 @@ class ArchitectureBoundaryTest {
     /** 在册：互指包对身份（不含引用次数）。 */
     private static final Set<String> MUTUAL_PAIR_IDENTITIES = Set.of(
             "access<->knowledge", "common<->knowledge", "common<->model", "config<->model",
-            "equipment<->workflow", "knowledge<->rag", "knowledge<->tool", "tool<->workflow");
+            "equipment<->workflow", "knowledge<->rag", "knowledge<->tool", "logging<->ops",
+            "tool<->workflow");
 
     /** 在册：反向层边身份（不含引用次数，共 16 条）。 */
     private static final Set<String> REVERSE_EDGE_IDENTITIES = Set.of(
@@ -143,7 +155,8 @@ class ArchitectureBoundaryTest {
     /** 第三方根包在册清单（B4 白名单；新增第三方命名空间必须先在此入册＝依赖变更的显式入口）。 */
     private static final Set<String> EXTERNAL_ROOT_WHITELIST = Set.of(
             "com.alibaba.dashscope", "com.baomidou.mybatisplus", "com.fasterxml.jackson",
-            "com.zaxxer.hikari", "io.micrometer.observation", "io.modelcontextprotocol.client",
+            "com.zaxxer.hikari", "io.micrometer.core", "io.micrometer.observation",
+            "io.modelcontextprotocol.client",
             "io.modelcontextprotocol.common", "io.modelcontextprotocol.json",
             "io.modelcontextprotocol.server", "io.modelcontextprotocol.spec", "io.netty.channel",
             "jakarta.annotation.PostConstruct", "jakarta.annotation.PreDestroy", "jakarta.servlet.FilterChain", "jakarta.servlet.http",

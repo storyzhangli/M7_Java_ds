@@ -3,6 +3,7 @@ package com.zl.d79.logging;
 import com.zl.d79.logging.AccessLogProperties;
 import com.zl.d79.logging.CachedBodyAccessLogFilter;
 import com.zl.d79.logging.SafeLogSupport;
+import com.zl.d79.ops.OpsMetrics;
 import lombok.extern.slf4j.Slf4j;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
@@ -66,10 +67,16 @@ public class ControllerAccessLogAspect {
         try {
             Object result = pjp.proceed();
             long elapsedMs = (System.nanoTime() - startNanos) / 1_000_000;
+            // D79-R1 观测挂点：API 环计数（异常路径同样计数，失败必可观测；
+            // 计数语义随本切面开关——app.access-log.enabled=false 时 API 环指标停采，如实申报）
+            OpsMetrics.time(OpsMetrics.M_API_DURATION, elapsedMs, "controller", target, "outcome", "ok");
+            OpsMetrics.count(OpsMetrics.M_API_CALLS, "controller", target, "outcome", "ok");
             safeLogSuccess(target, argsView, result, elapsedMs);
             return result;
         } catch (Throwable ex) {
             long elapsedMs = (System.nanoTime() - startNanos) / 1_000_000;
+            OpsMetrics.time(OpsMetrics.M_API_DURATION, elapsedMs, "controller", target, "outcome", "error");
+            OpsMetrics.count(OpsMetrics.M_API_CALLS, "controller", target, "outcome", "error");
             safeLogError(target, argsView, ex, elapsedMs);
             // 原样抛出，交由 GlobalExceptionHandler 归一处理，绝不吞异常
             throw ex;

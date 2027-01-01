@@ -117,6 +117,10 @@ public final class EquipmentStatusMcpTool {
     /**
      * 唯一 handler（BiFunction 目标）。序列 = 裁决二/三 + §6.3 冻结形态：
      * restore → invoke（catalogVersion 实读）→ 映射 → finally clear。
+     *
+     * <p>D79-R1 观测挂点：MCP 入口面计数。MCP transport 线程与 HTTP 请求线程不同树，
+     * MDC 无 requestId（台账 traceId/requestId 列如实为空 = ObservTraceAxis.UNTRACKED
+     * 桥接轴形态，经台账 toolName+时间窗关联，不伪造跨进程传递）。</p>
      */
     public McpSchema.CallToolResult handle(McpSyncServerExchange exchange,
                                            Map<String, Object> arguments) {
@@ -126,6 +130,8 @@ public final class EquipmentStatusMcpTool {
                     ? Map.of() : new LinkedHashMap<>(arguments);
             ToolExecutionResult r = service.invoke(new ToolInvocationRequest(
                     TOOL_NAME, catalog.catalogVersion(), args, false));
+            com.zl.d79.ops.OpsMetrics.count(com.zl.d79.ops.OpsMetrics.M_MCP_CALLS,
+                    "tool", TOOL_NAME, "status", String.valueOf(r.status()));
             return McpToolResultMapper.toCallToolResult(r);
         } finally {
             AuthContextHolder.clear();

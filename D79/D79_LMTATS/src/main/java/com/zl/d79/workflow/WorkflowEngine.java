@@ -193,6 +193,10 @@ public final class WorkflowEngine {
         if (auditCount != 1L) {
             throw new IllegalStateException("WF_INVARIANT_AUDIT_COUNT: 期望 1 实=" + auditCount);
         }
+        // D79-R1 观测挂点：workflow 终局 verdict 计数（引擎不变量违例以异常上抛，
+        // 由 API 环 outcome=error 兜底可见——本计数只覆盖通过全部门禁的真终局）
+        com.zl.d79.ops.OpsMetrics.count(com.zl.d79.ops.OpsMetrics.M_WORKFLOW_RUNS,
+                "verdict", String.valueOf(last.verdict()));
         return new RunResult(runId, steps, last.verdict(), last.stage(), last.failureCode(), true);
     }
 

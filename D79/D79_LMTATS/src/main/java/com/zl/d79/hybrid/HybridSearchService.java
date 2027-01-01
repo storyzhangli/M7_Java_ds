@@ -17,6 +17,7 @@ import com.zl.d79.knowledge.retrieval.dto.RetrievalResponse;
 import com.zl.d79.knowledge.retrieval.service.SimilarityRetrievalService;
 import com.zl.d79.knowledge.retrieval.support.RetrievalHitMapper;
 import com.zl.d79.logging.SafeLogSupport;
+import com.zl.d79.ops.OpsMetrics;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.ObjectProvider;
@@ -77,7 +78,32 @@ public class HybridSearchService {
     /**
      * 混合检索入口。topK 解析与越界语义对齐既有链路（1..maxTopK=50，越界抛错非钳制）。
      */
+    /**
+     * 混合检索入口（D79-R1 观测壳形：原方法体转 {@link #doSearch} 逐字保留，
+     * 壳层收口调用计数/耗时/降级臂三指标；向量臂与关键词臂失败以细分码区分）。
+     */
     public HybridSearchResponse search(RetrievalQueryRequest request) {
+        long opsStart = System.nanoTime();
+        try {
+            HybridSearchResponse response = doSearch(request);
+            long elapsedMillis = (System.nanoTime() - opsStart) / 1_000_000L;
+            OpsMetrics.count(OpsMetrics.M_SEARCH_CALLS, "outcome", "ok", "reason", "NONE");
+            OpsMetrics.time(OpsMetrics.M_SEARCH_DURATION, elapsedMillis, "outcome", "ok");
+            return response;
+        } catch (RetrievalException ex) {
+            long elapsedMillis = (System.nanoTime() - opsStart) / 1_000_000L;
+            String reason = ex.getErrorCode() == null ? "NONE" : ex.getErrorCode();
+            OpsMetrics.count(OpsMetrics.M_SEARCH_CALLS, "outcome", "failed", "reason", reason);
+            OpsMetrics.time(OpsMetrics.M_SEARCH_DURATION, elapsedMillis, "outcome", "failed");
+            // 降级臂收口只认双路执行失败（参数拒绝不是降级）；词汇与 DegradationCatalog 对齐
+            if ("VECTOR_INDEX_FAILED".equals(reason) || "KEYWORD_SEARCH_FAILED".equals(reason)) {
+                OpsMetrics.count(OpsMetrics.M_DEGRADATIONS, "arm", reason);
+            }
+            throw ex;
+        }
+    }
+
+    private HybridSearchResponse doSearch(RetrievalQueryRequest request) {
         if (request == null) {
             throw new RetrievalException(ResultCode.PARAM_INVALID, "检索请求不能为空", "REQUEST_NULL");
         }

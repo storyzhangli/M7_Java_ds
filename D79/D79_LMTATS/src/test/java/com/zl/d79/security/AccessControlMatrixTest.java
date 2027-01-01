@@ -139,6 +139,7 @@ class AccessControlMatrixTest {
             {"POST /api/v1/two/knowledge/retrieval/corpus/index", "检索", "ADMIN", "CTRL", "TwoKnowledgeRetrievalController"},
             {"POST /api/v1/two/knowledge/retrieval/search", "检索", "READ", "CTRL", "TwoKnowledgeRetrievalController"},
             {"GET /api/v1/workflow-runs/{runId}/observation", "运维", "READ", "SVC", "WorkflowObservationQueryService"},
+            {"GET /api/v1/ops/metrics", "运维", "READ", "SVC", "OpsMetricsController"},
     };
 
     /**

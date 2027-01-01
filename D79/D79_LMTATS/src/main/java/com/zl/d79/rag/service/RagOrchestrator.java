@@ -6,6 +6,7 @@ import com.zl.d79.dto.CitationDto;
 import com.zl.d79.equipment.EquipmentFacts;
 import com.zl.d79.equipment.EquipmentInformationExtractor;
 import com.zl.d79.knowledge.retrieval.RetrievalException;
+import com.zl.d79.ops.OpsMetrics;
 import com.zl.d79.rag.config.RagProperties;
 import com.zl.d79.rag.dto.RagRequest;
 import com.zl.d79.rag.model.AssembledContext;
@@ -79,9 +80,26 @@ public class RagOrchestrator {
     /**
      * 执行一次 RAG 问答：七态互斥，拒答/澄清/冲突分支可核验为"模型零调用"。
      *
+     * <p>D79-R1 观测壳形：本方法只做计时与终态计数后委托 {@link #doAnswer}，
+     * 原方法体（含全部受控出口）逐字保留——壳形让 RAG 环指标一处挂点覆盖全部
+     * 终态出口，无需侵入九条 return；参数拒绝类以异常上抛，由 API 环 outcome=error
+     * 兜底计数（RAG 状态轴不掺参数错误）。</p>
+     *
      * @throws RetrievalException 请求为空/查询空白等参数错误，交给统一异常处理
      */
     public RagResponse answer(RagRequest request) {
+        long opsStart = System.nanoTime();
+        RagResponse response = doAnswer(request);
+        long opsElapsedMillis = (System.nanoTime() - opsStart) / 1_000_000L;
+        OpsMetrics.count(OpsMetrics.M_RAG_ANSWERS,
+                "status", response.status().name(),
+                "mocked", String.valueOf(response.mocked()));
+        OpsMetrics.time(OpsMetrics.M_RAG_DURATION, opsElapsedMillis,
+                "status", response.status().name());
+        return response;
+    }
+
+    private RagResponse doAnswer(RagRequest request) {
         if (request == null) {
             throw new RetrievalException(ResultCode.PARAM_INVALID, "RAG 请求不能为空", "REQUEST_NULL");
         }

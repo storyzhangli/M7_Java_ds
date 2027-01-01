@@ -104,6 +104,7 @@ class DependencyAnalysisTest {
     private static final Set<String> IMPLICIT_DEPENDENCY_NAMESPACES = Set.of(
             "org.springframework.retry",
             "io.micrometer.observation",
+            "io.micrometer.core",
             "com.fasterxml.jackson",
             "com.zaxxer.hikari",
             "io.modelcontextprotocol.client",
@@ -303,7 +304,7 @@ class DependencyAnalysisTest {
         }
         assertTrue(IMPLICIT_DEPENDENCY_NAMESPACES.containsAll(usedButUndeclared),
                 "出现新的隐式依赖命名空间（源码在用但无声明、也不在已知 starter 覆盖内）：" + usedButUndeclared);
-        assertEquals(28, IMPLICIT_DEPENDENCY_NAMESPACES.size(),
+        assertEquals(29, IMPLICIT_DEPENDENCY_NAMESPACES.size(),
                 "统计口径：在册隐式命名空间枚数（与源码引用面同源，勿凭历史快照改）");
     }
 
@@ -421,6 +422,7 @@ class DependencyAnalysisTest {
         m.put("com.fasterxml.jackson", "传递：`spring-boot-starter-web` → starter-json → jackson-databind");
         m.put("com.zaxxer.hikari", "传递：`mybatis-plus-spring-boot3-starter` → spring-boot-starter-jdbc → HikariCP");
         m.put("io.micrometer.observation", "传递：spring-ai 可观测面 → micrometer-observation（隐式，DA-07）");
+        m.put("io.micrometer.core", "传递：spring-boot 可观测底座 → io.micrometer:micrometer-core（1.15.12，dependency:tree 留痕 docs/temp_docs/D79/dtree-micrometer.txt；D79-R1 观测指标面消费）");
         m.put("io.modelcontextprotocol.client", "传递：`spring-ai-starter-mcp-client` → io.modelcontextprotocol.sdk:mcp（0.18.3）");
         m.put("io.modelcontextprotocol.common", "传递：MCP SDK 公共件（同上）");
         m.put("io.modelcontextprotocol.json", "传递：MCP SDK JSON 抽象（同上）");

@@ -753,6 +753,12 @@ public final class ToolInvokeService {
         }
         // ====  §4 裁决三：执行记录账（观测副本，独立文件，写失败不阻断）====
         writeExecutionRecord(run, spec, entry, budgetDecision, elapsed);
+        // D79-R1 观测挂点：工具环计数与权威台账同一收口点（status=台账终态，
+        // 拒绝/超时/失败等非常态同样计数=失败必可观测；elapsed 与台账列同口径）。
+        com.zl.d79.ops.OpsMetrics.count(com.zl.d79.ops.OpsMetrics.M_TOOL_CALLS,
+                "tool", toolName, "status", status.name());
+        com.zl.d79.ops.OpsMetrics.time(com.zl.d79.ops.OpsMetrics.M_TOOL_DURATION, elapsed,
+                "tool", toolName, "status", status.name());
         return new ToolExecutionResult(toolName, status, code, List.copyOf(items), total,
                 elapsed, timeout, entry, budgetDecision);
     }

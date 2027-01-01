@@ -168,7 +168,7 @@ public final class LayerModel {
          */
         public List<String> foreignGenerationLiterals() {
             List<String> out = new ArrayList<>();
-            Matcher m = Pattern.compile("com\\.zl\\.d(?!78)\\d{2}").matcher(source);
+            Matcher m = Pattern.compile("com\\.zl\\.d(?!79)\\d{2}").matcher(source);
             while (m.find()) {
                 out.add(m.group());
             }
@@ -503,6 +503,9 @@ public final class LayerModel {
         m.put("logging", Layer.SUPPORT);
         m.put("access", Layer.SUPPORT);
         m.put("observability", Layer.SUPPORT);
+        // D79-R1 观测指标面（OpsMetrics 门面/跨线程上下文/快照端点）——支撑层既有
+        // 「可观测」语义位（logging/observability 同层），快照端点类走控制器角色坐标不入 API 层。
+        m.put("ops", Layer.SUPPORT);
         m.put("e2e", Layer.DRILL);
         m.put("experiment", Layer.DRILL);
         return Collections.unmodifiableMap(m);
