@@ -136,7 +136,7 @@ class OpsLowCardinalityTest {
     @Test
     @DisplayName("OBS3-07 定义册入册：tag_rejected 为第 16 枚且轴说明齐")
     void rejectionMetricRegistered() {
-        assertEquals(16, OpsMetrics.METRIC_DEFINITIONS.size());
+        assertEquals(17, OpsMetrics.METRIC_DEFINITIONS.size());
         OpsMetrics.MetricDef def = OpsMetrics.METRIC_DEFINITIONS.stream()
                 .filter(d -> OpsMetrics.M_TAG_REJECTED.equals(d.name()))
                 .findFirst().orElseThrow();

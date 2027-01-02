@@ -1,0 +1,50 @@
+{
+  "traceId" : "d80-r2-ml-8db20616508",
+  "rowCount" : 5,
+  "rows" : [ {
+    "step_seq" : "1",
+    "node_code" : "AUTHZ",
+    "phase_code" : "INPUT_VALIDATE",
+    "stage_code" : "TOOL_OK",
+    "verdict_code" : "ANSWER",
+    "failure_code" : "",
+    "started_at" : "2027-01-02T14:38:54.467953",
+    "finished_at" : "2027-01-02T14:38:54.469954"
+  }, {
+    "step_seq" : "2",
+    "node_code" : "CLASSIFY",
+    "phase_code" : "INTENT_CLASSIFY",
+    "stage_code" : "CLARIFY_REQUIRED",
+    "verdict_code" : "CLARIFY",
+    "failure_code" : "",
+    "started_at" : "2027-01-02T14:38:54.542185",
+    "finished_at" : "2027-01-02T14:38:54.548697"
+  }, {
+    "step_seq" : "3",
+    "node_code" : "CONTEXT_LOAD",
+    "phase_code" : "EVIDENCE_RETRIEVAL",
+    "stage_code" : "TOOL_OK",
+    "verdict_code" : "CLARIFY",
+    "failure_code" : "",
+    "started_at" : "2027-01-02T14:38:54.572301",
+    "finished_at" : "2027-01-02T14:38:54.810913"
+  }, {
+    "step_seq" : "4",
+    "node_code" : "EMIT",
+    "phase_code" : "ANSWER_GENERATION",
+    "stage_code" : "ANSWERED",
+    "verdict_code" : "CLARIFY",
+    "failure_code" : "",
+    "started_at" : "2027-01-02T14:38:54.829938",
+    "finished_at" : "2027-01-02T14:38:54.829938"
+  }, {
+    "step_seq" : "5",
+    "node_code" : "AUDIT",
+    "phase_code" : "GOVERNANCE",
+    "stage_code" : "TOOL_OK",
+    "verdict_code" : "ANSWER",
+    "failure_code" : "",
+    "started_at" : "2027-01-02T14:38:54.852594",
+    "finished_at" : "2027-01-02T14:38:54.876127"
+  } ]
+}

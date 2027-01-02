@@ -1,0 +1,5 @@
+{
+  "status" : 200,
+  "contentType" : "application/json",
+  "body" : "{\"code\":4291,\"msg\":\"请求频率或并发超出当前资源边界，请稍后重试\",\"data\":null}"
+}

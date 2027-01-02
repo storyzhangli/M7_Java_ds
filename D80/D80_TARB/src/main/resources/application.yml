@@ -492,6 +492,18 @@ app:
   #   J3 write-allowed-tools 含审批动词即 TOOL_CONFIG_INVALID。判据全部写死 Java，不入配置。
   # 默认值方向全部 fail-closed：enabled=false、allow-write=false、白名单空。
   # ------------------------------------------------------------------
+  # ---------- D80 限流与资源边界（关断位：默认 false=与上代形制逐位一致；ADR-D80-01/02） ----------
+  rate-limit:
+    enabled: ${D80_RATE_LIMIT_ENABLED:false}   # 单实例进程内限流，无 Redis 共享状态（部署形态结论见 ADR）
+    api-window-seconds: 60                     # 滑动窗口宽
+    api-limit-per-window: 300                  # 单主体（可信 tenant|user，未认证退 IP）每窗上限
+    maximum-keys: 20000                        # 登记表键位硬上限（洪泛自保：溢出=新键放行+overflow 计数）
+    idle-window-sweep: 4                       # 闲置窗口倍数清扫（键回收）
+    model-permits: 4                           # 模型并发许可（真实调用同 JVM 在途上限）
+    sse-permits: 8                             # SSE 活动流并发许可
+    bulkhead-wait-millis: 0                    # 0=fail-fast 拒绝，绝不无界排队
+    record-allow: true                         # 放行事件计数开关（高负载可关）
+
   tool:
     enabled: ${APP_TOOL_ENABLED:false}
     # 写面总闸。置 true 本身不放行任何东西，必须同时给出白名单（否则启动失败）。

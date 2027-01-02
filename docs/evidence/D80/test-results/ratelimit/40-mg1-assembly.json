@@ -1,0 +1,5 @@
+{
+  "bean" : "com.zl.d80.service.DeepSeekAiChatService",
+  "modelPermits" : 1,
+  "availableBefore" : 1
+}

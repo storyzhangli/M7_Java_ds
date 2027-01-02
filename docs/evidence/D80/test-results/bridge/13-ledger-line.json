@@ -1,0 +1,4 @@
+{
+  "rawLine" : "{\"ts\":1798871933816,\"toolName\":\"get_device_status\",\"catalogVersion\":\"v10\",\"riskLevel\":\"R2_READONLY_SCOPED\",\"sideEffect\":\"NONE\",\"actorUserId\":\"d80-r2-bridge-user\",\"tenantId\":\"d80-r2-tenant\",\"role\":\"USER\",\"action\":\"invoke.get_device_status\",\"targetRef\":\"5b7c765f70e22b503e59a0d607696198f64bd4da5a8c3cc858899e6519d343d4\",\"requestId\":\"6c9b41ddae0b42ddb82cbbf1a8c47705\",\"traceId\":\"d80-r2-trace-8dac6cdacb8\",\"argsSha256\":\"1991e91f98091ed9d7368e1a76fef1c6a4ef48974cb88921be42ef2315a9d344\",\"paramCount\":1,\"permissionDecision\":\"ALLOW\",\"status\":\"EMPTY\",\"reasonCode\":\"TOOL_EMPTY\",\"resultCount\":0,\"elapsedMillis\":197,\"timeoutMillis\":3000,\"remoteCalled\":false}",
+  "assertion" : "traceId == inbound X-Request-Id"
+}

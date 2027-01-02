@@ -16,6 +16,10 @@ import com.zl.d80.logging.TraceIdFilter;
 import com.zl.d80.model.ModelFailure;
 import com.zl.d80.model.ModelFailureCategory;
 import com.zl.d80.model.ModelFailureClassifier;
+import com.zl.d80.ops.OpsMetrics;
+import com.zl.d80.ratelimit.BulkheadGuard;
+import com.zl.d80.ratelimit.RateLimitConfiguration;
+import com.zl.d80.ratelimit.RateRejectedException;
 import com.zl.d80.service.ChatInvocation;
 import com.zl.d80.service.StreamChunk;
 import com.zl.d80.service.ThinkingSettings;
@@ -70,6 +74,9 @@ public class ChatStreamController {
     private final ModelCallProperties modelCallProperties;
     private final ModelFailureClassifier failureClassifier;
 
+    /** D80 SSE 并发舱壁（未开闸= null，全透传）。 */
+    private final BulkheadGuard bulkhead;
+
     public ChatStreamController(KnowledgeChatOrchestrator orchestrator,
                                 AiProperties aiProperties,
                                 RoleConversationService roleConversationService,
@@ -77,7 +84,8 @@ public class ChatStreamController {
                                 ChatHistoryService historyService,
                                 HistoryProperties historyProperties,
                                 ModelCallProperties modelCallProperties,
-                                ModelFailureClassifier failureClassifier) {
+                                ModelFailureClassifier failureClassifier,
+                                org.springframework.beans.factory.ObjectProvider<BulkheadGuard> bulkheadProvider) {
         this.orchestrator = orchestrator;
         this.aiProperties = aiProperties;
         this.roleConversationService = roleConversationService;
@@ -86,6 +94,26 @@ public class ChatStreamController {
         this.historyProperties = historyProperties;
         this.modelCallProperties = modelCallProperties;
         this.failureClassifier = failureClassifier;
+        this.bulkhead = bulkheadProvider.getIfAvailable();
+    }
+
+    /**
+     * D80 SSE 并发闸取位：入流前占位、流终态释放（emitter 三路回调 + 同步异常出口，租约幂等）。
+     * 预算内拿不到即抛拒绝——落在 PENDING 用户消息写入之前，拒绝不留脏行。
+     */
+    private BulkheadGuard.Lease acquireSseSlot() {
+        if (bulkhead == null) {
+            return BulkheadGuard.Lease.noopLease();
+        }
+        BulkheadGuard.Lease lease = bulkhead.tryAcquire(RateLimitConfiguration.LAYER_SSE);
+        if (lease == null) {
+            OpsMetrics.count(OpsMetrics.M_RATE_DECISIONS,
+                    "layer", RateLimitConfiguration.LAYER_SSE, "decision", "reject");
+            throw new RateRejectedException(RateLimitConfiguration.LAYER_SSE, 1);
+        }
+        OpsMetrics.count(OpsMetrics.M_RATE_DECISIONS,
+                "layer", RateLimitConfiguration.LAYER_SSE, "decision", "allow");
+        return lease;
     }
 
     @PostMapping(value = "/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE + ";charset=UTF-8")
@@ -100,6 +128,8 @@ public class ChatStreamController {
             throw new IllegalArgumentException("message 长度超过当前上限 " + maxLength + " 个字符，请缩短后重试");
         }
         final ThinkingSettings settings = thinkingSettingsResolver.resolve(request);
+        // D80：SSE 并发舱壁——校验后、落库前占位（拒绝=HTTP 200 + code 4291 + Retry-After）
+        final BulkheadGuard.Lease sseSlot = acquireSseSlot();
         final boolean retrieveEnabled = Boolean.TRUE.equals(request.getRetrieveEnabled());
         final String owner = historyService.resolveOwner(
                 httpRequest.getHeader(historyProperties.getDevUserHeader()));
@@ -112,17 +142,28 @@ public class ChatStreamController {
         final ChatHistoryService.TurnStart turn;
         final ChatInvocation invocation;
         if (StringUtils.hasText(request.getScene())) {
-            roleContext = roleConversationService.prepare(request, owner);
+            try {
+                roleContext = roleConversationService.prepare(request, owner);
+            } catch (RuntimeException ex) {
+                sseSlot.close();
+                throw ex;
+            }
             turn = roleContext.turn();
             invocation = roleContext.invocation();
         } else {
-            turn = historyService.startTurn(owner, request.getSessionId(),
-                    "", "", 0, request.getMessage());
+            try {
+                turn = historyService.startTurn(owner, request.getSessionId(),
+                        "", "", 0, request.getMessage());
+            } catch (RuntimeException ex) {
+                sseSlot.close();
+                throw ex;
+            }
             try {
                 invocation = new ChatInvocation(null, message,
                         HistoryMessageConverter.toTurns(
                                 historyService.getContextWindow(turn.session().getSessionId())));
             } catch (RuntimeException ex) {
+                sseSlot.close();
                 historyService.failTurn(turn, ex.getClass().getSimpleName(),
                         ex.getClass().getSimpleName());
                 throw ex;
@@ -154,6 +195,7 @@ public class ChatStreamController {
         try {
             outcome = orchestrator.stream(invocation, settings, retrieveEnabled);
         } catch (RuntimeException ex) {
+            sseSlot.close();
             historyService.failTurn(turn, ex.getClass().getSimpleName(), "流式响应准备失败");
             throw ex;
         }
@@ -225,10 +267,12 @@ public class ChatStreamController {
         subscriptionRef.set(subscription);
 
         emitter.onCompletion(() -> {
+            sseSlot.close();
             finished.set(true);
             subscription.dispose();
         });
         emitter.onTimeout(() -> {
+            sseSlot.close();
             log.warn("SSE 容器兜底超时关闭，requestId={}", requestId);
             subscription.dispose();
             if (persisted.compareAndSet(false, true)) {
@@ -237,6 +281,7 @@ public class ChatStreamController {
             handleTimeout(emitter, finished);
         });
         emitter.onError(ex -> {
+            sseSlot.close();
             log.warn("SSE 连接异常/客户端断开，requestId={}，类型={}", requestId, ex.getClass().getSimpleName());
             finished.set(true);
             subscription.dispose();

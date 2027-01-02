@@ -1,0 +1,5 @@
+{
+  "responseStatus" : 200,
+  "frame" : "{\"jsonrpc\":\"2.0\",\"id\":\"102\",\"result\":{\"content\":[{\"type\":\"text\",\"text\":\"{\\\"toolName\\\":\\\"get_device_status\\\",\\\"status\\\":\\\"EMPTY\\\",\\\"reasonCode\\\":\\\"TOOL_EMPTY\\\",\\\"message\\\":\\\"ok_empty\\\",\\\"items\\\":[],\\\"totalCount\\\":0}\"}],\"isError\":false}}",
+  "requestIdSent" : "d80-r2-trace-8dac6cdacb8"
+}

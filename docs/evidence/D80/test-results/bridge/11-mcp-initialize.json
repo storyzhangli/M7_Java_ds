@@ -1,0 +1,6 @@
+{
+  "sessionIssued" : true,
+  "requestIdSent" : "d80-r2-trace-8dac6cdacb8",
+  "responseStatus" : 200,
+  "body" : "{\"jsonrpc\":\"2.0\",\"id\":\"101\",\"result\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{\"logging\":{},\"tools\":{\"listChanged\":true}},\"serverInfo\":{\"name\":\"d80-equipment-status-server\",\"version\":\"1.0.0\"}}}"
+}

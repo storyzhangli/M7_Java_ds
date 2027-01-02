@@ -1,0 +1,4 @@
+{
+  "needlesScanned" : [ "jdbc", "select ", "insert ", "password", "com.mysql", "c3p0", "at java.", "hikari" ],
+  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"12c745f2ad0943c48f200d7ae846571b\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)"
+}

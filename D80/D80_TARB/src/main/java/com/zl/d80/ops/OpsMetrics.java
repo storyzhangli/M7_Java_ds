@@ -76,6 +76,13 @@ public final class OpsMetrics {
      */
     public static final String M_TAG_REJECTED = "d80.metrics.tag_rejected";
 
+    /**
+     * D80 限流与资源边界决策计数：axes=layer（api|model|sse 封闭词表）、
+     * decision（allow|reject|overflow 封闭词表）——被拒与放行都可观测，
+     * 溢出（登记表洪泛自保放行）单列轴值防止误读成正常放行。
+     */
+    public static final String M_RATE_DECISIONS = "d80.ratelimit.decisions";
+
     /** 指标定义（指标定义表的机器可读权威源，快照端点原样输出）。 */
     public record MetricDef(String name, String kind, String axes, String meaning) {
     }
@@ -122,7 +129,10 @@ public final class OpsMetrics {
                             + "在 API 层 outcome=error 兜底可见）"),
             new MetricDef(M_TAG_REJECTED, "counter", "metric,axis",
                     "低基数治理拒收计数（R2 整改④）：tag 值越出封闭词表或机读形状时被归入 "
-                            + "__other__ ——越界事件可观测，自由文本绝不入标签基数"));
+                            + "__other__ ——越界事件可观测，自由文本绝不入标签基数"),
+            new MetricDef(M_RATE_DECISIONS, "counter", "layer,decision",
+                    "D80 限流决策计数：layer=api|model|sse；decision=allow|reject|overflow"
+                            + "（overflow=登记表洪泛自保放行，拒绝路径必计=资源边界事件可还原）"));
 
     // ==== 低基数治理（上代-R2 整改④）====
 

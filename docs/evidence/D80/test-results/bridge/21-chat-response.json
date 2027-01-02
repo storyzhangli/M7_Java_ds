@@ -1,0 +1,5 @@
+{
+  "echoed" : "d80-r2-ml-8db20616508",
+  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"8996fd92e9f34961bb558f6a7a3e67d1\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)",
+  "traceSent" : "d80-r2-ml-8db20616508"
+}

@@ -128,6 +128,26 @@ public class GlobalExceptionHandler {
     }
 
     /**
+     * D80 舱壁并发拒绝：模型/SSE 并发许可在等待预算内不可用。
+     * 统一 code=4291 + Retry-After 头（HTTP 200 契约沿袭全局形制）；
+     * 只回层名与固定文案，不回显许可数、请求内容或身份（输出边界 D77 沿袭）。
+     */
+    @ExceptionHandler(com.zl.d80.ratelimit.RateRejectedException.class)
+    public Result<Void> handleRateRejected(com.zl.d80.ratelimit.RateRejectedException ex,
+                                           HttpServletResponse response) {
+        // 指标唯一账在决策抛点（filter/controller/service——D80-R1 全层 allow/reject/overflow
+        // 均在抛点计）；此处不再重复 count——否则一次拒绝记两笔（full-01 AB 互指对暴露
+        // 本重复：common→ops 边即此行）
+        log.warn("资源边界拒绝：layer={}，retryAfterSeconds={}", ex.layer(), ex.retryAfterSeconds());
+        response.setHeader("Retry-After", String.valueOf(ex.retryAfterSeconds()));
+        // 层级定位走响应头（观测/诊断轴）；响应体维持固定安全消息，不带内部细节
+        response.setHeader("X-Rate-Layer", ex.layer());
+        return Result.fail(ResultCode.RATE_LIMITED);
+    }
+
+    /**
+     * 数据库完整性冲突（如 template_id 唯一约束在并发创建时兜底）。
+    /**
      * 数据库完整性冲突（如 template_id 唯一约束在并发创建时兜底）。
      * 对外只给稳定业务提示，SQL 状态与约束名仅写服务端日志，不回显数据库细节。
      */

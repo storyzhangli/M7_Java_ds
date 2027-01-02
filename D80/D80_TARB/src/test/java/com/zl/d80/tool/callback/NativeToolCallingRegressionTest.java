@@ -453,7 +453,8 @@ class NativeToolCallingRegressionTest {
             CatalogToolCallbackProvider mountedProvider, com.zl.d80.mcp.McpToolBundle bundle) {
         var service = new com.zl.d80.service.DeepSeekAiChatService(
                 org.mockito.Mockito.mock(org.springframework.ai.chat.model.ChatModel.class),
-                new com.zl.d80.config.AiProperties());
+                new com.zl.d80.config.AiProperties(),
+                org.mockito.Mockito.mock(org.springframework.beans.factory.ObjectProvider.class));
         if (mountedProvider != null) {
             service.setModelFacingToolCallbacks(mountedProvider);
         }

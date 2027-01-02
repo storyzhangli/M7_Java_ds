@@ -1,0 +1,5 @@
+{
+  "denyMillis" : 1507,
+  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"ce2c067ca3d747bebc8e6e9113ce24be\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)",
+  "status" : 200
+}

@@ -4,6 +4,10 @@ import com.zl.d80.common.AiConfigurationException;
 import com.zl.d80.config.AiConstants;
 import com.zl.d80.config.AiProperties;
 import com.zl.d80.dto.ChatReplyResponse;
+import com.zl.d80.ops.OpsMetrics;
+import com.zl.d80.ratelimit.BulkheadGuard;
+import com.zl.d80.ratelimit.RateLimitConfiguration;
+import com.zl.d80.ratelimit.RateRejectedException;
 import com.zl.d80.logging.TraceIdFilter;
 import com.zl.d80.observability.ModelCallRecorder;
 import com.zl.d80.mcp.McpToolBundle;
@@ -77,6 +81,9 @@ public class DeepSeekAiChatService implements AiChatService {
      */
     private final String reasonerModel;
 
+    /** D80 模型并发舱壁（未开闸= null，全透传；开闸由容器注入）。 */
+    private final BulkheadGuard bulkhead;
+
     /**
      *  模型面工具挂载集（可选装配，未开即 null）。
      *
@@ -121,12 +128,33 @@ public class DeepSeekAiChatService implements AiChatService {
 
     public DeepSeekAiChatService(
             ChatModel chatModel,
-            AiProperties aiProperties) {
+            AiProperties aiProperties,
+            org.springframework.beans.factory.ObjectProvider<BulkheadGuard> bulkheadProvider) {
         this.chatModel = chatModel;
         this.chatClient = ChatClient.builder(chatModel).build();
         this.apiKey = aiProperties.getApiKey();
         this.model = aiProperties.getModel();
         this.reasonerModel = aiProperties.getThinking().getReasonerModel();
+        this.bulkhead = bulkheadProvider.getIfAvailable();
+    }
+
+    /**
+     * D80 模型并发闸取位：预算内拿不到许可即抛拒绝（<b>无排队占坑</b>）；
+     * 未开闸进程返回空租约透传（无闸与闸拒语义分离，BulkheadGuard 契约）。
+     */
+    private BulkheadGuard.Lease acquireModelSlot() {
+        if (bulkhead == null) {
+            return BulkheadGuard.Lease.noopLease();
+        }
+        BulkheadGuard.Lease lease = bulkhead.tryAcquire(RateLimitConfiguration.LAYER_MODEL);
+        if (lease == null) {
+            OpsMetrics.count(OpsMetrics.M_RATE_DECISIONS,
+                    "layer", RateLimitConfiguration.LAYER_MODEL, "decision", "reject");
+            throw new RateRejectedException(RateLimitConfiguration.LAYER_MODEL, 1);
+        }
+        OpsMetrics.count(OpsMetrics.M_RATE_DECISIONS,
+                "layer", RateLimitConfiguration.LAYER_MODEL, "decision", "allow");
+        return lease;
     }
 
     @Override
@@ -237,7 +265,9 @@ public class DeepSeekAiChatService implements AiChatService {
         log.info("D16 角色对话同步调用，thinkingEnabled={}，model={}，历史消息数={}",
                 settings.enabled(), effectiveModel, invocation.history().size());
 
-        try {
+        // D80：模型并发舱壁——真实调用发起前占位，出口统一释放（效果变量形制）
+        BulkheadGuard.Lease slot = acquireModelSlot();
+        try (slot) {
             ChatResponse response = this.chatModel.call(prompt);
             modelCall.observe(response);
             AssistantMessage output = response.getResult().getOutput();
@@ -290,14 +320,19 @@ public class DeepSeekAiChatService implements AiChatService {
         String effectiveModel = effectiveModel(settings);
         log.info("D16 角色对话流式调用，thinkingEnabled={}，model={}，历史消息数={}",
                 settings.enabled(), effectiveModel, invocation.history().size());
-        return observedTypedStream(effectiveModel, () -> this.chatClient.prompt()
-                .messages(buildMessages(invocation))
-                .options(buildModelOptions(effectiveModel))
-                .stream()
-                .chatResponse())
-                .doOnComplete(() -> log.info("D16 角色对话流式调用正常结束，model={}", effectiveModel))
-                .doOnError(ex -> log.error("D16 角色对话流式调用异常，异常类型: {}",
-                        ex.getClass().getSimpleName()));
+        // D80：模型并发舱壁（流式）——Flux.using 把取位推迟到订阅时刻，完成/错误/取消三路统一释放；
+        // 拒绝以流内 onError 终态呈现（响应头已出，HTTP 面语义见 ADR-D80-05）
+        return Flux.using(this::acquireModelSlot,
+                slot -> observedTypedStream(effectiveModel, () -> this.chatClient.prompt()
+                        .messages(buildMessages(invocation))
+                        .options(buildModelOptions(effectiveModel))
+                        .stream()
+                        .chatResponse())
+                        .doOnComplete(() -> log.info("D16 角色对话流式调用正常结束，model={}", effectiveModel))
+                        .doOnError(ex -> log.error("D16 角色对话流式调用异常，异常类型: {}",
+                                ex.getClass().getSimpleName())),
+                BulkheadGuard.Lease::close,
+                false);
     }
 
     @Override

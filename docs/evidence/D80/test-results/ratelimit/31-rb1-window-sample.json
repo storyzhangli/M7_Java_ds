@@ -1,0 +1,8 @@
+{
+  "windowSeconds" : 2,
+  "limit" : 3,
+  "requests" : 5,
+  "allowed" : 3,
+  "rejected" : 2,
+  "firstRejectBody" : "{\"code\":4291,\"msg\":\"请求频率或并发超出当前资源边界，请稍后重试\",\"data\":{\"retryAfterSeconds\":1}}"
+}

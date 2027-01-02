@@ -1,0 +1,127 @@
+package com.zl.d80.ratelimit;
+
+import com.zl.d80.config.AiProperties;
+import com.zl.d80.service.ChatInvocation;
+import com.zl.d80.service.DeepSeekAiChatService;
+import com.zl.d80.service.ThinkingSettings;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
+import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.beans.factory.ObjectProvider;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+/**
+ * D80 模型并发舱壁挂点单元族（RL-M）：DeepSeekAiChatService 的取位/释放/拒绝三形制。
+ *
+ * <p>ChatModel 用 Mockito 打桩——本族验证的是<b>闸的占位与归还</b>，不是模型响应；
+ * 真实模型链路归 AI_MODE 门控的 boot 族，两账分开。桩体抛错不影响闸语义断言
+ * （try-with-resources 的 finally 释放路径正是被测面）。</p>
+ */
+@DisplayName("RL-M｜模型并发舱壁挂点（Mock ChatModel，验证占位/释放）")
+class DeepSeekAiChatServiceSlotTest {
+
+    private AiProperties props() {
+        AiProperties p = new AiProperties();
+        // 非占位密钥形态：能通过 validateCredential，让执行流真正抵达舱壁取位点
+        p.setApiKey("sk-test-not-a-placeholder-0123456789");
+        p.setModel("deepseek-chat");
+        return p;
+    }
+
+    @SuppressWarnings("unchecked")
+    private ObjectProvider<BulkheadGuard> providerOf(BulkheadGuard guard) {
+        ObjectProvider<BulkheadGuard> provider = Mockito.mock(ObjectProvider.class);
+        Mockito.when(provider.getIfAvailable()).thenReturn(guard);
+        return provider;
+    }
+
+    private DeepSeekAiChatService newService(BulkheadGuard guard) {
+        // 桩体抛 RuntimeException：同步路径在占位后失败——finally 必须归还许可
+        ChatModel chatModel = Mockito.mock(ChatModel.class);
+        Mockito.when(chatModel.call(Mockito.any(org.springframework.ai.chat.prompt.Prompt.class)))
+                .thenThrow(new IllegalStateException("stub"));
+        return new DeepSeekAiChatService(chatModel, props(), providerOf(guard));
+    }
+
+    @Test
+    @DisplayName("M1 同步入口占位→异常出口归还：许可恢复初值（无泄漏）")
+    void syncAcquireReleaseOnFailure() {
+        BulkheadGuard guard = new BulkheadGuard(0);
+        guard.registerLayer(RateLimitConfiguration.LAYER_MODEL, 1);
+        DeepSeekAiChatService service = newService(guard);
+
+        assertThrows(IllegalStateException.class, () -> service.chat(
+                new ChatInvocation(null, "ping", List.of()), ThinkingSettings.legacyDefault()));
+        assertEquals(1, guard.available(RateLimitConfiguration.LAYER_MODEL),
+                "异常出口后许可必须归还（资源释放轴）");
+    }
+
+    @Test
+    @DisplayName("M2 占位中二次调用被拒：第二路收到 RateRejectedException（非排队）")
+    void rejectWhileHeld() {
+        BulkheadGuard guard = new BulkheadGuard(0);
+        guard.registerLayer(RateLimitConfiguration.LAYER_MODEL, 1);
+        // 手工占住唯一许可，再走 service：取位失败→拒绝异常
+        BulkheadGuard.Lease held = guard.tryAcquire(RateLimitConfiguration.LAYER_MODEL);
+        DeepSeekAiChatService service = newService(guard);
+
+        RateRejectedException ex = assertThrows(RateRejectedException.class, () -> service.chat(
+                new ChatInvocation(null, "ping", List.of()), ThinkingSettings.legacyDefault()));
+        assertEquals(RateLimitConfiguration.LAYER_MODEL, ex.layer());
+        assertTrue(ex.getMessage().contains(RateLimitConfiguration.LAYER_MODEL));
+        assertTrue(ex.getMessage().contains("layer=" + RateLimitConfiguration.LAYER_MODEL), "固定形制");
+        assertTrue(!ex.getMessage().contains("sk-test"), "异常消息不得含密钥");
+        held.close();
+    }
+
+    @Test
+    @DisplayName("M3 无闸透传：provider 返回 null（未开闸）时调用直达下游（不再受 D80 影响）")
+    void noGuardPassthrough() {
+        ObjectProvider<BulkheadGuard> empty = providerOf(null);
+        ChatModel chatModel = Mockito.mock(ChatModel.class);
+        Mockito.when(chatModel.call(Mockito.any(org.springframework.ai.chat.prompt.Prompt.class)))
+                .thenThrow(new IllegalStateException("stub"));
+        DeepSeekAiChatService service = new DeepSeekAiChatService(chatModel, props(), empty);
+        // 直达桩体：收到的是 stub 的 IllegalStateException，而非限流拒绝
+        IllegalStateException ex = assertThrows(IllegalStateException.class, () -> service.chat(
+                new ChatInvocation(null, "ping", List.of()), ThinkingSettings.legacyDefault()));
+        assertEquals("stub", ex.getMessage());
+    }
+
+    @Test
+    @DisplayName("M4 流式入口冷态不占位：Flux 未订阅=许可零消耗；取消订阅即归还")
+    void streamLazyAcquire() {
+        BulkheadGuard guard = new BulkheadGuard(0);
+        guard.registerLayer(RateLimitConfiguration.LAYER_MODEL, 1);
+        ChatModel chatModel = Mockito.mock(ChatModel.class);
+        Mockito.when(chatModel.stream(Mockito.any(org.springframework.ai.chat.prompt.Prompt.class)))
+                .thenReturn(reactor.core.publisher.Flux.never());
+        DeepSeekAiChatService service = new DeepSeekAiChatService(chatModel, props(), providerOf(guard));
+
+        var flux = service.streamChat(new ChatInvocation(null, "ping", List.of()),
+                ThinkingSettings.legacyDefault());
+        assertEquals(1, guard.available(RateLimitConfiguration.LAYER_MODEL),
+                "cold Flux 不得提前占位（订阅期取位形制）");
+
+        reactor.core.Disposable sub = flux.subscribe();
+        // Flux.using 在订阅时刻取位
+        assertEquals(0, guard.available(RateLimitConfiguration.LAYER_MODEL),
+                "订阅后许可必须被占用");
+        sub.dispose();
+        // cleanup 由 cancel 触发（Flux.using eager=false：终态后归还）——轮询有界等待，不用不存在的 API
+        long deadline = System.currentTimeMillis() + 2_000L;
+        while (guard.available(RateLimitConfiguration.LAYER_MODEL) != 1
+                && System.currentTimeMillis() < deadline) {
+            Thread.onSpinWait();
+        }
+        assertEquals(1, guard.available(RateLimitConfiguration.LAYER_MODEL),
+                "取消订阅后许可归还（三路释放之 cancel 轴）");
+    }
+}

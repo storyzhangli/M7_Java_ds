@@ -78,7 +78,7 @@ class ConfigLayeringTest {
             "TWO_PGVECTOR_ENABLED", "TWO_EMBEDDING_KEY_REQUIRED");
 
     /** 在册：ENV 默认值布尔总数（8 true ＋ 14 false；R2 未新增 ENV 占位符，枚数不变）。 */
-    private static final int ENV_BOOLEAN_DEFAULT_TOTAL = 22;
+    private static final int ENV_BOOLEAN_DEFAULT_TOTAL = 23; // D80-R1：新增 D80_RATE_LIMIT_ENABLED=false（限流总开关 fail-open 默认）
 
     /** 在册：必须 fail-closed（默认 false）的安全／暴露／副作用面开关。 */
     private static final Set<String> MUST_BE_FALSE = Set.of(
@@ -89,14 +89,14 @@ class ConfigLayeringTest {
             "D80_FAULT_INJECTION_ENABLED", "EMBEDDING_KEY_REQUIRED",
             "PG_VECTOR_INITIALIZE_SCHEMA", "PG_VECTOR_REMOVE_EXISTING");
 
-    /** 在册：{@code @ConfigurationProperties} 前缀（21 枚）。 */
+    /** 在册：{@code @ConfigurationProperties} 前缀（22 枚；D80-R1 新增 app.rate-limit）。 */
     private static final Set<String> CONFIG_PROPERTIES_PREFIXES = Set.of(
             "app.access", "app.ai", "app.conversation.redis", "app.ai.model-call",
             "app.prompt.cache", "app.ai.history", "app.hybrid", "app.ai.knowledge",
             "app.knowledge.chunking", "app.knowledge.import", "app.embedding", "app.retrieval",
             "app.knowledge.table", "app.vector-index", "app.vector-index.fault-injection",
             "app.vectorstore.pgvector", "app.access-log", "app.rag", "app.rerank", "app.tool",
-            "app.workflow.mainline");
+            "app.workflow.mainline", "app.rate-limit");
 
     /**
      * 在册：允许 {@code matchIfMissing = true}（缺省即装配）的键，实测 4 枚。
@@ -220,9 +220,9 @@ class ConfigLayeringTest {
                 withDefault++;
             }
         }
-        assertEquals(129, distinct.size(),
+        assertEquals(130, distinct.size(),
                 "统计口径：主 yml 中 ${ENV}／${ENV:default} 的 ENV 名去重枚数，实测＝" + distinct.size());
-        assertEquals(134, total, "统计口径：ENV 占位符出现次数（含重复引用）");
+        assertEquals(135, total, "统计口径：ENV 占位符出现次数（含重复引用）；D80-R1 +1＝D80_RATE_LIMIT_ENABLED");
         assertEquals(total, withDefault,
                 "存在无默认值的 ENV 占位符：缺失时启动即失败，属未登记的强依赖（应显式给默认或说明）");
         assertEquals(0, count(text, "\\$\\{(?![A-Z])[^}]+\\}"),
@@ -272,7 +272,7 @@ class ConfigLayeringTest {
 
     @Test
     @Order(6)
-    @DisplayName("CL-06 安全／暴露／副作用开关默认值冻结：22 枚布尔默认，true 面仅 8 枚在册")
+    @DisplayName("CL-06 安全／暴露／副作用开关默认值冻结：23 枚布尔默认，true 面仅 8 枚在册（D80-R1 +D80_RATE_LIMIT_ENABLED）")
     void booleanDefaultsAreFrozen() throws IOException {
         Map<String, String> defaults = envDefaults(MAIN_YML);
         Set<String> trueSet = new LinkedHashSet<>();
@@ -344,8 +344,9 @@ class ConfigLayeringTest {
         assertTrue(ACTIVE_PROFILES_ALLOWED.containsAll(used),
                 "统计口径：@ActiveProfiles 实际使用档名，在册＝" + ACTIVE_PROFILES_ALLOWED
                         + "，实测＝" + used + "（新增档名须同时说明为何不用命令行激活）");
-        assertEquals(19, usage.getOrDefault("tool", 0),
-                "统计口径：@ActiveProfiles(\"tool\") 出现次数（容器面主力档），实测＝" + usage);
+        assertEquals(20, usage.getOrDefault("tool", 0),
+                "统计口径：@ActiveProfiles(\"tool\") 出现次数（容器面主力档；D80-R1 增 RateLimitBootTest +1：19→20；"
+                        + "RateLimitModelGateBoot 为 deepseek 门控臂不激活 tool 档），实测＝" + usage);
         assertTrue(usage.size() >= 1, "扫描面为空说明解析失效（假绿信号）");
     }
 
@@ -353,7 +354,7 @@ class ConfigLayeringTest {
 
     @Test
     @Order(9)
-    @DisplayName("CL-09 配置绑定前缀在册对账：21 枚，新增前缀必须入册（配置面的受控入口）")
+    @DisplayName("CL-09 配置绑定前缀在册对账：22 枚，新增前缀必须入册（配置面的受控入口）")
     void configurationPropertiesPrefixesAreRegistered() throws IOException {
         Set<String> actual = new LinkedHashSet<>();
         Pattern p = Pattern.compile("@ConfigurationProperties\\s*\\(\\s*(?:prefix\\s*=\\s*)?\"([\\w.\\-]+)\"");
@@ -364,7 +365,7 @@ class ConfigLayeringTest {
             }
         }
         assertEquals(CONFIG_PROPERTIES_PREFIXES, actual,
-                "统计口径：main 侧 @ConfigurationProperties 前缀去重枚数（在册 21），实测＝" + actual);
+                "统计口径：main 侧 @ConfigurationProperties 前缀去重枚数（在册 22），实测＝" + actual);
         for (String prefix : actual) {
             assertTrue(prefix.startsWith("app.") || prefix.startsWith("spring."),
                     "配置前缀必须落在 app. 或 spring. 命名空间：" + prefix);
@@ -458,7 +459,7 @@ class ConfigLayeringTest {
                 .append(Files.readString(MAIN_YML, StandardCharsets.UTF_8).split("\n", -1).length)
                 .append(" 行） | 唯一权威入口，无内嵌 `---` 分支 |\n");
         sb.append("| ENV 占位符 | 主 yml `${ENV:default}` | ").append(defaults.size())
-                .append(" 枚去重／134 次出现 | <b>本代真正的环境差异承载面</b> |\n");
+                .append(" 枚去重／135 次出现 | <b>本代真正的环境差异承载面</b> |\n");
         sb.append("| profile 件 | `src/test/resources/application-<name>.yml` | ")
                 .append(PROFILE_NAMES.size()).append(" 份 | 分层完全在测试侧，main 侧无 profile 件 |\n");
         sb.append("| 模板件 | `application-local.yml.example` | 1 份 | 不参与激活（非 .yml 后缀） |\n");

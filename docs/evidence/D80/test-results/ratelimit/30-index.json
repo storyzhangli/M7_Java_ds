@@ -1,0 +1,5 @@
+{
+  "residualAuthRows" : 0,
+  "residualMessageRows" : 0,
+  "evidenceFiles" : [ "30-index.json", "31-rb1-window-sample.json", "32-rb1-recovery.json", "33-rb2-model-denied.json", "34-rb3-sse-denied.json", "35-rb4-leak-scan.json", "36-rb5-concurrency-sample.json", "37-rb6-pool-exhaustion.json", "40-mg1-assembly.json", "41-mg2-denied.json", "42-mg3-stream.json" ]
+}

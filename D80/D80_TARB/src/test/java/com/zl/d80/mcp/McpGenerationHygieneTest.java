@@ -131,17 +131,35 @@ class McpGenerationHygieneTest {
     @DisplayName("G3 本代新建与改动件一律 LF＋UTF-8 无 BOM（行尾口径同仓同类前代件）")
     void touchedFilesAreCleanText() throws Exception {
         List<String> touched = List.of(
-                "src/main/java/com/zl/d80/mcp/McpErrorBodySanitizingServlet.java",
-                "src/main/java/com/zl/d80/mcp/McpServerTransportConfiguration.java",
-                "src/main/java/com/zl/d80/mcp/EquipmentStatusMcpTool.java",
+                "src/main/java/com/zl/d80/common/errors/ApiErrorCatalog.java",
+                "src/main/java/com/zl/d80/common/GlobalExceptionHandler.java",
+                "src/main/java/com/zl/d80/common/ResultCode.java",
+                "src/main/java/com/zl/d80/controller/ChatStreamController.java",
+                "src/main/java/com/zl/d80/ops/OpsMetrics.java",
+                "src/main/java/com/zl/d80/ratelimit/BulkheadGuard.java",
+                "src/main/java/com/zl/d80/ratelimit/RateLimitConfiguration.java",
+                "src/main/java/com/zl/d80/ratelimit/RateLimitFilter.java",
+                "src/main/java/com/zl/d80/ratelimit/RateLimitOpsVocabulary.java",
+                "src/main/java/com/zl/d80/ratelimit/RateLimitProperties.java",
+                "src/main/java/com/zl/d80/ratelimit/RateLimitRegistry.java",
+                "src/main/java/com/zl/d80/ratelimit/RateRejectedException.java",
+                "src/main/java/com/zl/d80/ratelimit/SlidingWindowCounter.java",
                 "src/main/java/com/zl/d80/service/DeepSeekAiChatService.java",
-                "src/main/java/com/zl/d80/access/AuthPrincipal.java",
-                "src/main/java/com/zl/d80/access/AuthTokenHasher.java",
                 "src/main/resources/application.yml",
-                "src/main/resources/logback-spring.xml",
-                "src/test/resources/application-tool.yml",
-                "src/test/resources/application-mcpclient.yml",
-                "src/test/resources/application-e2e.yml");
+                "src/test/java/com/zl/d80/architecture/ArchitectureBoundaryTest.java",
+                "src/test/java/com/zl/d80/architecture/ConfigLayeringTest.java",
+                "src/test/java/com/zl/d80/architecture/LayerModel.java",
+                "src/test/java/com/zl/d80/ops/OpsLowCardinalityTest.java",
+                "src/test/java/com/zl/d80/ops/OpsMetricsWiringTest.java",
+                "src/test/java/com/zl/d80/ops/OpsTraceBootTest.java",
+                "src/test/java/com/zl/d80/ratelimit/BulkheadGuardTest.java",
+                "src/test/java/com/zl/d80/ratelimit/DeepSeekAiChatServiceSlotTest.java",
+                "src/test/java/com/zl/d80/ratelimit/RateLimitBootTest.java",
+                "src/test/java/com/zl/d80/ratelimit/RateLimitFilterTest.java",
+                "src/test/java/com/zl/d80/ratelimit/RateLimitModelGateBoot.java",
+                "src/test/java/com/zl/d80/ratelimit/RateLimitWindowTest.java",
+                "src/test/java/com/zl/d80/tool/callback/NativeToolCallingRegressionTest.java",
+                "src/test/java/com/zl/d80/workflow/model/WorkflowStateEnumTest.java");
         List<String> bad = new ArrayList<>();
         for (String rel : touched) {
             byte[] b = Files.readAllBytes(Paths.get(rel));
@@ -153,7 +171,7 @@ class McpGenerationHygieneTest {
                 bad.add(rel + " 有 CR");
             }
         }
-        assertEquals(List.of(), bad, "改动件行尾／编码不合规（11 件全量核）");
+        assertEquals(List.of(), bad, "改动件行尾／编码不合规（29 件全量核，D80-R1 触碰集实算）");
         // 测试树自证：本代新写与移植的测试件同口径
         List<String> testBad = new ArrayList<>();
         try (var s = Files.walk(Paths.get("src", "test", "java"))) {
@@ -287,8 +305,9 @@ class McpGenerationHygieneTest {
         // 臂 2｜仓根（cwd/../.. = M7_Java_ds）：枚举在册代际目录，判据是「恰为本仓在册代际集合」。
         // 本仓事实纠偏（R1 代际链刷新，线级 §1.2 要求数字现算、§跨仓禁互引）：
         // M7_Java_ds 是独立新仓，来源仓 M6-Java-ds 的 D64~D74 属<b>另一仓</b>，按线级规则不得出现在本仓；
-        // 本仓在册代际＝[D75, D76, D77, D78, D80]（D75~D78＝本仓既有代际交付，D80＝本代；
-        // 任务书前提钉死：D80 骨架由 D78 迁移而来，D78 目录属合法在册，不是「整代夹带」）。
+        // 本仓在册代际＝[D75, D76, D77, D78, D79, D80]（D75~D79＝本仓既有代际交付，D80＝本代；
+        // D80-R1 纠偏：任务书前提钉死「D80 骨架由 D79 迁移而来」（本仓 D79 R2 已 commit e1cf4dc），
+        // 原注释「自 D78 迁移」为 R1 首刻误写；D79/D78 目录均属合法在册，不是「整代夹带」）。
         // 判定仍是<b>封闭集合</b>：新增代际目录须随实扫同步入册，来源仓代际（D64~D74）任一出现即红，
         // 禁止改成「包含即绿」，也禁止把枚数改少。
         try (var s = Files.list(Paths.get("..", ".."))) {
@@ -300,9 +319,9 @@ class McpGenerationHygieneTest {
             }
         }
         java.util.Collections.sort(generations);
-        assertEquals(List.of("D75", "D76", "D77", "D78", "D80"), generations,
-                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D76, D77, D78, D80]（D75~D78＝本仓既有代际交付，"
-                        + "D80＝本代，骨架自 D78 迁移属任务书前提；"
+        assertEquals(List.of("D75", "D76", "D77", "D78", "D79", "D80"), generations,
+                "本仓（M7_Java_ds）在册代际目录应恰为 [D75, D76, D77, D78, D79, D80]（D75~D79＝本仓既有代际交付，"
+                        + "D80＝本代，骨架自 D79 迁移属任务书前提（R1 纠偏）；"
                         + "来源仓 M6-Java-ds 的 D64~D74 属另一仓，按线级规则不得出现在本仓），实=" + generations);
         assertEquals(List.of(), copies,
                 "代际根 D80 内不得出现非本代模块目录副本（D80 整改口径：本仓骨架自 M6-Java-ds/D74 迁移，"

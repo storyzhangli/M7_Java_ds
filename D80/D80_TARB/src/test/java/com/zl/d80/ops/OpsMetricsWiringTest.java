@@ -154,7 +154,7 @@ class OpsMetricsWiringTest {
             assertFalse(def.meaning().isBlank(), def.name() + " 定义必须含语义说明");
             assertFalse(def.axes().isBlank(), def.name() + " 定义必须含 tag 轴");
         }
-        assertEquals(16, defined.size(), "口径：指标枚数（R1 七挂点 15 + R2 tag_rejected=16）");
+        assertEquals(17, defined.size(), "口径：指标枚数（R1 七挂点 15 + R2 tag_rejected=16 + D80-R1 rate_decisions=17）");
     }
 
     @Test
@@ -400,7 +400,7 @@ class OpsMetricsWiringTest {
         assertEquals(OpsMetricsController.CHANNEL_ACTUATOR, payload.get("channel"),
                 "无 actuator 声明位必须在 payload 自证");
         List<?> definitions = (List<?>) payload.get("definitions");
-        assertEquals(16, definitions.size(), "指标定义表随快照原样输出（口径同 OBS2-02；R2 增 tag_rejected）");
+        assertEquals(17, definitions.size(), "指标定义表随快照原样输出（口径同 OBS2-02；R2 增 tag_rejected）");
         assertNotNull(payload.get("meters"));
 
         // 只读纪律：反射断言无写侧映射

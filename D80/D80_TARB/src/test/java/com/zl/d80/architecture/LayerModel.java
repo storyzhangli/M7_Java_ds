@@ -168,7 +168,9 @@ public final class LayerModel {
          */
         public List<String> foreignGenerationLiterals() {
             List<String> out = new ArrayList<>();
-            Matcher m = Pattern.compile("com\\.zl\\.d(?!79)\\d{2}").matcher(source);
+            // D80-R1 修：D80-04 改代（d79→d80）时本守卫自斥串漏同步，致 main 全量本代字面
+            // 串被判跨代（full-01 暴露）；语义=排除本代（d80），任何其它 dXX 字面串违规。
+            Matcher m = Pattern.compile("com\\.zl\\.d(?!80)\\d{2}").matcher(source);
             while (m.find()) {
                 out.add(m.group());
             }
@@ -506,6 +508,8 @@ public final class LayerModel {
         // 上代-R1 观测指标面（OpsMetrics 门面/跨线程上下文/快照端点）——支撑层既有
         // 「可观测」语义位（logging/observability 同层），快照端点类走控制器角色坐标不入 API 层。
         m.put("ops", Layer.SUPPORT);
+        // D80 限流与资源边界（滑动窗口+舱壁+入站过滤器）：横切支撑件，非业务编排
+        m.put("ratelimit", Layer.SUPPORT);
         m.put("e2e", Layer.DRILL);
         m.put("experiment", Layer.DRILL);
         return Collections.unmodifiableMap(m);

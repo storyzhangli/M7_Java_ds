@@ -68,10 +68,10 @@ class ArchitectureBoundaryTest {
  * <p>D80 注入防护：622 → 626，新增 {@code rag/guard} 四件（T-01..T-03 检测/中和/阻断/装配位）。
      * 本轮 main 侧其余改动均为原地修改，无第二枚新增文件。</p>
      */
-    private static final int MAIN_FILE_BASELINE = 632;
+    private static final int MAIN_FILE_BASELINE = 640;
 
     /** 在册：已登记顶层包数（不含包根）。R1：23 → 24，新增 {@code ops}（观测指标面）。 */
-    private static final int MAPPED_TOP_PACKAGES = 24;
+    private static final int MAPPED_TOP_PACKAGES = 25;
 
     /**
      * 在册：包级依赖边数（源顶层包 ≠ 目标顶层包）。
@@ -88,7 +88,7 @@ class ArchitectureBoundaryTest {
      * {@code observability->ops}（四挂点 import）。tool/mcp/workflow 挂点用内联全限定
      * （不计 import 口径），刻意避免给权威件增加包级依赖边。</p>
      */
-    private static final int PACKAGE_EDGE_BASELINE = 105;
+    private static final int PACKAGE_EDGE_BASELINE = 112;
 
     /**
      * 在册：层间非零边键数（{@code 源层=>目标层}）。
@@ -96,7 +96,7 @@ class ArchitectureBoundaryTest {
      * <p>R2：33 → 34，新增键 {@code RETRIEVAL=>TOOL_ADAPTER}（实测 2 条包边），
      * 来源同上——检索层为复用工具层归因端口而产生一条新的层间方向。</p>
      */
-    private static final int LAYER_EDGE_KEY_BASELINE = 34;
+    private static final int LAYER_EDGE_KEY_BASELINE = 34; // D80-R1 复核实测：ratelimit 边全部并入既有键（SUPPORT=>SUPPORT／APP_SERVICE=>SUPPORT），键集零新增
 
     /**
      * 在册：互指包对数（冻结基线 B2）。
@@ -503,7 +503,7 @@ class ArchitectureBoundaryTest {
         Map<String, Map<String, Integer>> matrix = LayerModel.layerMatrix(MAIN);
         // 本代起把包级边数纳入判定（R1 仅把它写进证据表头，常量处于死值状态）
         assertEquals(PACKAGE_EDGE_BASELINE, LayerModel.packageEdges(MAIN).size(),
-                "统计口径：跨顶层包的去重包级边枚数（main 侧显式 import）。R2 新增 2 条：knowledge->tool（DEF-04 归因端口复用）、history->access（DEF-02 可信租户取值）；R3 新增 3 条：rag->logging、hybrid->logging、mcp->logging（日志敏感信息出口收口到统一策略件，实测依据见 docs/temp_docs/D80/d80-r3-edge-probe.txt 与基线 git grep 计数）");
+                "统计口径：跨顶层包的去重包级边枚数（main 侧显式 import）。R2 新增 2 条：knowledge->tool（DEF-04 归因端口复用）、history->access（DEF-02 可信租户取值）；R3 新增 3 条：rag->logging、hybrid->logging、mcp->logging；D80-R1 新增 7 条：ratelimit 正反向挂点边（账见 docs/temp_docs/D80/ab11-edge-probe.txt）");
         assertEquals(LAYER_EDGE_KEY_BASELINE, nonZeroCells(matrix),
                 "统计口径：层间非零边键数（源层=>目标层），实测＝" + flatKeys(matrix));
 

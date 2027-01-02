@@ -41,17 +41,20 @@ public final class ApiErrorCatalog {
         NOT_FAILURE
     }
 
-    /** ResultCode → 分类：全部 25 枚逐值登记，漏一枚即测试红（EnumMap 完备性由测试 values() 核对）。 */
+    /** ResultCode → 分类：全部 26 枚逐值登记，漏一枚即测试红（EnumMap 完备性由测试 values() 核对）。 */
     private static final Map<ResultCode, ErrorClass> CLASS_INDEX = new LinkedHashMap<>();
 
     /** reasonCode 字符串码 → ResultCode：63 枚逐值登记，双账唯一权威。 */
     private static final Map<String, ResultCode> REASON_INDEX = new TreeMap<>();
 
     static {
-        // ---------- 分类账（25 枚，按码段升序） ----------
+        // ---------- 分类账（26 枚，按码段升序） ----------
         CLASS_INDEX.put(ResultCode.SUCCESS, ErrorClass.NOT_FAILURE);
         CLASS_INDEX.put(ResultCode.APPROVAL_IDEMPOTENT_REPLAY, ErrorClass.NOT_FAILURE);
         CLASS_INDEX.put(ResultCode.PARAM_INVALID, ErrorClass.CLIENT);
+        // D80-R1 新增：限流拒绝=调用方频度/并发问题（重试须按 Retry-After 等待），
+        // 非本服务故障非上游故障——归 CLIENT 轴，排障分流=“稍后重试”，找服务端无益。
+        CLASS_INDEX.put(ResultCode.RATE_LIMITED, ErrorClass.CLIENT);
         CLASS_INDEX.put(ResultCode.EMBEDDING_INPUT_INVALID, ErrorClass.CLIENT);
         CLASS_INDEX.put(ResultCode.APPROVAL_ARGS_INVALID, ErrorClass.CLIENT);
         CLASS_INDEX.put(ResultCode.APPROVAL_FORBIDDEN, ErrorClass.CLIENT);
