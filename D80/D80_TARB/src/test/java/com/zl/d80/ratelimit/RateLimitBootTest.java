@@ -171,6 +171,12 @@ class RateLimitBootTest {
             st.forEach(p -> files.add(p.getFileName().toString()));
         }
         idx.put("evidenceFiles", files);
+        // D80-R2-04：验证档位分类入口（Mock／真实 HTTP／真实 DB／真实模型逐件分账），
+        // 以及 33 号件错标核销记录——R1 手工取证误名 model-denied，实为
+        // deterministic-equipment-rules mock 链成功响应（code=200，不经模型环）。
+        idx.put("verificationMatrix", "50-r2-verification-matrix.md");
+        idx.put("r2Correction", "33-rb2-model-denied.json → 33-rb2-deterministic-rules-ok.json"
+                + "（内容零改动，仅正名；矩阵件含全目录档位分账）");
         Files.writeString(EVIDENCE.resolve("30-index.json"),
                 JSON.writerWithDefaultPrettyPrinter().writeValueAsString(idx), StandardCharsets.UTF_8);
         org.junit.jupiter.api.Assertions.assertEquals(0, authRows(), "当代清理：身份夹具必须归零");

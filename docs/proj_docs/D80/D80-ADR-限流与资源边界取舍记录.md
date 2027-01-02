@@ -192,3 +192,43 @@ floor 在窗尾出现可击穿上限的低估（8.9→8 使 estimated 少 1）�
 | 不无限排队 | waitMillis=0 + p99 fail-fast 实测 | 36-rb5、ADR-05 |
 | 压测样本 | 8×24 并发原始码序列+延迟分布 | 36-rb5-concurrency-sample.json |
 | 限流配置 | application.yml rate-limit 节（L496~） | yml 在册 |
+
+---
+
+## D80-R2 增补（2027-01-02 整改轮）
+
+### ADR-D80-04-R2：撤销"legacy 两参面不挂闸"豁免（推翻 R1 申报，不改写旧文）
+
+R1 原结论允许 `chat(String, ThinkingSettings)` / `streamChat(String, ThinkingSettings)`
+两个 legacy 面绕过模型舱壁（当时的调用面扫描显示业务主链已全部收敛到
+invocation+settings 形制，legacy 面 main 侧零调用）。**R2 撤销该豁免**，理由：
+
+1. 零调用≠零可达：public 接口对任何新调用方（含未来迭代、反射装配、测试外入口）
+   仍然敞开，"当前没人调"不构成资源边界；真实模型并发是**全局预算**，只要存在
+   一条不经舱壁的 public 路径，model-permits 上限就是可绕过的软约束。
+2. 同类扫描还发现另外 4 个裸露 public 面（chat/streamChat 的 String 与
+   ChatInvocation 单参重载）同样直达真实模型，全部一并挂闸。
+
+**R2 终态**：`DeepSeekAiChatService` 全部 8 个 public 调用面统一经
+`acquireModelSlot()`（BulkheadGuard model 层）；其中两个 legacy 面加
+`@Deprecated`（接口 default 同步标注）——保留方法本身是兼容纪律，
+废弃声明 + M7/M8 反射在位锁回归是"明确限制"的可执行形态。
+回归锚：`DeepSeekAiChatServiceSlotTest` M5-M10（每面独立臂：同步面满位必拒、
+流面冷态不占位/订阅占位/取消归还三轴、废弃面 @Deprecated 注解断言）。
+
+### ADR-D80-05-R2：注册表键位上限的同监视器化
+
+R2-01 修复：创建判据（size>=maximumKeys）与创建动作原先分属
+get→size→computeIfAbsent 三个独立临界区，不同新键并发洪峰可越界。
+R2 起创建路径与 sweep 共用同一监视器（creationLock），判据与创建同临界区，
+键数硬上限由"统计上近似"升级为"结构上成立"。洪峰回归：W8（16×100 不同新键）
+与 W9（2 清扫线程×14 建键线程同锁面）。
+
+### ADR-D80-06-R2：验证档位分账与真实启动取证
+
+R2-03/04 建立三档分账纪律（Mock／真实 HTTP（in-JVM boot）／真实进程真实 HTTP），
+证据矩阵落 `docs/evidence/D80/test-results/ratelimit/50-r2-verification-matrix.md`；
+33 号件错标（实为 mock 规则链成功响应，非模型拒绝）以改名+矩阵方式核销，原字节未动。
+生产开关 `D80_RATE_LIMIT_ENABLED=true` 经真实 OS 环境变量链在 9090 独立进程验证：
+低配额下 200,200,200,4291,4291 + 4291 双响应头（50-r2-realboot-envswitch.json）。
+本轮模型层拒绝证据的拒绝点均在决策层先于网络，**零真实模型调用、零伪造 Token**。

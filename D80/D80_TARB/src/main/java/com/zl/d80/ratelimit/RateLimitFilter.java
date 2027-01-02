@@ -103,6 +103,9 @@ public class RateLimitFilter extends OncePerRequestFilter {
         response.setCharacterEncoding("UTF-8");
         response.setContentType("application/json;charset=UTF-8");
         response.setHeader("Retry-After", String.valueOf(retryAfterSeconds));
+        // D80-R2：层级头与 GlobalExceptionHandler 抛点路径对齐——三闸任一层拒绝，
+        // 观测面均可仅凭响应头定位层（R1 本层缺头，被 31 号件未录头掩盖）。
+        response.setHeader("X-Rate-Layer", LAYER_API);
         Map<String, Object> data = new LinkedHashMap<>();
         data.put("retryAfterSeconds", retryAfterSeconds);
         Result<Map<String, Object>> body =

@@ -143,4 +143,106 @@ class RateLimitWindowTest {
         assertFalse(third.decision().allowed(), "在册键第 3 发必拒（limit=2）");
         assertFalse(third.registryOverflow());
     }
+
+    @Test
+    @DisplayName("W8 R2-01 上界锁死：16 线程×100 不同键并发洪峰→键数恰等于上限、超额全 overflow、零丢失")
+    void concurrentDistinctKeyFloodRespectsCap() throws Exception {
+        // 修复前形制（size 检查与 computeIfAbsent 分离）在本臂必然被击穿：
+        // 多线程都在彼此 put 落地前通过 size 检查，size 可越过 maximumKeys。
+        final int cap = 50, threads = 16, keysPer = 100;
+        RateLimitRegistry reg = new RateLimitRegistry(cap, 4);
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger created = new AtomicInteger();
+        AtomicInteger overflow = new AtomicInteger();
+        AtomicInteger errors = new AtomicInteger();
+        ExecutorService pool = Executors.newFixedThreadPool(threads);
+        try {
+            for (int t = 0; t < threads; t++) {
+                final int tid = t;
+                pool.submit(() -> {
+                    try {
+                        start.await();
+                        for (int i = 0; i < keysPer; i++) {
+                            RateLimitRegistry.Outcome o =
+                                    reg.acquire("u" + tid + "-k" + i, 60_000L, 999, 1_000_000L);
+                            if (o.registryOverflow()) {
+                                overflow.incrementAndGet();
+                            } else {
+                                created.incrementAndGet();
+                            }
+                        }
+                    } catch (Exception ex) {
+                        errors.incrementAndGet();
+                    }
+                });
+            }
+            start.countDown();
+            pool.shutdown();
+            assertTrue(pool.awaitTermination(30, TimeUnit.SECONDS),
+                    "洪峰必须 30s 内结束（registry 不得无限排队/死锁）");
+        } finally {
+            pool.shutdownNow();
+        }
+        assertEquals(0, errors.get(), "并发路径不得抛错");
+        assertEquals(cap, reg.size(), "R2-01 核心断言：键数严格钉在上限（==，非 <=：表必满）");
+        assertEquals(cap, created.get(), "创建键位的决策数=上限（limit=999 窗内必放行）");
+        assertEquals(threads * keysPer - cap, overflow.get(), "超额部分全部自保放行并计 overflow");
+        assertTrue(reg.acquire("x-unknown", 60_000L, 999, 1_000_000L).decision().allowed(),
+                "overflow 决策仍是放行（业务不被限流器自身故障阻断）");
+    }
+
+    @Test
+    @DisplayName("W9 清扫与创建并发：2 清扫线程+14 新键线程同跑→上界恒成立、无死锁（R2-01 同锁面）")
+    void sweepDuringFloodKeepsCap() throws Exception {
+        final int cap = 30, workers = 14, keysPer = 120;
+        RateLimitRegistry reg = new RateLimitRegistry(cap, 1);
+        // worker 时钟固定 2_000_000；清扫用远未来时刻 → 任何在册键都可被清（激进驱逐，最大化竞态）
+        final long workNow = 2_000_000L;
+        final long sweepNow = 9_000_000L;
+        CountDownLatch start = new CountDownLatch(1);
+        AtomicInteger errors = new AtomicInteger();
+        java.util.concurrent.atomic.AtomicBoolean done = new java.util.concurrent.atomic.AtomicBoolean(false);
+        ExecutorService pool = Executors.newFixedThreadPool(workers + 2);
+        try {
+            for (int t = 0; t < workers; t++) {
+                final int tid = t;
+                pool.submit(() -> {
+                    try {
+                        start.await();
+                        for (int i = 0; i < keysPer; i++) {
+                            reg.acquire("w" + tid + "-k" + i, 500L, 999, workNow);
+                        }
+                    } catch (Exception ex) {
+                        errors.incrementAndGet();
+                    }
+                });
+            }
+            for (int s = 0; s < 2; s++) {
+                pool.submit(() -> {
+                    try {
+                        start.await();
+                        // 自容终止：时间盒 5s（不可依赖 awaitTermination 之后才置位的 done，
+                        // 否则 shutdown 等在永动任务上必然超时——R2 首版自坑，修正于此）
+                        long sweepDeadline = System.currentTimeMillis() + 5_000L;
+                        while (!done.get() && System.currentTimeMillis() < sweepDeadline) {
+                            reg.sweep(sweepNow, 500L);
+                            Thread.onSpinWait();
+                        }
+                    } catch (Exception ex) {
+                        errors.incrementAndGet();
+                    }
+                });
+            }
+            start.countDown();
+            pool.shutdown();
+            boolean finished = pool.awaitTermination(30, TimeUnit.SECONDS);
+            done.set(true);
+            assertTrue(finished, "清扫+创建并发必须 30s 内结束（同锁不成环、无死锁）");
+        } finally {
+            done.set(true);
+            pool.shutdownNow();
+        }
+        assertEquals(0, errors.get(), "并发路径不得抛错");
+        assertTrue(reg.size() <= cap, "任意时刻观测到的键数不得越界，实=" + reg.size());
+    }
 }

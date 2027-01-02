@@ -1,7 +1,7 @@
 # 架构图 v2（D80 生成件）
 
 - 生成：`ArchitectureBoundaryTest#writesArchitectureGraphV2`（数字与本族断言同源）
-- 生成时刻：2027-01-02 15:24:01
+- 生成时刻：2027-01-02 16:08:26
 - 批次：unset
 - 统计口径：节点＝8 层＋包根；边权＝跨层<b>包级边枚数</b>（不是 import 次数）；main 文件 640 件、包级边 112 条
 

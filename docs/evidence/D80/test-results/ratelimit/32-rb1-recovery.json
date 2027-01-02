@@ -1,3 +1,3 @@
 {
-  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"9d43d2978613403581ab39123815ceac\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)"
+  "body" : "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"870ffece233845a99fe34cd4533920ac\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer...(len=983)"
 }

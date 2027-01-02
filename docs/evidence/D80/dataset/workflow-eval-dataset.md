@@ -1,7 +1,7 @@
 # D80 当日交付物一｜workflow-eval 评测数据集（含路由表与判据册）
 
 > 本件由 `EvalDeliverablesTest` 现算生成，禁止手改数字。
-> 生成时刻：2027-01-02 15:24:38；批次标识：`UNSET`。
+> 生成时刻：2027-01-02 16:09:10；批次标识：`UNSET`。
 > 数据源单件：`src/main/resources/workflow-eval/workflow-eval.jsonl`（副本数 1，由 ES-3a 现扫）。
 
 ## 0. 规模口径

@@ -1,6 +1,6 @@
 {
   "status" : 200,
-  "elapsedMillis" : 84,
+  "elapsedMillis" : 90,
   "rateLayer" : "model",
   "retryAfter" : "1",
   "body" : "{\"code\":4291,\"msg\":\"请求频率或并发超出当前资源边界，请稍后重试\",\"data\":null}"

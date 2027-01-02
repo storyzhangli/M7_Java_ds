@@ -1,0 +1,64 @@
+{
+  "purpose": "R2-03 生产开关 env 链真实启动验证（无 TestPropertySource）",
+  "envVars": {
+    "APP_RATELIMIT_APILIMITPERWINDOW": "3",
+    "APP_AI_HISTORY_DEVUSERENABLED": "true",
+    "D80_RATE_LIMIT_ENABLED": "true",
+    "APP_ACCESS_ENABLED": "false",
+    "APP_RATELIMIT_APIWINDOWSECONDS": "120"
+  },
+  "identityForm": "X-Dev-User 开发身份取证形制（yml L431 在册授权组合，与 R1 33 号件同链）",
+  "verificationTier": "real-process-real-http-mock-model（equipment 确定性规则链，不触真实模型）",
+  "javaPid": 27360,
+  "responses": [
+    {
+      "seq": 1,
+      "status": 200,
+      "body": "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"be46372c60824c3ba4892496277ef636\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer",
+      "retryAfter": null,
+      "rateLayer": null
+    },
+    {
+      "seq": 2,
+      "status": 200,
+      "elapsedMs": 185,
+      "body": "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"7c60c2f487eb4457bf903b1aa220e237\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer",
+      "retryAfter": null,
+      "rateLayer": null
+    },
+    {
+      "seq": 3,
+      "status": 200,
+      "elapsedMs": 175,
+      "body": "{\"code\":200,\"msg\":\"success\",\"data\":{\"sessionId\":\"2039b3759dc74c97bdc329f81a3f2117\",\"scene\":\"equipment_customer_service\",\"templateId\":\"equipment_customer_service\",\"templateVersion\":1,\"templateUpdatedAt\":\"2026-10-31T22:11:56\",\"mode\":\"rules\",\"model\":\"deterministic-equipment-rules\",\"mocked\":true,\"answer",
+      "retryAfter": null,
+      "rateLayer": null
+    },
+    {
+      "seq": 4,
+      "status": 200,
+      "elapsedMs": 13,
+      "body": "{\"code\":4291,\"msg\":\"请求频率或并发超出当前资源边界，请稍后重试\",\"data\":{\"retryAfterSeconds\":115}}",
+      "retryAfter": [
+        "115"
+      ],
+      "rateLayer": [
+        "api"
+      ]
+    },
+    {
+      "seq": 5,
+      "status": 200,
+      "elapsedMs": 4,
+      "body": "{\"code\":4291,\"msg\":\"请求频率或并发超出当前资源边界，请稍后重试\",\"data\":{\"retryAfterSeconds\":115}}",
+      "retryAfter": [
+        "115"
+      ],
+      "rateLayer": [
+        "api"
+      ]
+    }
+  ],
+  "assertionPass": true,
+  "bootLog": "logs/D80/d80-r2-realboot-01.out.log"
+}

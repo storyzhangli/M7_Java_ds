@@ -99,14 +99,23 @@ public interface AiChatService {
 
     /**
      * D16：无角色链路的带设置同步聊天便捷重载，由普通消息构造最小调用入参。
+     *
+     * <p><b>D80-R2-02 废弃</b>：本便捷面已由
+     * {@link #chat(ChatInvocation, ThinkingSettings)}（统一舱壁+角色链主面）取代；
+     * DeepSeek 实现侧本面同样挂闸，但新调用方禁止接线，移除须另行授权。</p>
      */
+    @Deprecated
     default AiChatResult chat(String message, ThinkingSettings settings) {
         return chat(new ChatInvocation(null, message, List.of()), settings);
     }
 
     /**
      * D16：无角色链路的带设置流式聊天便捷重载。
+     *
+     * <p><b>D80-R2-02 废弃</b>：口径同上——新调用方走
+     * {@link #streamChat(ChatInvocation, ThinkingSettings)}。</p>
      */
+    @Deprecated
     default Flux<StreamChunk> streamChat(String message, ThinkingSettings settings) {
         return streamChat(new ChatInvocation(null, message, List.of()), settings);
     }

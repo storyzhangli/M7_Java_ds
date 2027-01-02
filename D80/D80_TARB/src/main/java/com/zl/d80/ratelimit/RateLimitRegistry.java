@@ -19,6 +19,17 @@ final class RateLimitRegistry {
 
     private final ConcurrentHashMap<String, SlidingWindowCounter> counters = new ConcurrentHashMap<>();
 
+    /**
+     * R2-01 修复：键创建与清扫共用的临界区（即本对象监视器）。
+     *
+     * <p>原形制 {@code size()>=max → computeIfAbsent} 是 check-then-act——海量<em>不同</em>新键
+     * 并发到达时，多个线程都能在彼此 put 落地前通过 size 检查，键数可突破 maximumKeys。
+     * 现收敛：既有键走无锁 {@code get}（热路径不持锁）；新键的"二次检查→清扫→计数→创建"
+     * 在创建块与 {@code sweep} 的同一监视器内原子完成，size 判据与创建同临界区 →
+     * 键数硬上界成立。锁内无网络无 IO，仅 CHM 操作，竞争窗口极小。</p>
+     */
+    private final Object creationLock = new Object();
+
     /** 键数硬上限（洪泛自保闸）。 */
     private final int maximumKeys;
 
@@ -46,20 +57,36 @@ final class RateLimitRegistry {
     Outcome acquire(String key, long windowMillis, int limit, long nowMillis) {
         SlidingWindowCounter counter = counters.get(key);
         if (counter == null) {
-            if (counters.size() >= maximumKeys) {
-                sweep(nowMillis, windowMillis);
+            synchronized (creationLock) {
+                counter = counters.get(key);              // 锁内二次检查（同键并发只建一次）
+                if (counter == null) {
+                    if (counters.size() >= maximumKeys) {
+                        sweepLocked(nowMillis, windowMillis); // 清扫入同临界区：判据一致
+                    }
+                    if (counters.size() >= maximumKeys) {
+                        // 洪泛自保：键表满且新键无历史 → 放行并计溢出，不排队不拒绝（拒绝只会放大）。
+                        // R2-01：本分支的"满"判定与任何创建互斥，键数不可能越过 maximumKeys。
+                        return new Outcome(new SlidingWindowCounter.Decision(true, 0, 0), true);
+                    }
+                    counter = new SlidingWindowCounter(windowMillis, limit);
+                    counters.put(key, counter);
+                }
             }
-            if (counters.size() >= maximumKeys && !counters.containsKey(key)) {
-                // 洪泛自保：键表满且新键无历史 → 放行并计溢出，不排队不拒绝（拒绝只会放大）
-                return new Outcome(new SlidingWindowCounter.Decision(true, 0, 0), true);
-            }
-            counter = counters.computeIfAbsent(key, k -> new SlidingWindowCounter(windowMillis, limit));
         }
         return new Outcome(counter.tryAcquire(nowMillis), false);
     }
 
-    /** 清扫：窗口闲置超 idleWindows 个窗口的键直接移除。 */
+    /**
+     * 清扫（外部周期调用入口）：与创建路径同锁，保证 size 判据全局一致（R2-01）。
+     */
     void sweep(long nowMillis, long windowMillis) {
+        synchronized (creationLock) {
+            sweepLocked(nowMillis, windowMillis);
+        }
+    }
+
+    /** 清扫实作：调用方必须已持有 {@code creationLock}。 */
+    private void sweepLocked(long nowMillis, long windowMillis) {
         long idleMillis = windowMillis * idleWindows;
         Iterator<Map.Entry<String, SlidingWindowCounter>> it = counters.entrySet().iterator();
         while (it.hasNext()) {

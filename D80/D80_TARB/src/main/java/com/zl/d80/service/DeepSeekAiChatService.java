@@ -157,6 +157,12 @@ public class DeepSeekAiChatService implements AiChatService {
         return lease;
     }
 
+    /**
+     * D80-R2-02：单句同步入口（接口契约基础面）。<b>保留面</b>——新接线一律走
+     * {@link #chat(ChatInvocation, ThinkingSettings)}（带角色链与思考开关的主面）；
+     * 本面与其余兼容面已全部挂统一模型并发舱壁（R1 只挂两主面，留下可达真实模型的
+     * 裸入口，R2 收口）。
+     */
     @Override
     public ChatReplyResponse chat(String message) {
         // 调用前置校验：占位/空白密钥绝不允许触发真实外部请求
@@ -166,7 +172,9 @@ public class DeepSeekAiChatService implements AiChatService {
                 PROVIDER, this.model, ModelCallRecorder.CallMode.SYNC);
         Prompt prompt = new Prompt(new UserMessage(message));
         log.info("开始同步调用 DeepSeek，model={}", this.model);
-        try {
+        // D80-R2：真实调用发起前占位，出口统一释放
+        BulkheadGuard.Lease slot = acquireModelSlot();
+        try (slot) {
             ChatResponse response = this.chatModel.call(prompt);
             modelCall.observe(response);
             String content = response.getResult().getOutput().getText();
@@ -185,6 +193,11 @@ public class DeepSeekAiChatService implements AiChatService {
         }
     }
 
+    /**
+     * D80-R2-02：单句流式入口（接口契约基础面）。<b>保留面</b>，新接线走
+     * {@link #streamChat(ChatInvocation, ThinkingSettings)}；已挂流式舱壁
+     * （订阅时刻取位，完成/错误/取消三路释放，同主面纪律）。
+     */
     @Override
     public Flux<String> streamChat(String message) {
         // 与同步调用相同的前置校验：占位/空白密钥绝不允许触发真实外部请求
@@ -194,17 +207,23 @@ public class DeepSeekAiChatService implements AiChatService {
 
         // ChatClient.stream().content() 返回 Flux<String>，直到 Web 层订阅时才执行。
         // 不假设每块对应一个 token/单词/整句，异常原样传播并由 SSE 层转换成 error 事件。
-        return observedStringStream(this.model, () -> this.chatClient.prompt()
-                .user(message)
-                .stream()
-                .chatResponse())
-                .doOnComplete(() -> log.info("流式调用正常结束，model={}", this.model))
-                .doOnError(ex -> log.error("流式调用异常，异常类型: {}", ex.getClass().getSimpleName()));
+        return Flux.using(this::acquireModelSlot,
+                slot -> observedStringStream(this.model, () -> this.chatClient.prompt()
+                        .user(message)
+                        .stream()
+                        .chatResponse())
+                        .doOnComplete(() -> log.info("流式调用正常结束，model={}", this.model))
+                        .doOnError(ex -> log.error("流式调用异常，异常类型: {}", ex.getClass().getSimpleName())),
+                BulkheadGuard.Lease::close,
+                false);
     }
 
     /**
      * 角色链路同步调用：系统角色提示词 → 历史消息 → 当前用户消息，按消息角色独立组装，
      * 用户输入只进入 UserMessage，无法覆盖 SystemMessage 中的角色规则。
+     *
+     * <p>D80-R2-02：<b>保留面</b>（无思考开关的旧角色形态），已挂统一模型舱壁；
+     * 新接线走 {@link #chat(ChatInvocation, ThinkingSettings)}。</p>
      */
     @Override
     public ChatReplyResponse chat(ChatInvocation invocation) {
@@ -214,7 +233,8 @@ public class DeepSeekAiChatService implements AiChatService {
                 PROVIDER, this.model, ModelCallRecorder.CallMode.SYNC);
         Prompt prompt = new Prompt(buildMessages(invocation));
         log.info("角色对话同步调用，model={}，历史消息数={}", this.model, invocation.history().size());
-        try {
+        BulkheadGuard.Lease slot = acquireModelSlot();
+        try (slot) {
             ChatResponse response = this.chatModel.call(prompt);
             modelCall.observe(response);
             String content = response.getResult().getOutput().getText();
@@ -228,6 +248,9 @@ public class DeepSeekAiChatService implements AiChatService {
 
     /**
      * 角色链路流式调用，消息组装顺序与同步链路保持一致。
+     *
+     * <p>D80-R2-02：<b>保留面</b>（无思考开关的旧角色形态），已挂流式舱壁；
+     * 新接线走 {@link #streamChat(ChatInvocation, ThinkingSettings)}。</p>
      */
     @Override
     public Flux<String> streamChat(ChatInvocation invocation) {
@@ -235,12 +258,15 @@ public class DeepSeekAiChatService implements AiChatService {
 
         log.info("角色对话流式调用，model={}，历史消息数={}", this.model, invocation.history().size());
 
-        return observedStringStream(this.model, () -> this.chatClient.prompt()
-                .messages(buildMessages(invocation))
-                .stream()
-                .chatResponse())
-                .doOnComplete(() -> log.info("角色对话流式调用正常结束，model={}", this.model))
-                .doOnError(ex -> log.error("角色对话流式调用异常，异常类型: {}", ex.getClass().getSimpleName()));
+        return Flux.using(this::acquireModelSlot,
+                slot -> observedStringStream(this.model, () -> this.chatClient.prompt()
+                        .messages(buildMessages(invocation))
+                        .stream()
+                        .chatResponse())
+                        .doOnComplete(() -> log.info("角色对话流式调用正常结束，model={}", this.model))
+                        .doOnError(ex -> log.error("角色对话流式调用异常，异常类型: {}", ex.getClass().getSimpleName())),
+                BulkheadGuard.Lease::close,
+                false);
     }
 
     // ------------------------------------------------------------------
@@ -286,6 +312,16 @@ public class DeepSeekAiChatService implements AiChatService {
         }
     }
 
+    /**
+     * D16 同步调用（单句+思考设置）。
+     *
+     * <p><b>D80-R2-02 废弃限制</b>：ADR-D80-04 曾申报本面"不挂模型闸"——R2 起该豁免
+     * <b>核销</b>：本面已挂统一模型并发舱壁（与主面同一 BulkheadGuard、同一 layer=model
+     * 账），并正式废弃——<b>新调用方禁止接线本面</b>，角色链一律走
+     * {@link #chat(ChatInvocation, ThinkingSettings)}；本面仅为存量外部调用兼容保留，
+     * 回归测试见 RL-M 族 M6。废弃移除属跨代契约变更，须另行任务书授权。</p>
+     */
+    @Deprecated
     @Override
     public AiChatResult chat(String message, ThinkingSettings settings) {
         validateCredential();
@@ -293,9 +329,11 @@ public class DeepSeekAiChatService implements AiChatService {
         ModelCallRecorder.Call modelCall = ModelCallRecorder.start(
                 PROVIDER, effectiveModel, ModelCallRecorder.CallMode.SYNC);
         Prompt prompt = new Prompt(List.of(new UserMessage(message)), buildModelOptions(effectiveModel));
-        log.info("D16 同步调用，thinkingEnabled={}，model={}", settings.enabled(), effectiveModel);
+        log.info("D16 同步调用（legacy 单句面，已废弃），thinkingEnabled={}，model={}",
+                settings.enabled(), effectiveModel);
 
-        try {
+        BulkheadGuard.Lease slot = acquireModelSlot();
+        try (slot) {
             ChatResponse response = this.chatModel.call(prompt);
             modelCall.observe(response);
             AssistantMessage output = response.getResult().getOutput();
@@ -335,19 +373,31 @@ public class DeepSeekAiChatService implements AiChatService {
                 false);
     }
 
+    /**
+     * D16 流式调用（单句+思考设置）。
+     *
+     * <p><b>D80-R2-02 废弃限制</b>：与 {@link #chat(String, ThinkingSettings)} 同批核销
+     * ADR-D80-04 豁免——已挂流式舱壁（订阅时刻取位、三路释放），新调用方禁止接线，
+     * 回归测试见 RL-M 族 M8。废弃移除须另行授权。</p>
+     */
+    @Deprecated
     @Override
     public Flux<StreamChunk> streamChat(String message, ThinkingSettings settings) {
         validateCredential();
         String effectiveModel = effectiveModel(settings);
-        log.info("D16 流式调用，thinkingEnabled={}，model={}", settings.enabled(), effectiveModel);
-        return observedTypedStream(effectiveModel, () -> this.chatClient.prompt()
-                .user(message)
-                .options(buildModelOptions(effectiveModel))
-                .stream()
-                .chatResponse())
-                .doOnComplete(() -> log.info("D16 流式调用正常结束，model={}", effectiveModel))
-                .doOnError(ex -> log.error("D16 流式调用异常，异常类型: {}",
-                        ex.getClass().getSimpleName()));
+        log.info("D16 流式调用（legacy 单句面，已废弃），thinkingEnabled={}，model={}",
+                settings.enabled(), effectiveModel);
+        return Flux.using(this::acquireModelSlot,
+                slot -> observedTypedStream(effectiveModel, () -> this.chatClient.prompt()
+                        .user(message)
+                        .options(buildModelOptions(effectiveModel))
+                        .stream()
+                        .chatResponse())
+                        .doOnComplete(() -> log.info("D16 流式调用正常结束，model={}", effectiveModel))
+                        .doOnError(ex -> log.error("D16 流式调用异常，异常类型: {}",
+                                ex.getClass().getSimpleName())),
+                BulkheadGuard.Lease::close,
+                false);
     }
 
     private Flux<StreamChunk> observedTypedStream(
